@@ -14,7 +14,7 @@ export type TrainerPreferences = {
   remapText: string;
 };
 
-export const trainerSettingsKey = "vimdojo_trainer_settings_v3";
+export const trainerSettingsKey = "nvimpro_trainer_settings_v3";
 const legacyDefaultRemaps = `" Exit Insert mode with an easy sequence
 inoremap jk <Esc>
 inoremap kj <Esc>
@@ -64,6 +64,7 @@ export function loadTrainerPreferences(): TrainerPreferences {
   try {
     const raw =
       localStorage.getItem(trainerSettingsKey) ||
+      localStorage.getItem("vimdojo_trainer_settings_v3") ||
       localStorage.getItem("vimdojo_trainer_settings_v2") ||
       localStorage.getItem("vimdojo_trainer_settings") ||
       localStorage.getItem("chaddojo_trainer_settings_v3") ||

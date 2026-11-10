@@ -1,13 +1,13 @@
 <div align="center">
 
-<img src="public/logo.png" width="86" alt="NvChadDojo pixel-art fighter" />
-<img src="public/wordmark.png" width="230" alt="NvChadDojo" />
+<img src="public/logo.png" width="86" alt="" />
+<img src="public/wordmark.png" width="230" alt="Nvim Pro" />
 
 **Learn Vim by doing, not just reading.**
 
 A hands-on Vim training ground with interactive lessons, real code challenges, and repetition that builds muscle memory. Inspired by **NvChad**, but also useful for **Neovim and Vim**.
 
-[**🥋 Start Training**](https://edmndx.github.io/NvChadDojo/) · [Source Code](https://github.com/edmndx/NvChadDojo) · [Report a Bug](https://github.com/edmndx/NvChadDojo/issues)
+[**Start Training**](https://edmndx.github.io/NvimPro/) · [Source Code](https://github.com/edmndx/NvimPro) · [Report a Bug](https://github.com/edmndx/NvimPro/issues)
 
 </div>
 
@@ -21,15 +21,15 @@ A hands-on Vim training ground with interactive lessons, real code challenges, a
 
 ## In action
 
-![NvChadDojo interactive trainer — Challenge Mode](assets/trainer-screenshot.svg)
+![NvimPro interactive trainer — Challenge Mode](assets/trainer-screenshot.svg)
 
 > Click the trainer and type commands with your keyboard. The editor is a **learning simulation**, not a full Neovim installation.
 
 ## Run locally
 
 ```bash
-git clone https://github.com/edmndx/NvChadDojo.git
-cd NvChadDojo
+git clone https://github.com/edmndx/NvimPro.git
+cd NvimPro
 npm ci
 npm run dev
 ```

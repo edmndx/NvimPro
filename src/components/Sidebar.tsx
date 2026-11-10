@@ -12,17 +12,17 @@ export function Brand() {
     <div className="brand">
       <img
         className="brand-mark"
-        src={`${import.meta.env.BASE_URL}logo.png?v=3`}
+        src={`${import.meta.env.BASE_URL}logo.png?v=5`}
         width={52}
         height={52}
         alt=""
       />
       <img
         className="brand-wordmark"
-        src={`${import.meta.env.BASE_URL}wordmark.png`}
+        src={`${import.meta.env.BASE_URL}wordmark.png?v=5`}
         width={106}
         height={52}
-        alt="NvChadDojo"
+        alt="Nvim Pro"
       />
     </div>
   );

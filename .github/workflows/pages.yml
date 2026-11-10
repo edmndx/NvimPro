@@ -27,7 +27,7 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npm run build -- --base=/NvChadDojo/
+      - run: npm run build -- --base=/NvimPro/
       - name: Add static lesson entry pages
         run: |
           node --experimental-strip-types --input-type=module <<'NODE'
