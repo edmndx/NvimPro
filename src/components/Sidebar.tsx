@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { X } from "lucide-react";
 import { groups, lessonSummaries, type LessonSummary } from "../curriculum";
+import { followLesson, lessonPath } from "../course/lessonPages";
 
 const searchableLessons = lessonSummaries.map((lesson) => ({
   lesson,
@@ -12,9 +13,9 @@ export function Brand() {
     <div className="brand">
       <img
         className="brand-mark"
-        src={`${import.meta.env.BASE_URL}logo.png?v=5`}
-        width={52}
-        height={52}
+        src={`${import.meta.env.BASE_URL}logo.png?v=7`}
+        width={58}
+        height={58}
         alt=""
       />
       <img
@@ -110,12 +111,14 @@ export function Sidebar({
               {matches.map((lesson) => {
                 const keys = sidebarKeys(lesson);
                 return (
-                  <button
-                    type="button"
+                  <a
+                    href={import.meta.env.BASE_URL + lessonPath(lesson)}
                     key={lesson.id}
                     className={`lesson-link ${lesson.index === current ? "active" : ""}`}
                     aria-current={lesson.index === current ? "page" : undefined}
-                    onClick={() => onSelect(lesson.index)}
+                    onClick={(event) =>
+                      followLesson(event, () => onSelect(lesson.index))
+                    }
                   >
                     <span className="lesson-title">{lesson.title}</span>
                     {lesson.kind === "review" ? (
@@ -130,7 +133,7 @@ export function Sidebar({
                         ))}
                       </span>
                     )}
-                  </button>
+                  </a>
                 );
               })}
             </section>

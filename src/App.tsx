@@ -7,6 +7,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { lessonSummaries } from "./curriculum";
+import { followLesson, lessonPath } from "./course/lessonPages";
 import { useCourse } from "./course/useCourse";
 import { Brand, Sidebar } from "./components/Sidebar";
 
@@ -43,6 +44,8 @@ function Course() {
   const [searchQuery, setSearchQuery] = useState("");
   const isReference = summary.kind === "reference";
   const isReview = summary.kind === "review";
+  const previous = current > 0 ? lessonSummaries[current - 1] : undefined;
+  const next = lessonSummaries[current + 1];
   return (
     <div
       className={`course ${sidebarOpen ? "sidebar-open" : "sidebar-hidden"}`}
@@ -81,7 +84,7 @@ function Course() {
             <Brand />
           </div>
           <div className="course-path">
-            <BookOpen size={15} />
+            <BookOpen size={16} />
             <span>{summary.group}</span>
             <b>/</b>
             <span>{summary.title}</span>
@@ -133,7 +136,7 @@ function Course() {
                   </div>
                 )}
                 {isReference ? (
-                  <CommandReference query={searchQuery} />
+                  <CommandReference title={summary.title} query={searchQuery} />
                 ) : (
                   !isReview && (
                     <Suspense
@@ -152,29 +155,45 @@ function Course() {
             </Suspense>
           )}
           <nav className="lesson-nav" aria-label="Adjacent lessons">
-            <button
-              type="button"
-              disabled={current === 0}
-              onClick={() => selectLesson(current - 1)}
+            <a
+              href={
+                previous
+                  ? import.meta.env.BASE_URL + lessonPath(previous)
+                  : undefined
+              }
+              aria-disabled={previous ? undefined : true}
+              onClick={
+                previous
+                  ? (event) =>
+                      followLesson(event, () => selectLesson(previous.index))
+                  : undefined
+              }
             >
               <ArrowLeft size={18} aria-hidden="true" />
               <span className="nav-copy">
                 <small>Previous lesson</small>
-                <b>{lessonSummaries[current - 1]?.title}</b>
+                <b>{previous?.title}</b>
               </span>
-            </button>
-            <button
-              type="button"
+            </a>
+            <a
               className="next"
-              disabled={current === lessonSummaries.length - 1}
-              onClick={() => selectLesson(current + 1)}
+              href={
+                next ? import.meta.env.BASE_URL + lessonPath(next) : undefined
+              }
+              aria-disabled={next ? undefined : true}
+              onClick={
+                next
+                  ? (event) =>
+                      followLesson(event, () => selectLesson(next.index))
+                  : undefined
+              }
             >
               <span className="nav-copy">
                 <small>Next lesson</small>
-                <b>{lessonSummaries[current + 1]?.title}</b>
+                <b>{next?.title}</b>
               </span>
               <ArrowRight size={18} aria-hidden="true" />
-            </button>
+            </a>
           </nav>
         </article>
       </main>

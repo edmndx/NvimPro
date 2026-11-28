@@ -1,4 +1,4 @@
-import type { LessonSummary } from "./schema";
+import type { LessonSummary } from "./schema.ts";
 
 export const lessonSummaries = [
   {

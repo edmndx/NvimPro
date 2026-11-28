@@ -5,6 +5,7 @@ import {
   prefetchLesson,
   type Lesson,
 } from "../curriculum";
+import { lessonMetadata, lessonPath } from "./lessonPages";
 const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
 
 function lessonIndexFromPath() {
@@ -13,7 +14,7 @@ function lessonIndexFromPath() {
       window.location.pathname
         .slice(basePath.length)
         .replace(/^\/lessons\/?/, "")
-        .replace(/\/$/, ""),
+        .replace(/\/(?:index\.html)?$/, ""),
     );
     const index = lessonSummaries.findIndex((lesson) => lesson.id === id);
     return index >= 0 ? index : 0;
@@ -29,12 +30,13 @@ export function useCourse() {
   const summary = lessonSummaries[current];
   const lesson = loadedLesson?.id === summary.id ? loadedLesson : null;
 
-  const selectLesson = useCallback((index: number, replace = false) => {
+  const selectLesson = useCallback((index: number) => {
     const safeIndex = Math.max(0, Math.min(lessonSummaries.length - 1, index));
     setCurrent(safeIndex);
-    const path = `${basePath}/lessons/${lessonSummaries[safeIndex].id}`;
+    const path =
+      import.meta.env.BASE_URL + lessonPath(lessonSummaries[safeIndex]);
     if (window.location.pathname !== path)
-      window.history[replace ? "replaceState" : "pushState"]({}, "", path);
+      window.history.pushState({}, "", path);
     window.scrollTo(0, 0);
   }, []);
 
@@ -61,8 +63,6 @@ export function useCourse() {
   }, [current, summary.id]);
 
   useEffect(() => {
-    if (!window.location.pathname.startsWith(`${basePath}/lessons/`))
-      selectLesson(current, true);
     const restore = () => {
       setCurrent(lessonIndexFromPath());
       window.scrollTo(0, 0);
@@ -72,6 +72,25 @@ export function useCourse() {
   }, []);
 
   useEffect(requestLesson, [requestLesson]);
+
+  useEffect(() => {
+    if (!lesson) return;
+    const { title, description, canonical } = lessonMetadata(summary, lesson);
+    document.title = title;
+    document
+      .querySelector('link[rel="canonical"]')
+      ?.setAttribute("href", canonical);
+    for (const [selector, value] of [
+      ['meta[name="description"]', description],
+      ['meta[property="og:title"]', title],
+      ['meta[property="og:description"]', description],
+      ['meta[property="og:url"]', canonical],
+      ['meta[name="twitter:title"]', title],
+      ['meta[name="twitter:description"]', description],
+    ]) {
+      document.querySelector(selector)?.setAttribute("content", value);
+    }
+  }, [summary, lesson]);
 
   return { current, summary, lesson, loadError, selectLesson, requestLesson };
 }

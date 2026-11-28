@@ -1,4 +1,4 @@
-import type { Lesson } from "./schema";
+import type { Lesson } from "./schema.ts";
 
 const genericTips = new Set([
   "These are native Vim motions and work inside NVChad.",

@@ -66,13 +66,19 @@ function groupRows(rows: readonly ReferenceRow[]) {
   }));
 }
 
-export function CommandReference({ query = "" }: { query?: string }) {
+export function CommandReference({
+  title,
+  query = "",
+}: {
+  title: string;
+  query?: string;
+}) {
   const normalized = query.trim().toLowerCase();
   return (
     <section className="command-reference">
       <div className="reference-title">
         <div>
-          <span>nvim / nvchad</span>
+          <h1>{title}</h1>
           <p>editing, navigation, developer tools &amp; practical plugins</p>
         </div>
       </div>

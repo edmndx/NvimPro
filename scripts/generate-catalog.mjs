@@ -104,7 +104,7 @@ if (orderedLessons && !process.argv.includes("--allow-identity-change")) {
     );
 }
 const source = [
-  'import type { LessonSummary } from "./schema";',
+  'import type { LessonSummary } from "./schema.ts";',
   "",
   `export const lessonSummaries = ${JSON.stringify(indexed, null, 2)} satisfies readonly LessonSummary[];`,
   "",

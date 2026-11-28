@@ -7,7 +7,7 @@
 
 A hands-on Vim training ground with interactive lessons, real code challenges, and repetition that builds muscle memory. Inspired by **NvChad**, but also useful for **Neovim and Vim**.
 
-[**Start Training**](https://edmndx.github.io/NvimPro/) · [Source Code](https://github.com/edmndx/NvimPro) · [Report a Bug](https://github.com/edmndx/NvimPro/issues)
+[**Start Training**](https://nvimpro.com/) · [Source Code](https://github.com/edmndx/NvimPro) · [Report a Bug](https://github.com/edmndx/NvimPro/issues)
 
 </div>
 
