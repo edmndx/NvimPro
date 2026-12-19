@@ -136,12 +136,12 @@ const lessons = [
     "reviewItems": [
       {
         "key": "v",
-        "description": "v begins a characterwise selection and Escape returns to Normal mode.",
+        "description": "Begin a characterwise Visual selection at the cursor.",
         "sequence": "v<Esc>"
       },
       {
         "key": "Esc",
-        "description": "v begins a characterwise selection and Escape returns to Normal mode.",
+        "description": "Cancel the active Visual selection and return to Normal mode.",
         "sequence": "v<Esc>"
       }
     ]
@@ -152,13 +152,13 @@ const lessons = [
     "title": "Command-line Mode",
     "eyebrow": "Vim Modes",
     "summary": "Colon opens Command-line mode; Enter executes the command and Escape cancels it.",
-    "detail": "Colon opens Command-line mode; Enter executes the command and Escape cancels it.",
+    "detail": "From Normal mode, press : to open the command prompt. Type set number and press Enter to enable line numbers. Press Esc before Enter to discard the typed command.",
     "keys": [
       ":",
       "Enter",
       "Esc"
     ],
-    "task": "Open Command-line mode and enable line numbers.",
+    "task": "First open Command-line mode and run :set number; on the next step, open : and press Esc to cancel.",
     "sequence": ":set number<Enter>",
     "code": [
       "const items = ['alpha', 'beta', 'gamma'];",
@@ -194,14 +194,14 @@ const lessons = [
     ],
     "commonMistake": "Make sure you are in Normal mode. If unsure, press Escape once and try the sequence again.",
     "challenge": {
-      "instruction": "Open Command-line mode and enable line numbers.",
+      "instruction": "First enable line numbers with :set number and Enter, then practice cancelling : with Esc.",
       "cursor": [
         1,
         0
       ],
       "hints": [
-        "Start in Normal mode at the displayed cursor.",
-        "Follow the task, including any motion, target character, or replacement text.",
+        "Start in Normal mode and press : to open the command prompt.",
+        "On step 1, type set number and press Enter; on step 2, press : and then Esc to cancel.",
         "Compose the command from: :, Enter, Esc."
       ],
       "success": "Command-line Mode produced the requested buffer and cursor state."
@@ -209,7 +209,7 @@ const lessons = [
     "reviewItems": [
       {
         "key": ":",
-        "description": "Open Command-line mode and enable line numbers.",
+        "description": "Open Command-line mode with :, type set number, and press Enter.",
         "sequence": ":set number<Enter>"
       },
       {
@@ -230,7 +230,7 @@ const lessons = [
     "title": "Replace Mode",
     "eyebrow": "Vim Modes",
     "summary": "R enters Replace mode, overwriting existing characters until Escape returns to Normal mode.",
-    "detail": "Start on the first letter inside the quoted label. The surrounding JavaScript declaration stays intact while the text changes.",
+    "detail": "Start on the first letter within the quotes, press R, type mode, and press Esc. Replace mode overwrites existing characters and appends if you keep typing past the end of the line.",
     "keys": [
       "R",
       "Esc"
@@ -367,7 +367,7 @@ const lessons = [
       },
       {
         "key": ":",
-        "description": "Open Command-line mode and enable line numbers.",
+        "description": "Open Command-line mode with :, type set number, and press Enter.",
         "sequence": ":set number<Enter>",
         "code": [
           "const items = ['alpha', 'beta', 'gamma'];",

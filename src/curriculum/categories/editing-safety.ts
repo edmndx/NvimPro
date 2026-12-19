@@ -7,7 +7,7 @@ const lessons = [
     "title": "Undo the Last Change",
     "eyebrow": "Editing Safety",
     "summary": "u reverses the latest change so experimentation stays safe.",
-    "detail": "u reverses the latest change so experimentation stays safe.",
+    "detail": "In Normal mode, press u to undo a change. A single Insert-mode session is usually one undo step, even if you typed several characters.",
     "keys": [
       "x",
       "u"
@@ -79,7 +79,7 @@ const lessons = [
     "title": "Redo an Undo",
     "eyebrow": "Editing Safety",
     "summary": "Ctrl+r reapplies the change most recently removed by undo.",
-    "detail": "Ctrl+r reapplies the change most recently removed by undo.",
+    "detail": "Press Ctrl+r in Normal mode after undoing an edit. In Neovim, making a new edit first creates a different undo branch, which changes what Ctrl+r can redo.",
     "keys": [
       "x",
       "u",

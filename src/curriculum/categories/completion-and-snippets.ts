@@ -43,8 +43,8 @@ const lessons = [
     "id": "completion-docs",
     "title": "Read completion documentation",
     "eyebrow": "Completion & Snippets",
-    "summary": "Ctrl+d scrolls documentation up and Ctrl+f scrolls it down without leaving the completion menu.",
-    "detail": "Ctrl+d scrolls documentation up and Ctrl+f scrolls it down without leaving the completion menu.",
+    "summary": "With an item's documentation visible, Ctrl+d scrolls it up and Ctrl+f scrolls it down without leaving the completion menu.",
+    "detail": "With an item's documentation visible, Ctrl+d scrolls it up and Ctrl+f scrolls it down without leaving the completion menu.",
     "keys": [
       "Ctrl+d",
       "Ctrl+f"
@@ -60,12 +60,12 @@ const lessons = [
     "reviewItems": [
       {
         "key": "Ctrl+d",
-        "description": "In Insert/Select mode with the relevant completion or snippet UI active: Ctrl+d scrolls documentation up and Ctrl+f scrolls it down without leaving the completion menu.",
+        "description": "In Insert/Select mode with the relevant completion or snippet UI active: With an item's documentation visible, Ctrl+d scrolls it up and Ctrl+f scrolls it down without leaving the completion menu.",
         "sequence": "<C-d>"
       },
       {
         "key": "Ctrl+f",
-        "description": "In Insert/Select mode with the relevant completion or snippet UI active: Ctrl+d scrolls documentation up and Ctrl+f scrolls it down without leaving the completion menu.",
+        "description": "In Insert/Select mode with the relevant completion or snippet UI active: With an item's documentation visible, Ctrl+d scrolls it up and Ctrl+f scrolls it down without leaving the completion menu.",
         "sequence": "<C-f>"
       }
     ],
@@ -117,8 +117,8 @@ const lessons = [
     "id": "completion-confirm",
     "title": "Confirm a completion",
     "eyebrow": "Completion & Snippets",
-    "summary": "Enter accepts the selected completion item; NVChad allows the first item to be selected on confirmation.",
-    "detail": "Enter accepts the selected completion item; NVChad allows the first item to be selected on confirmation. The first line is an unfinished JavaScript prefix; the following rows represent the completion UI.",
+    "summary": "With the completion menu visible, Enter inserts the highlighted item. If none is highlighted, the pinned NVChad mapping selects and inserts the first item.",
+    "detail": "With the completion menu visible, Enter inserts the highlighted item. If none is highlighted, the pinned NVChad mapping selects and inserts the first item. The first line is an unfinished JavaScript prefix; the following rows represent the completion UI.",
     "keys": [
       "Enter"
     ],
@@ -133,7 +133,7 @@ const lessons = [
     "reviewItems": [
       {
         "key": "Enter",
-        "description": "In Insert/Select mode with the relevant completion or snippet UI active: Enter accepts the selected completion item; NVChad allows the first item to be selected on confirmation.",
+        "description": "In Insert/Select mode with the relevant completion or snippet UI active: With the completion menu visible, Enter inserts the highlighted item. If none is highlighted, the pinned NVChad mapping selects and inserts the first item.",
         "sequence": "<Enter>"
       }
     ],
@@ -148,7 +148,7 @@ const lessons = [
     "id": "snippet-stops",
     "title": "Move through snippet placeholders",
     "eyebrow": "Completion & Snippets",
-    "summary": "Tab jumps forward and Shift+Tab jumps backward when a LuaSnip placeholder is active.",
+    "summary": "When the completion menu is closed and a LuaSnip placeholder is active, Tab jumps forward and Shift+Tab jumps backward.",
     "detail": "The buffer shows an expanded JavaScript function snippet. With active stops for name, args, and the return expression, Tab jumps forward and Shift+Tab jumps backward.",
     "keys": [
       "Tab",
@@ -165,12 +165,12 @@ const lessons = [
     "reviewItems": [
       {
         "key": "Tab",
-        "description": "In Insert/Select mode with the relevant completion or snippet UI active: Tab jumps forward and Shift+Tab jumps backward when a LuaSnip placeholder is active.",
+        "description": "In Insert/Select mode with the relevant completion or snippet UI active: When the completion menu is closed and a LuaSnip placeholder is active, Tab jumps forward and Shift+Tab jumps backward.",
         "sequence": "<Tab>"
       },
       {
         "key": "Shift+Tab",
-        "description": "In Insert/Select mode with the relevant completion or snippet UI active: Tab jumps forward and Shift+Tab jumps backward when a LuaSnip placeholder is active.",
+        "description": "In Insert/Select mode with the relevant completion or snippet UI active: When the completion menu is closed and a LuaSnip placeholder is active, Tab jumps forward and Shift+Tab jumps backward.",
         "sequence": "<S-Tab>"
       }
     ],
@@ -185,8 +185,8 @@ const lessons = [
     "id": "tab-context",
     "title": "Know what Tab will do",
     "eyebrow": "Completion & Snippets",
-    "summary": "In Insert mode Tab first selects completion, otherwise jumps through a snippet, and only then falls back; in Normal mode NVChad uses Tab for buffers.",
-    "detail": "Check the mode and visible UI before interpreting Tab.",
+    "summary": "In Insert or Select mode, Tab and Shift+Tab select completion items first, then use applicable snippet actions, then fall back.",
+    "detail": "With the menu closed, Tab can expand a snippet or jump forward. Shift+Tab can jump backward. In Normal mode, these keys cycle buffers when NVChad's tabufline is enabled.",
     "keys": [
       "Tab",
       "Shift+Tab"
@@ -202,12 +202,12 @@ const lessons = [
     "reviewItems": [
       {
         "key": "Tab",
-        "description": "In Insert/Select mode with the relevant completion or snippet UI active: In Insert mode Tab first selects completion, otherwise jumps through a snippet, and only then falls back; in Normal mode NVChad uses Tab for buffers.",
+        "description": "In Insert/Select mode with the relevant completion or snippet UI active: In Insert or Select mode, Tab and Shift+Tab select completion items first, then use applicable snippet actions, then fall back.",
         "sequence": "<Tab>"
       },
       {
         "key": "Shift+Tab",
-        "description": "In Insert/Select mode with the relevant completion or snippet UI active: In Insert mode Tab first selects completion, otherwise jumps through a snippet, and only then falls back; in Normal mode NVChad uses Tab for buffers.",
+        "description": "In Insert/Select mode with the relevant completion or snippet UI active: In Insert or Select mode, Tab and Shift+Tab select completion items first, then use applicable snippet actions, then fall back.",
         "sequence": "<S-Tab>"
       }
     ],
@@ -277,7 +277,7 @@ const lessons = [
       },
       {
         "key": "Ctrl+d",
-        "description": "In Insert/Select mode with the relevant completion or snippet UI active: Ctrl+d scrolls documentation up and Ctrl+f scrolls it down without leaving the completion menu.",
+        "description": "In Insert/Select mode with the relevant completion or snippet UI active: With an item's documentation visible, Ctrl+d scrolls it up and Ctrl+f scrolls it down without leaving the completion menu.",
         "sequence": "<C-d>",
         "code": [
           "transform(input, options)",
@@ -292,7 +292,7 @@ const lessons = [
       },
       {
         "key": "Ctrl+f",
-        "description": "In Insert/Select mode with the relevant completion or snippet UI active: Ctrl+d scrolls documentation up and Ctrl+f scrolls it down without leaving the completion menu.",
+        "description": "In Insert/Select mode with the relevant completion or snippet UI active: With an item's documentation visible, Ctrl+d scrolls it up and Ctrl+f scrolls it down without leaving the completion menu.",
         "sequence": "<C-f>",
         "code": [
           "transform(input, options)",
@@ -337,7 +337,7 @@ const lessons = [
       },
       {
         "key": "Enter",
-        "description": "In Insert/Select mode with the relevant completion or snippet UI active: Enter accepts the selected completion item; NVChad allows the first item to be selected on confirmation.",
+        "description": "In Insert/Select mode with the relevant completion or snippet UI active: With the completion menu visible, Enter inserts the highlighted item. If none is highlighted, the pinned NVChad mapping selects and inserts the first item.",
         "sequence": "<Enter>",
         "code": [
           "const result = trans",
@@ -352,7 +352,7 @@ const lessons = [
       },
       {
         "key": "Tab",
-        "description": "In Insert/Select mode with the relevant completion or snippet UI active: Tab jumps forward and Shift+Tab jumps backward when a LuaSnip placeholder is active.",
+        "description": "In Insert/Select mode with the relevant completion or snippet UI active: When the completion menu is closed and a LuaSnip placeholder is active, Tab jumps forward and Shift+Tab jumps backward.",
         "sequence": "<Tab>",
         "code": [
           "function name(args) {",
@@ -367,7 +367,7 @@ const lessons = [
       },
       {
         "key": "Shift+Tab",
-        "description": "In Insert/Select mode with the relevant completion or snippet UI active: Tab jumps forward and Shift+Tab jumps backward when a LuaSnip placeholder is active.",
+        "description": "In Insert/Select mode with the relevant completion or snippet UI active: When the completion menu is closed and a LuaSnip placeholder is active, Tab jumps forward and Shift+Tab jumps backward.",
         "sequence": "<S-Tab>",
         "code": [
           "function name(args) {",

@@ -7,7 +7,7 @@ const lessons = [
     "title": "Buffers, windows, and tab pages",
     "eyebrow": "Windows, Buffers & Tabs",
     "summary": "A buffer holds text, a window views a buffer, and a tab page owns a window layout.",
-    "detail": "Floating windows are temporary UI windows; the terminal category applies that idea without duplicating its controls.",
+    "detail": "Run :ls then Enter to list buffers and their numbers. Run :tabs then Enter to list native tab pages and their windows. These numbers identify different things.",
     "keys": [
       ":ls",
       ":tabs"
@@ -23,12 +23,12 @@ const lessons = [
     "reviewItems": [
       {
         "key": ":ls",
-        "description": "A buffer holds text, a window views a buffer, and a tab page owns a window layout.",
+        "description": "List buffers and their numbers. Use a buffer number with :buffer, for example :buffer 2 followed by Enter.",
         "sequence": ":ls<Enter>"
       },
       {
         "key": ":tabs",
-        "description": "A buffer holds text, a window views a buffer, and a tab page owns a window layout.",
+        "description": "List native tab pages and their windows. Use the tab page number before gt to jump directly to that tab.",
         "sequence": ":tabs<Enter>"
       }
     ],
@@ -44,7 +44,7 @@ const lessons = [
     "title": "Open horizontal and vertical splits",
     "eyebrow": "Windows, Buffers & Tabs",
     "summary": "Ctrl+w s splits horizontally and Ctrl+w v splits vertically.",
-    "detail": "Ctrl+w s splits horizontally and Ctrl+w v splits vertically.",
+    "detail": "In Normal mode, press Ctrl+w, then s or v. Both shortcuts open a second view of the current buffer. To open a different file in the new window, type :split path or :vsplit path and press Enter.",
     "keys": [
       "Ctrl+w s",
       "Ctrl+w v"
@@ -60,12 +60,12 @@ const lessons = [
     "reviewItems": [
       {
         "key": "Ctrl+w s",
-        "description": "Ctrl+w s splits horizontally and Ctrl+w v splits vertically.",
+        "description": "Split into upper and lower windows that show the same buffer.",
         "sequence": "<C-w>s"
       },
       {
         "key": "Ctrl+w v",
-        "description": "Ctrl+w s splits horizontally and Ctrl+w v splits vertically.",
+        "description": "Split into side-by-side windows that show the same buffer.",
         "sequence": "<C-w>v"
       }
     ],
@@ -81,7 +81,7 @@ const lessons = [
     "title": "Navigate splits",
     "eyebrow": "Windows, Buffers & Tabs",
     "summary": "NVChad maps Ctrl+h/j/k/l to move between editor windows.",
-    "detail": "Use directional navigation after creating a split; opening and resizing windows are taught separately.",
+    "detail": "Start in Normal mode with a split in the direction you want to move. In plain Vim or Neovim, press Ctrl+w followed by h, j, k, or l.",
     "keys": [
       "Ctrl+h",
       "Ctrl+j",
@@ -99,22 +99,22 @@ const lessons = [
     "reviewItems": [
       {
         "key": "Ctrl+h",
-        "description": "NVChad maps Ctrl+h/j/k/l to move between editor windows.",
+        "description": "Move to the split on the left with the NvChad mapping.",
         "sequence": "<C-h>"
       },
       {
         "key": "Ctrl+j",
-        "description": "NVChad maps Ctrl+h/j/k/l to move between editor windows.",
+        "description": "Move to the split below with the NvChad mapping.",
         "sequence": "<C-j>"
       },
       {
         "key": "Ctrl+k",
-        "description": "NVChad maps Ctrl+h/j/k/l to move between editor windows.",
+        "description": "Move to the split above with the NvChad mapping.",
         "sequence": "<C-k>"
       },
       {
         "key": "Ctrl+l",
-        "description": "NVChad maps Ctrl+h/j/k/l to move between editor windows.",
+        "description": "Move to the split on the right with the NvChad mapping.",
         "sequence": "<C-l>"
       }
     ],
@@ -129,8 +129,8 @@ const lessons = [
     "id": "resize-splits",
     "title": "Resize and equalize splits",
     "eyebrow": "Windows, Buffers & Tabs",
-    "summary": "Ctrl+w = equalizes windows; +, -, <, and > adjust height or width.",
-    "detail": "Ctrl+w = equalizes windows; +, -, <, and > adjust height or width.",
+    "summary": "In Normal mode, Ctrl+w = equalizes splits. Use Ctrl+w + or - for height and Ctrl+w > or < for width.",
+    "detail": "Focus the split to resize. Press Ctrl+w before each adjustment key. An optional count goes before Ctrl+w. For example, press 3, then Ctrl+w, then + to grow the split by up to three rows.",
     "keys": [
       "Ctrl+w =",
       "Ctrl+w +",
@@ -149,27 +149,27 @@ const lessons = [
     "reviewItems": [
       {
         "key": "Ctrl+w =",
-        "description": "Ctrl+w = equalizes windows; +, -, <, and > adjust height or width.",
+        "description": "Equalize the split sizes.",
         "sequence": "<C-w>="
       },
       {
         "key": "Ctrl+w +",
-        "description": "Ctrl+w = equalizes windows; +, -, <, and > adjust height or width.",
+        "description": "Increase the focused window's height. An optional count sets the number of rows.",
         "sequence": "<C-w>+"
       },
       {
         "key": "Ctrl+w -",
-        "description": "Ctrl+w = equalizes windows; +, -, <, and > adjust height or width.",
+        "description": "Decrease the focused window's height. An optional count sets the number of rows.",
         "sequence": "<C-w>-"
       },
       {
         "key": "Ctrl+w <",
-        "description": "Ctrl+w = equalizes windows; +, -, <, and > adjust height or width.",
+        "description": "Decrease the focused window's width. An optional count sets the number of columns.",
         "sequence": "<C-w><"
       },
       {
         "key": "Ctrl+w >",
-        "description": "Ctrl+w = equalizes windows; +, -, <, and > adjust height or width.",
+        "description": "Increase the focused window's width. An optional count sets the number of columns.",
         "sequence": "<C-w>>"
       }
     ],
@@ -185,7 +185,7 @@ const lessons = [
     "title": "Close windows safely",
     "eyebrow": "Windows, Buffers & Tabs",
     "summary": "Ctrl+w c closes the current window while Ctrl+w o keeps only the current window.",
-    "detail": "Ctrl+w c closes the current window while Ctrl+w o keeps only the current window.",
+    "detail": "Use these shortcuts in Normal mode when multiple windows are open; Ctrl+w c cannot close the last window. Because Neovim enables 'hidden' by default, closing a window hides an unsaved buffer in memory rather than discarding it, and Neovim warns if you quit before saving.",
     "keys": [
       "Ctrl+w c",
       "Ctrl+w o"
@@ -201,12 +201,12 @@ const lessons = [
     "reviewItems": [
       {
         "key": "Ctrl+w c",
-        "description": "Ctrl+w c closes the current window while Ctrl+w o keeps only the current window.",
+        "description": "Close the focused window.",
         "sequence": "<C-w>c"
       },
       {
         "key": "Ctrl+w o",
-        "description": "Ctrl+w c closes the current window while Ctrl+w o keeps only the current window.",
+        "description": "Keep the focused window and close other windows in this tab page.",
         "sequence": "<C-w>o"
       }
     ],
@@ -222,7 +222,7 @@ const lessons = [
     "title": "Manage tabufline buffers",
     "eyebrow": "Windows, Buffers & Tabs",
     "summary": "When NVChad's tabufline is enabled, it exposes open buffers without turning them into native tab pages.",
-    "detail": "With tabufline enabled, Space b creates a buffer, Tab and Shift+Tab cycle, and Space x closes the selected buffer; these mappings are not created when tabufline is disabled.",
+    "detail": "In Normal mode with NvChad's tabufline enabled, Space b creates a buffer, Tab goes to the next buffer, Shift+Tab goes to the previous buffer, and Space x closes the current buffer.",
     "keys": [
       "Space b",
       "Tab",
@@ -240,22 +240,22 @@ const lessons = [
     "reviewItems": [
       {
         "key": "Space b",
-        "description": "When NVChad's tabufline is enabled, it exposes open buffers without turning them into native tab pages.",
+        "description": "Create a new buffer with the tabufline mapping.",
         "sequence": "<Space>b"
       },
       {
         "key": "Tab",
-        "description": "When NVChad's tabufline is enabled, it exposes open buffers without turning them into native tab pages.",
+        "description": "Go to the next buffer with the tabufline mapping.",
         "sequence": "<Tab>"
       },
       {
         "key": "Shift+Tab",
-        "description": "When NVChad's tabufline is enabled, it exposes open buffers without turning them into native tab pages.",
+        "description": "Go to the previous buffer with the tabufline mapping.",
         "sequence": "<S-Tab>"
       },
       {
         "key": "Space x",
-        "description": "When NVChad's tabufline is enabled, it exposes open buffers without turning them into native tab pages.",
+        "description": "Close the current buffer with the tabufline mapping.",
         "sequence": "<Space>x"
       }
     ],
@@ -270,41 +270,41 @@ const lessons = [
     "id": "tab-pages",
     "title": "Work with native tab pages",
     "eyebrow": "Windows, Buffers & Tabs",
-    "summary": ":tabnew creates a tab page, gt and gT navigate, and :tabclose closes the current tab page.",
-    "detail": ":tabnew creates a tab page, gt and gT navigate, and :tabclose closes the current tab page.",
+    "summary": "In Normal mode, gt goes to the next native tab page and gT goes to the previous one. Both wrap at the ends.",
+    "detail": "To jump directly to a numbered tab page, type its number before gt. For example, 3gt jumps to tab page 3. Before gT, the number instead tells Vim how many tab pages to move back. For example, 2gT moves back two tabs. Use :tabs followed by Enter to see the tab numbers.",
     "keys": [
       ":tabnew",
       "gt",
       "gT",
       ":tabclose"
     ],
-    "task": "Create, navigate, and close a native tab page.",
+    "task": "Run :tabnew and press Enter. Press gt for the next tab and gT to go back. Run :tabclose and press Enter.",
     "sequence": ":tabnew<Enter>gtgT:tabclose<Enter>",
     "code": [
       "tab 1: editor + tests",
       "tab 2: git review",
       "-- each tab owns its window layout"
     ],
-    "tip": "Keep your hands on the home row.",
+    "tip": "Run :tabnew followed by Enter to open a tab after the current one. Run :tabclose followed by Enter to close the current tab page when more than one is open.",
     "reviewItems": [
       {
         "key": ":tabnew",
-        "description": ":tabnew creates a tab page, gt and gT navigate, and :tabclose closes the current tab page.",
+        "description": "Open an empty tab page after the current one. Press Enter to run it.",
         "sequence": ":tabnew<Enter>"
       },
       {
         "key": "gt",
-        "description": ":tabnew creates a tab page, gt and gT navigate, and :tabclose closes the current tab page.",
+        "description": "Go to the next tab page. Put the tab number first to jump directly, for example 3gt for tab page 3.",
         "sequence": "gt"
       },
       {
         "key": "gT",
-        "description": ":tabnew creates a tab page, gt and gT navigate, and :tabclose closes the current tab page.",
+        "description": "Go to the previous tab page. Put a count first to go back that many tabs, for example 2gT.",
         "sequence": "gT"
       },
       {
         "key": ":tabclose",
-        "description": ":tabnew creates a tab page, gt and gT navigate, and :tabclose closes the current tab page.",
+        "description": "Close the current tab page when more than one is open. Press Enter to run it.",
         "sequence": ":tabclose<Enter>"
       }
     ],
@@ -358,7 +358,7 @@ const lessons = [
     "reviewItems": [
       {
         "key": ":ls",
-        "description": "A buffer holds text, a window views a buffer, and a tab page owns a window layout.",
+        "description": "List buffers and their numbers. Use a buffer number with :buffer, for example :buffer 2 followed by Enter.",
         "sequence": ":ls<Enter>",
         "code": [
           "buffer 1: init.lua",
@@ -373,7 +373,7 @@ const lessons = [
       },
       {
         "key": ":tabs",
-        "description": "A buffer holds text, a window views a buffer, and a tab page owns a window layout.",
+        "description": "List native tab pages and their windows. Use the tab page number before gt to jump directly to that tab.",
         "sequence": ":tabs<Enter>",
         "code": [
           "buffer 1: init.lua",
@@ -388,7 +388,7 @@ const lessons = [
       },
       {
         "key": "Ctrl+w s",
-        "description": "Ctrl+w s splits horizontally and Ctrl+w v splits vertically.",
+        "description": "Split into upper and lower windows that show the same buffer.",
         "sequence": "<C-w>s",
         "code": [
           "const settings = { theme: 'onedark' };",
@@ -403,7 +403,7 @@ const lessons = [
       },
       {
         "key": "Ctrl+w v",
-        "description": "Ctrl+w s splits horizontally and Ctrl+w v splits vertically.",
+        "description": "Split into side-by-side windows that show the same buffer.",
         "sequence": "<C-w>v",
         "code": [
           "const settings = { theme: 'onedark' };",
@@ -418,7 +418,7 @@ const lessons = [
       },
       {
         "key": "Ctrl+h",
-        "description": "NVChad maps Ctrl+h/j/k/l to move between editor windows.",
+        "description": "Move to the split on the left with the NvChad mapping.",
         "sequence": "<C-h>",
         "code": [
           "left window: init.lua",
@@ -433,7 +433,7 @@ const lessons = [
       },
       {
         "key": "Ctrl+j",
-        "description": "NVChad maps Ctrl+h/j/k/l to move between editor windows.",
+        "description": "Move to the split below with the NvChad mapping.",
         "sequence": "<C-j>",
         "code": [
           "left window: init.lua",
@@ -448,7 +448,7 @@ const lessons = [
       },
       {
         "key": "Ctrl+k",
-        "description": "NVChad maps Ctrl+h/j/k/l to move between editor windows.",
+        "description": "Move to the split above with the NvChad mapping.",
         "sequence": "<C-k>",
         "code": [
           "left window: init.lua",
@@ -463,7 +463,7 @@ const lessons = [
       },
       {
         "key": "Ctrl+l",
-        "description": "NVChad maps Ctrl+h/j/k/l to move between editor windows.",
+        "description": "Move to the split on the right with the NvChad mapping.",
         "sequence": "<C-l>",
         "code": [
           "left window: init.lua",
@@ -478,7 +478,7 @@ const lessons = [
       },
       {
         "key": "Ctrl+w =",
-        "description": "Ctrl+w = equalizes windows; +, -, <, and > adjust height or width.",
+        "description": "Equalize the split sizes.",
         "sequence": "<C-w>=",
         "code": [
           "left window | right window",
@@ -493,7 +493,7 @@ const lessons = [
       },
       {
         "key": "Ctrl+w +",
-        "description": "Ctrl+w = equalizes windows; +, -, <, and > adjust height or width.",
+        "description": "Increase the focused window's height. An optional count sets the number of rows.",
         "sequence": "<C-w>+",
         "code": [
           "left window | right window",
@@ -508,7 +508,7 @@ const lessons = [
       },
       {
         "key": "Ctrl+w -",
-        "description": "Ctrl+w = equalizes windows; +, -, <, and > adjust height or width.",
+        "description": "Decrease the focused window's height. An optional count sets the number of rows.",
         "sequence": "<C-w>-",
         "code": [
           "left window | right window",
@@ -523,7 +523,7 @@ const lessons = [
       },
       {
         "key": "Ctrl+w <",
-        "description": "Ctrl+w = equalizes windows; +, -, <, and > adjust height or width.",
+        "description": "Decrease the focused window's width. An optional count sets the number of columns.",
         "sequence": "<C-w><",
         "code": [
           "left window | right window",
@@ -538,7 +538,7 @@ const lessons = [
       },
       {
         "key": "Ctrl+w >",
-        "description": "Ctrl+w = equalizes windows; +, -, <, and > adjust height or width.",
+        "description": "Increase the focused window's width. An optional count sets the number of columns.",
         "sequence": "<C-w>>",
         "code": [
           "left window | right window",
@@ -553,7 +553,7 @@ const lessons = [
       },
       {
         "key": "Ctrl+w c",
-        "description": "Ctrl+w c closes the current window while Ctrl+w o keeps only the current window.",
+        "description": "Close the focused window.",
         "sequence": "<C-w>c",
         "code": [
           "window 1",
@@ -568,7 +568,7 @@ const lessons = [
       },
       {
         "key": "Ctrl+w o",
-        "description": "Ctrl+w c closes the current window while Ctrl+w o keeps only the current window.",
+        "description": "Keep the focused window and close other windows in this tab page.",
         "sequence": "<C-w>o",
         "code": [
           "window 1",
@@ -583,7 +583,7 @@ const lessons = [
       },
       {
         "key": "Space b",
-        "description": "When NVChad's tabufline is enabled, it exposes open buffers without turning them into native tab pages.",
+        "description": "Create a new buffer with the tabufline mapping.",
         "sequence": "<Space>b",
         "code": [
           "init.lua  mappings.lua  plugins.lua",
@@ -598,7 +598,7 @@ const lessons = [
       },
       {
         "key": "Tab",
-        "description": "When NVChad's tabufline is enabled, it exposes open buffers without turning them into native tab pages.",
+        "description": "Go to the next buffer with the tabufline mapping.",
         "sequence": "<Tab>",
         "code": [
           "init.lua  mappings.lua  plugins.lua",
@@ -613,7 +613,7 @@ const lessons = [
       },
       {
         "key": "Shift+Tab",
-        "description": "When NVChad's tabufline is enabled, it exposes open buffers without turning them into native tab pages.",
+        "description": "Go to the previous buffer with the tabufline mapping.",
         "sequence": "<S-Tab>",
         "code": [
           "init.lua  mappings.lua  plugins.lua",
@@ -628,7 +628,7 @@ const lessons = [
       },
       {
         "key": "Space x",
-        "description": "When NVChad's tabufline is enabled, it exposes open buffers without turning them into native tab pages.",
+        "description": "Close the current buffer with the tabufline mapping.",
         "sequence": "<Space>x",
         "code": [
           "init.lua  mappings.lua  plugins.lua",
@@ -643,7 +643,7 @@ const lessons = [
       },
       {
         "key": ":tabnew",
-        "description": ":tabnew creates a tab page, gt and gT navigate, and :tabclose closes the current tab page.",
+        "description": "Open an empty tab page after the current one. Press Enter to run it.",
         "sequence": ":tabnew<Enter>",
         "code": [
           "tab 1: editor + tests",
@@ -658,7 +658,7 @@ const lessons = [
       },
       {
         "key": "gt",
-        "description": ":tabnew creates a tab page, gt and gT navigate, and :tabclose closes the current tab page.",
+        "description": "Go to the next tab page. Put the tab number first to jump directly, for example 3gt for tab page 3.",
         "sequence": "gt",
         "code": [
           "tab 1: editor + tests",
@@ -673,7 +673,7 @@ const lessons = [
       },
       {
         "key": "gT",
-        "description": ":tabnew creates a tab page, gt and gT navigate, and :tabclose closes the current tab page.",
+        "description": "Go to the previous tab page. Put a count first to go back that many tabs, for example 2gT.",
         "sequence": "gT",
         "code": [
           "tab 1: editor + tests",
@@ -688,7 +688,7 @@ const lessons = [
       },
       {
         "key": ":tabclose",
-        "description": ":tabnew creates a tab page, gt and gT navigate, and :tabclose closes the current tab page.",
+        "description": "Close the current tab page when more than one is open. Press Enter to run it.",
         "sequence": ":tabclose<Enter>",
         "code": [
           "tab 1: editor + tests",

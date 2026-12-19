@@ -40,8 +40,8 @@ const lessons = [
     "id": "lsp-hover",
     "title": "Inspect a symbol",
     "eyebrow": "Coding Intelligence",
-    "summary": "K asks the language server for hover documentation.",
-    "detail": "K asks the language server for hover documentation.",
+    "summary": "In Normal mode, place the cursor on the symbol and press K to request hover documentation from an attached server.",
+    "detail": "When K uses Neovim's default LSP hover mapping, press K again while the preview is visible to focus and scroll it. Press q from inside the preview to close it.",
     "keys": [
       "K"
     ],
@@ -55,7 +55,7 @@ const lessons = [
     "reviewItems": [
       {
         "key": "K",
-        "description": "K asks the language server for hover documentation.",
+        "description": "In Normal mode, place the cursor on the symbol and press K to request hover documentation from an attached server.",
         "sequence": "K"
       }
     ],
@@ -123,12 +123,12 @@ const lessons = [
     "reviewItems": [
       {
         "key": ":Mason",
-        "description": ":Mason opens the package UI; :MasonInstallAll installs configured tools.",
+        "description": "Open Mason's interactive package manager for LSP servers, linters, and formatters.",
         "sequence": ":Mason<Enter>"
       },
       {
         "key": ":MasonInstallAll",
-        "description": ":Mason opens the package UI; :MasonInstallAll installs configured tools.",
+        "description": "Run NVChad UI's helper command to install tools derived from your configured servers and formatters.",
         "sequence": ":MasonInstallAll<Enter>"
       }
     ],
@@ -185,7 +185,7 @@ const lessons = [
       },
       {
         "key": "K",
-        "description": "K asks the language server for hover documentation.",
+        "description": "In Normal mode, place the cursor on the symbol and press K to request hover documentation from an attached server.",
         "sequence": "K",
         "code": [
           "const maximum = Math.max(12, 8);",

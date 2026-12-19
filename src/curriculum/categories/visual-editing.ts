@@ -7,7 +7,7 @@ const lessons = [
     "title": "Visual Mode Operators",
     "eyebrow": "Visual Editing",
     "summary": "A visual selection can be deleted, changed, or yanked with d, c, and y.",
-    "detail": "A visual selection can be deleted, changed, or yanked with d, c, and y.",
+    "detail": "Start within a word and type viw to enter Visual mode and select the whole word. Press d to delete, c to change, or y to yank. If you choose c, type the replacement and press Esc.",
     "keys": [
       "d",
       "c",
@@ -55,26 +55,26 @@ const lessons = [
         0
       ],
       "hints": [
-        "Start in Normal mode at the displayed cursor.",
-        "Follow the task, including any motion, target character, or replacement text.",
-        "Compose the command from: d, c, y."
+        "Start in Normal mode on the word and select it with viw.",
+        "With the word highlighted in Visual mode, press d to delete it.",
+        "Compose the command from: v, i, w, d."
       ],
       "success": "Visual Mode Operators produced the requested buffer and cursor state."
     },
     "reviewItems": [
       {
         "key": "d",
-        "description": "Select the current word and delete it.",
+        "description": "Start inside the word, select it with viw, then press d.",
         "sequence": "viwd"
       },
       {
         "key": "c",
-        "description": "Select the current word and change it to updated.",
+        "description": "Select the word with viw, press c, type updated, and press Esc.",
         "sequence": "viwcupdated<Esc>"
       },
       {
         "key": "y",
-        "description": "Select the current word and yank it.",
+        "description": "Select the word with viw, then press y.",
         "sequence": "viwy"
       }
     ]
@@ -85,7 +85,7 @@ const lessons = [
     "title": "Switch Selection Ends",
     "eyebrow": "Visual Editing",
     "summary": "While selecting, o moves the cursor to the opposite end of the selection.",
-    "detail": "While selecting, o moves the cursor to the opposite end of the selection.",
+    "detail": "With the Visual selection active, o switches the cursor to the opposite endpoint while keeping the same text selected. You can then adjust that end with movement keys.",
     "keys": [
       "v",
       "o"
@@ -132,9 +132,9 @@ const lessons = [
         0
       ],
       "hints": [
-        "Start in Normal mode at the displayed cursor.",
-        "Follow the task, including any motion, target character, or replacement text.",
-        "Compose the command from: v, o."
+        "Start in Normal mode and select the current word with viw.",
+        "While Visual mode stays active, press o to move the cursor to the selection's start.",
+        "Compose the command from: v, i, w, o."
       ],
       "success": "Switch Selection Ends produced the requested buffer and cursor state."
     },
@@ -157,7 +157,7 @@ const lessons = [
     "title": "Visual Line Mode",
     "eyebrow": "Visual Editing",
     "summary": "V selects complete lines; Escape cancels and returns to Normal mode.",
-    "detail": "V selects complete lines; Escape cancels and returns to Normal mode.",
+    "detail": "Press uppercase V from Normal mode to select the current full line. Use j or k to extend the selection by whole lines, then press Esc to leave Visual mode without editing.",
     "keys": [
       "V",
       "Esc"
@@ -213,12 +213,12 @@ const lessons = [
     "reviewItems": [
       {
         "key": "V",
-        "description": "V selects complete lines; Escape cancels and returns to Normal mode.",
+        "description": "Enter Visual Line mode and select the entire current line.",
         "sequence": "V<Esc>"
       },
       {
         "key": "Esc",
-        "description": "V selects complete lines; Escape cancels and returns to Normal mode.",
+        "description": "Cancel Visual Line mode and return to Normal mode without changing text.",
         "sequence": "V<Esc>"
       }
     ]
@@ -276,9 +276,9 @@ const lessons = [
         0
       ],
       "hints": [
-        "Start in Normal mode at the displayed cursor.",
-        "Follow the task, including any motion, target character, or replacement text.",
-        "Compose the command from: V, o."
+        "Press V to select the current line, then j to include the line below.",
+        "Press o while Visual Line mode is active to move the cursor to the top line of the selection.",
+        "Compose the command from: V, j, o."
       ],
       "success": "Switch Visual Line Ends produced the requested buffer and cursor state."
     },
@@ -301,7 +301,7 @@ const lessons = [
     "title": "Visual Line Operators",
     "eyebrow": "Visual Editing",
     "summary": "Linewise selections work naturally with delete and yank operators.",
-    "detail": "Linewise selections work naturally with delete and yank operators.",
+    "detail": "Press V, extend across lines with motions such as j or k, then apply d to delete whole lines or y to yank them as a linewise register entry.",
     "keys": [
       "V",
       "d",
@@ -349,9 +349,9 @@ const lessons = [
         0
       ],
       "hints": [
-        "Start in Normal mode at the displayed cursor.",
-        "Follow the task, including any motion, target character, or replacement text.",
-        "Compose the command from: V, d, y."
+        "Press V to start a linewise selection, then j to include the next line.",
+        "Press y to yank both selected lines and return to Normal mode.",
+        "Compose the command from: V, j, y."
       ],
       "success": "Visual Line Operators produced the requested buffer and cursor state."
     },
@@ -404,7 +404,7 @@ const lessons = [
     "reviewItems": [
       {
         "key": "d",
-        "description": "Select the current word and delete it.",
+        "description": "Start inside the word, select it with viw, then press d.",
         "sequence": "viwd",
         "code": [
           "settings.lineNumbers = true;",
@@ -418,7 +418,7 @@ const lessons = [
       },
       {
         "key": "c",
-        "description": "Select the current word and change it to updated.",
+        "description": "Select the word with viw, press c, type updated, and press Esc.",
         "sequence": "viwcupdated<Esc>",
         "code": [
           "settings.lineNumbers = true;",
@@ -432,7 +432,7 @@ const lessons = [
       },
       {
         "key": "y",
-        "description": "Select the current word and yank it.",
+        "description": "Select the word with viw, then press y.",
         "sequence": "viwy",
         "code": [
           "settings.lineNumbers = true;",

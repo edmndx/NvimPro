@@ -38,7 +38,7 @@ const lessons = [
     "id": "live-grep",
     "title": "Search the whole project",
     "eyebrow": "Telescope Workflows",
-    "summary": "Space f w runs Telescope live grep. Ripgrep must be installed.",
+    "summary": "In NVChad Normal mode, Space f w opens Telescope live grep for the current working directory. Ripgrep must be installed.",
     "detail": "After live grep opens, type a query, choose a match, and press Enter. Ripgrep must be installed and available on PATH.",
     "keys": [
       "Space fw"
@@ -54,7 +54,7 @@ const lessons = [
     "reviewItems": [
       {
         "key": "Space fw",
-        "description": "Space f w runs Telescope live grep. Ripgrep must be installed.",
+        "description": "In NVChad Normal mode, Space f w opens Telescope live grep for the current working directory. Ripgrep must be installed.",
         "sequence": "<Space>fw"
       }
     ],
@@ -149,17 +149,17 @@ const lessons = [
     "reviewItems": [
       {
         "key": "Space fh",
-        "description": "Space f h searches help, Space f o reopens old files, and Space m a lists marks.",
+        "description": "Open Telescope's Neovim help-tag picker in NVChad.",
         "sequence": "<Space>fh"
       },
       {
         "key": "Space fo",
-        "description": "Space f h searches help, Space f o reopens old files, and Space m a lists marks.",
+        "description": "Open Telescope's recently opened files (oldfiles) picker.",
         "sequence": "<Space>fo"
       },
       {
         "key": "Space ma",
-        "description": "Space f h searches help, Space f o reopens old files, and Space m a lists marks.",
+        "description": "Open Telescope's searchable list of Vim marks.",
         "sequence": "<Space>ma"
       }
     ],
@@ -174,8 +174,8 @@ const lessons = [
     "id": "telescope-git-buffer",
     "title": "Search Git and the current buffer",
     "eyebrow": "Telescope Workflows",
-    "summary": "Space g t shows Git status, Space c m shows commits, and Space f z searches within the current buffer.",
-    "detail": "Space g t shows Git status, Space c m shows commits, and Space f z searches within the current buffer.",
+    "summary": "From a Git working tree, Space g t opens Git status and Space c m opens commit history. Space f z searches only the current buffer.",
+    "detail": "From a Git working tree, Space g t opens Git status and Space c m opens commit history. Space f z searches only the current buffer.",
     "keys": [
       "Space gt",
       "Space cm",
@@ -192,17 +192,17 @@ const lessons = [
     "reviewItems": [
       {
         "key": "Space gt",
-        "description": "Space g t shows Git status, Space c m shows commits, and Space f z searches within the current buffer.",
+        "description": "From a Git repository, open Telescope's Git status picker.",
         "sequence": "<Space>gt"
       },
       {
         "key": "Space cm",
-        "description": "Space g t shows Git status, Space c m shows commits, and Space f z searches within the current buffer.",
+        "description": "From a Git repository, open Telescope's Git commit history picker.",
         "sequence": "<Space>cm"
       },
       {
         "key": "Space fz",
-        "description": "Space g t shows Git status, Space c m shows commits, and Space f z searches within the current buffer.",
+        "description": "Fuzzy-find lines strictly within the current buffer.",
         "sequence": "<Space>fz"
       }
     ],
@@ -217,8 +217,8 @@ const lessons = [
     "id": "telescope-picker-navigation",
     "title": "Navigate a Telescope picker",
     "eyebrow": "Telescope Workflows",
-    "summary": "Ctrl+n and Ctrl+p move, Enter opens the selected result, and Ctrl+c closes the picker.",
-    "detail": "Ctrl+n and Ctrl+p move, Enter opens the selected result, and Ctrl+c closes the picker.",
+    "summary": "In the focused Telescope prompt in Insert mode, Ctrl+n selects the next result, Ctrl+p selects the previous result, Enter opens it, and Ctrl+c closes the picker.",
+    "detail": "If you leave the picker prompt's Insert mode, use j and k to move and Esc to close in picker Normal mode.",
     "keys": [
       "Ctrl+n",
       "Ctrl+p",
@@ -236,22 +236,22 @@ const lessons = [
     "reviewItems": [
       {
         "key": "Ctrl+n",
-        "description": "Inside an open Telescope picker: Ctrl+n and Ctrl+p move, Enter opens the selected result, and Ctrl+c closes the picker.",
+        "description": "In Telescope's Insert-mode prompt, select the next result.",
         "sequence": "<C-n>"
       },
       {
         "key": "Ctrl+p",
-        "description": "Inside an open Telescope picker: Ctrl+n and Ctrl+p move, Enter opens the selected result, and Ctrl+c closes the picker.",
+        "description": "In Telescope's Insert-mode prompt, select the previous result.",
         "sequence": "<C-p>"
       },
       {
         "key": "Enter",
-        "description": "Inside an open Telescope picker: Ctrl+n and Ctrl+p move, Enter opens the selected result, and Ctrl+c closes the picker.",
+        "description": "Open the currently highlighted Telescope result in the active window.",
         "sequence": "<Enter>"
       },
       {
         "key": "Ctrl+c",
-        "description": "Inside an open Telescope picker: Ctrl+n and Ctrl+p move, Enter opens the selected result, and Ctrl+c closes the picker.",
+        "description": "Close the Telescope picker directly from Insert mode.",
         "sequence": "<C-c>"
       }
     ],
@@ -284,17 +284,17 @@ const lessons = [
     "reviewItems": [
       {
         "key": "Ctrl+x",
-        "description": "Inside an open Telescope picker: Ctrl+x opens a horizontal split, Ctrl+v a vertical split, and Ctrl+t a new tab page.",
+        "description": "Inside an open Telescope picker, open the selected entry in a horizontal split.",
         "sequence": "<C-x>"
       },
       {
         "key": "Ctrl+v",
-        "description": "Inside an open Telescope picker: Ctrl+x opens a horizontal split, Ctrl+v a vertical split, and Ctrl+t a new tab page.",
+        "description": "Inside an open Telescope picker, open the selected entry in a vertical split.",
         "sequence": "<C-v>"
       },
       {
         "key": "Ctrl+t",
-        "description": "Inside an open Telescope picker: Ctrl+x opens a horizontal split, Ctrl+v a vertical split, and Ctrl+t a new tab page.",
+        "description": "Inside an open Telescope picker, open the selected entry in a new native tab page.",
         "sequence": "<C-t>"
       }
     ],
@@ -309,14 +309,14 @@ const lessons = [
     "id": "telescope-multi-select",
     "title": "Send several results onward",
     "eyebrow": "Telescope Workflows",
-    "summary": "Tab toggles result selection; Ctrl+q sends all filtered results to quickfix.",
-    "detail": "Tab toggles result selection; Ctrl+q sends all filtered results to quickfix.",
+    "summary": "Tab and Shift+Tab mark or unmark a result and move in opposite directions. Ctrl+q sends all filtered results to quickfix.",
+    "detail": "Ctrl+q opens quickfix with every filtered result, regardless of the marks. To send only marked results in Telescope, mark the rows with Tab or Shift+Tab and press Alt+q.",
     "keys": [
       "Tab",
       "Shift+Tab",
       "Ctrl+q"
     ],
-    "task": "Select a result and send the filtered set to quickfix.",
+    "task": "Mark one result, then send all filtered results to quickfix.",
     "sequence": "<Tab><C-q>",
     "code": [
       "[ ] App.tsx  <- cursor",
@@ -327,17 +327,17 @@ const lessons = [
     "reviewItems": [
       {
         "key": "Tab",
-        "description": "Inside an open Telescope picker: Tab toggles result selection; Ctrl+q sends all filtered results to quickfix.",
+        "description": "In the focused picker, mark or unmark the current result and move toward the next result.",
         "sequence": "<Tab>"
       },
       {
         "key": "Shift+Tab",
-        "description": "Inside an open Telescope picker: Tab toggles result selection; Ctrl+q sends all filtered results to quickfix.",
+        "description": "In the focused picker, mark or unmark the current result and move in the opposite direction from Tab.",
         "sequence": "<S-Tab>"
       },
       {
         "key": "Ctrl+q",
-        "description": "Inside an open Telescope picker: Tab toggles result selection; Ctrl+q sends all filtered results to quickfix.",
+        "description": "In the focused picker, send all filtered results and open quickfix. Alt+q sends only the marked results.",
         "sequence": "<C-q>"
       }
     ],
@@ -405,7 +405,7 @@ const lessons = [
       },
       {
         "key": "Space fw",
-        "description": "Space f w runs Telescope live grep. Ripgrep must be installed.",
+        "description": "In NVChad Normal mode, Space f w opens Telescope live grep for the current working directory. Ripgrep must be installed.",
         "sequence": "<Space>fw",
         "code": [
           "> Live Grep",
@@ -495,7 +495,7 @@ const lessons = [
       },
       {
         "key": "Space gt",
-        "description": "Space g t shows Git status, Space c m shows commits, and Space f z searches within the current buffer.",
+        "description": "From a Git working tree, Space g t opens Git status and Space c m opens commit history. Space f z searches only the current buffer.",
         "sequence": "<Space>gt",
         "code": [
           "> Git Status",
@@ -510,7 +510,7 @@ const lessons = [
       },
       {
         "key": "Space cm",
-        "description": "Space g t shows Git status, Space c m shows commits, and Space f z searches within the current buffer.",
+        "description": "From a Git working tree, Space g t opens Git status and Space c m opens commit history. Space f z searches only the current buffer.",
         "sequence": "<Space>cm",
         "code": [
           "> Git Status",
@@ -525,7 +525,7 @@ const lessons = [
       },
       {
         "key": "Space fz",
-        "description": "Space g t shows Git status, Space c m shows commits, and Space f z searches within the current buffer.",
+        "description": "From a Git working tree, Space g t opens Git status and Space c m opens commit history. Space f z searches only the current buffer.",
         "sequence": "<Space>fz",
         "code": [
           "> Git Status",
@@ -540,7 +540,7 @@ const lessons = [
       },
       {
         "key": "Ctrl+n",
-        "description": "Inside an open Telescope picker: Ctrl+n and Ctrl+p move, Enter opens the selected result, and Ctrl+c closes the picker.",
+        "description": "Inside an open Telescope picker: In the focused Telescope prompt in Insert mode, Ctrl+n selects the next result, Ctrl+p selects the previous result, Enter opens it, and Ctrl+c closes the picker.",
         "sequence": "<C-n>",
         "code": [
           "> results",
@@ -555,7 +555,7 @@ const lessons = [
       },
       {
         "key": "Ctrl+p",
-        "description": "Inside an open Telescope picker: Ctrl+n and Ctrl+p move, Enter opens the selected result, and Ctrl+c closes the picker.",
+        "description": "Inside an open Telescope picker: In the focused Telescope prompt in Insert mode, Ctrl+n selects the next result, Ctrl+p selects the previous result, Enter opens it, and Ctrl+c closes the picker.",
         "sequence": "<C-p>",
         "code": [
           "> results",
@@ -570,7 +570,7 @@ const lessons = [
       },
       {
         "key": "Enter",
-        "description": "Inside an open Telescope picker: Ctrl+n and Ctrl+p move, Enter opens the selected result, and Ctrl+c closes the picker.",
+        "description": "Inside an open Telescope picker: In the focused Telescope prompt in Insert mode, Ctrl+n selects the next result, Ctrl+p selects the previous result, Enter opens it, and Ctrl+c closes the picker.",
         "sequence": "<Enter>",
         "code": [
           "> results",
@@ -585,7 +585,7 @@ const lessons = [
       },
       {
         "key": "Ctrl+c",
-        "description": "Inside an open Telescope picker: Ctrl+n and Ctrl+p move, Enter opens the selected result, and Ctrl+c closes the picker.",
+        "description": "Inside an open Telescope picker: In the focused Telescope prompt in Insert mode, Ctrl+n selects the next result, Ctrl+p selects the previous result, Enter opens it, and Ctrl+c closes the picker.",
         "sequence": "<C-c>",
         "code": [
           "> results",
@@ -645,7 +645,7 @@ const lessons = [
       },
       {
         "key": "Tab",
-        "description": "Inside an open Telescope picker: Tab toggles result selection; Ctrl+q sends all filtered results to quickfix.",
+        "description": "In the focused picker, mark or unmark the current result and move toward the next result.",
         "sequence": "<Tab>",
         "code": [
           "[ ] App.tsx  <- cursor",
@@ -660,7 +660,7 @@ const lessons = [
       },
       {
         "key": "Shift+Tab",
-        "description": "Inside an open Telescope picker: Tab toggles result selection; Ctrl+q sends all filtered results to quickfix.",
+        "description": "In the focused picker, mark or unmark the current result and move in the opposite direction from Tab.",
         "sequence": "<S-Tab>",
         "code": [
           "[ ] App.tsx  <- cursor",
@@ -675,7 +675,7 @@ const lessons = [
       },
       {
         "key": "Ctrl+q",
-        "description": "Inside an open Telescope picker: Tab toggles result selection; Ctrl+q sends all filtered results to quickfix.",
+        "description": "In the focused picker, send all filtered results and open quickfix. Alt+q sends only the marked results.",
         "sequence": "<C-q>",
         "code": [
           "[ ] App.tsx  <- cursor",

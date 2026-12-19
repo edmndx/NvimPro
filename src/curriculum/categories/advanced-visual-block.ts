@@ -6,8 +6,8 @@ const lessons = [
     "id": "block-insert",
     "title": "Insert Across Lines",
     "eyebrow": "Advanced Visual Block",
-    "summary": "Visual Block plus I inserts at the left edge of the selected block on each selected line.",
-    "detail": "Start the block in column zero to add a line prefix; at another column, I inserts at that block column.",
+    "summary": "Visual Block plus I inserts at the block's left edge.",
+    "detail": "In Normal mode, press Ctrl+v and extend the block with j or k. Press I, type the prefix, and finish with Esc. Neovim applies the text to the other selected lines on Esc and skips lines too short to reach the left edge.",
     "keys": [
       "Ctrl+v",
       "I",
@@ -56,26 +56,26 @@ const lessons = [
         0
       ],
       "hints": [
-        "Start in Normal mode at the displayed cursor.",
-        "Follow the task, including any motion, target character, or replacement text.",
-        "Compose the command from: Ctrl+v, I, Esc."
+        "Press Ctrl+v in Normal mode, then j to extend the block down one row.",
+        "Press I, type // followed by a space, then press Esc so Neovim applies it to both rows.",
+        "Compose the command from: Ctrl+v, j, I, // , Esc."
       ],
       "success": "Insert Across Lines produced the requested buffer and cursor state."
     },
     "reviewItems": [
       {
         "key": "Ctrl+v",
-        "description": "Visual Block plus I inserts at the left edge of the selected block on each selected line.",
+        "description": "Enter Visual Block mode, then press j to include the next row.",
         "sequence": "<C-v>jI//<Space><Esc>"
       },
       {
         "key": "I",
-        "description": "Visual Block plus I inserts at the left edge of the selected block on each selected line.",
+        "description": "Press I and type the text to insert at the block's left edge.",
         "sequence": "<C-v>jI//<Space><Esc>"
       },
       {
         "key": "Esc",
-        "description": "Visual Block plus I inserts at the left edge of the selected block on each selected line.",
+        "description": "Press Esc to finish the insertion across the selected rows.",
         "sequence": "<C-v>jI//<Space><Esc>"
       }
     ]
@@ -86,7 +86,7 @@ const lessons = [
     "title": "Append Across Lines",
     "eyebrow": "Advanced Visual Block",
     "summary": "Visual Block plus A appends just after the right edge of the selected block on each selected row.",
-    "detail": "A one-column block inserts after that column. Extend the block with $ first when you want to append at each line end.",
+    "detail": "Press Ctrl+v and extend the block vertically. Press $ before A to append at the end of each row, then type the suffix and press Esc. In Neovim, a rectangular block without $ appends at a fixed column and pads short rows.",
     "keys": [
       "Ctrl+v",
       "A",
@@ -135,26 +135,26 @@ const lessons = [
         0
       ],
       "hints": [
-        "Start in Normal mode at the displayed cursor.",
-        "Follow the task, including any motion, target character, or replacement text.",
-        "Compose the command from: Ctrl+v, A, Esc."
+        "Press Ctrl+v in Normal mode, j to include the next row, and $ to track each line's end.",
+        "Press A, type a space and // ready, then press Esc.",
+        "Compose the command from: Ctrl+v, j, $, A,  // ready, Esc."
       ],
       "success": "Append Across Lines produced the requested buffer and cursor state."
     },
     "reviewItems": [
       {
         "key": "Ctrl+v",
-        "description": "Visual Block plus A appends just after the right edge of the selected block on each selected row.",
+        "description": "Enter Visual Block mode and extend it to the desired rows.",
         "sequence": "<C-v>j$A<Space>//<Space>ready<Esc>"
       },
       {
         "key": "A",
-        "description": "Visual Block plus A appends just after the right edge of the selected block on each selected row.",
+        "description": "Press $ before A to append at the end of each selected row.",
         "sequence": "<C-v>j$A<Space>//<Space>ready<Esc>"
       },
       {
         "key": "Esc",
-        "description": "Visual Block plus A appends just after the right edge of the selected block on each selected row.",
+        "description": "Press Esc once you have typed the suffix to apply it across the selected rows.",
         "sequence": "<C-v>j$A<Space>//<Space>ready<Esc>"
       }
     ]
@@ -165,7 +165,7 @@ const lessons = [
     "title": "Replace a Block",
     "eyebrow": "Advanced Visual Block",
     "summary": "Visual Block plus r replaces every selected character with one chosen character.",
-    "detail": "Visual Block plus r replaces every selected character with one chosen character.",
+    "detail": "With the block selected, press r immediately followed by the replacement character, such as r_. The edit completes in Normal mode as soon as you type that character.",
     "keys": [
       "Ctrl+v",
       "r"
@@ -212,21 +212,21 @@ const lessons = [
         6
       ],
       "hints": [
-        "Start in Normal mode at the displayed cursor.",
-        "Follow the task, including any motion, target character, or replacement text.",
-        "Compose the command from: Ctrl+v, r."
+        "Press Ctrl+v on the first character of the variable name, then j to include the next row.",
+        "Press r followed immediately by _ to replace every character in the block.",
+        "Compose the command from: Ctrl+v, j, r, _."
       ],
       "success": "Replace a Block produced the requested buffer and cursor state."
     },
     "reviewItems": [
       {
         "key": "Ctrl+v",
-        "description": "Visual Block plus r replaces every selected character with one chosen character.",
+        "description": "Enter Visual Block mode, then extend the selection to the characters to replace.",
         "sequence": "<C-v>jr_"
       },
       {
         "key": "r",
-        "description": "Visual Block plus r replaces every selected character with one chosen character.",
+        "description": "Press r and then type one replacement character, such as _.",
         "sequence": "<C-v>jr_"
       }
     ]
@@ -257,7 +257,7 @@ const lessons = [
     "reviewItems": [
       {
         "key": "Ctrl+v",
-        "description": "Visual Block plus I inserts at the left edge of the selected block on each selected line.",
+        "description": "Enter Visual Block mode, then press j to include the next row.",
         "sequence": "<C-v>jI//<Space><Esc>",
         "code": [
           "const alpha = true;",
@@ -271,7 +271,7 @@ const lessons = [
       },
       {
         "key": "I",
-        "description": "Visual Block plus I inserts at the left edge of the selected block on each selected line.",
+        "description": "Press I and type the text to insert at the block's left edge.",
         "sequence": "<C-v>jI//<Space><Esc>",
         "code": [
           "const alpha = true;",
@@ -285,7 +285,7 @@ const lessons = [
       },
       {
         "key": "Esc",
-        "description": "Visual Block plus I inserts at the left edge of the selected block on each selected line.",
+        "description": "Press Esc to finish the insertion across the selected rows.",
         "sequence": "<C-v>jI//<Space><Esc>",
         "code": [
           "const alpha = true;",
@@ -299,7 +299,7 @@ const lessons = [
       },
       {
         "key": "A",
-        "description": "Visual Block plus A appends just after the right edge of the selected block on each selected row.",
+        "description": "Press $ before A to append at the end of each selected row.",
         "sequence": "<C-v>j$A<Space>//<Space>ready<Esc>",
         "code": [
           "const alpha = true;",
@@ -313,7 +313,7 @@ const lessons = [
       },
       {
         "key": "r",
-        "description": "Visual Block plus r replaces every selected character with one chosen character.",
+        "description": "Press r and then type one replacement character, such as _.",
         "sequence": "<C-v>jr_",
         "code": [
           "const alpha = true;",

@@ -7,7 +7,7 @@ const lessons = [
     "title": "Parentheses",
     "eyebrow": "Additional Text Objects",
     "summary": "Parenthesis objects work from anywhere inside the surrounding pair.",
-    "detail": "Parenthesis objects work from anywhere inside the surrounding pair.",
+    "detail": "Start inside the pair (or earlier on the same line). In Neovim, (, ), and lowercase b all name the parenthesis object. Type ci(, enter options, and press Esc; on step 2, da( deletes the parentheses along with their contents.",
     "keys": [
       "i(",
       "a("
@@ -55,9 +55,9 @@ const lessons = [
         7
       ],
       "hints": [
-        "Start in Normal mode at the displayed cursor.",
-        "Follow the task, including any motion, target character, or replacement text.",
-        "Enter “options” before returning to Normal mode."
+        "Start in Normal mode inside the parentheses.",
+        "On step 1, use ci( (or ci) / cib), type options, and press Esc; on step 2, use da(.",
+        "Complete the active step shown in the prompt."
       ],
       "success": "The buffer now contains “options” in the intended location."
     },
@@ -80,7 +80,7 @@ const lessons = [
     "title": "Square Brackets",
     "eyebrow": "Additional Text Objects",
     "summary": "Square-bracket objects target array and index expressions without manual selection.",
-    "detail": "Square-bracket objects target array and index expressions without manual selection.",
+    "detail": "Start inside the pair. Type ci[, enter items, and press Esc to finish. In the next fixture, da[ deletes the brackets along with the contents.",
     "keys": [
       "i[",
       "a["
@@ -128,9 +128,9 @@ const lessons = [
         17
       ],
       "hints": [
-        "Start in Normal mode at the displayed cursor.",
-        "Follow the task, including any motion, target character, or replacement text.",
-        "Enter “items” before returning to Normal mode."
+        "Start in Normal mode inside the square brackets.",
+        "On step 1, use ci[ (or ci]), type items, and press Esc; on step 2, use da[.",
+        "Complete the active step shown in the prompt."
       ],
       "success": "The buffer now contains “items” in the intended location."
     },
@@ -153,7 +153,7 @@ const lessons = [
     "title": "HTML and JSX Tags",
     "eyebrow": "Additional Text Objects",
     "summary": "it targets the contents of an HTML or JSX element; at targets the complete opening tag, contents, and closing tag.",
-    "detail": "it and at are text-object targets, not complete edits. Pair them with an operator: cit changes the contents, while dat deletes the entire element.",
+    "detail": "From inside a matched pair such as <button>Save</button>, use cit to change its contents and dat to delete the complete element. Type the replacement after cit, then press Esc. These objects require both an opening and closing tag.",
     "keys": [
       "it",
       "at"
@@ -226,7 +226,7 @@ const lessons = [
     "title": "Sentences",
     "eyebrow": "Additional Text Objects",
     "summary": "Sentence objects operate on prose bounded by punctuation and whitespace.",
-    "detail": "Sentence objects operate on prose bounded by punctuation and whitespace.",
+    "detail": "Put the cursor inside the sentence. Neovim recognizes a period, !, or ? followed by whitespace or the end of a line as an ending in normal prose. Use cis, type the replacement, and press Esc. Use das to delete the sentence with surrounding whitespace.",
     "keys": [
       "is",
       "as"
@@ -282,9 +282,9 @@ const lessons = [
         2
       ],
       "hints": [
-        "Start in Normal mode at the displayed cursor.",
-        "Follow the task, including any motion, target character, or replacement text.",
-        "Enter “Configuration updated.” before returning to Normal mode."
+        "Start in Normal mode inside the sentence.",
+        "On step 1, use cis, type Configuration updated., and press Esc; on step 2, use das.",
+        "Complete the active step shown in the prompt."
       ],
       "success": "The buffer now contains “Configuration updated.” in the intended location."
     },

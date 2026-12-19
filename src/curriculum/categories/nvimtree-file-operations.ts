@@ -6,8 +6,8 @@ const lessons = [
     "id": "tree-create",
     "title": "Create files and directories",
     "eyebrow": "NvimTree File Operations",
-    "summary": "Press a and enter a path; a trailing slash creates a directory.",
-    "detail": "The create prompt is rooted at the selected directory. Select the project root before typing src/new-file.js; a trailing slash creates a directory.",
+    "summary": "With NvimTree focused, press a, append the name to the prefilled directory, and press Enter. End with a path separator to create a directory.",
+    "detail": "The prompt starts with the selected directory or with the parent of a selected file. In the drill, append src/new-file.js to the project root. If the real tree hides its root row, select src and append new-file.js instead.",
     "keys": [
       "a"
     ],
@@ -22,7 +22,7 @@ const lessons = [
     "reviewItems": [
       {
         "key": "a",
-        "description": "With the project root selected, create src/new-file.js and confirm.",
+        "description": "With the project root selected, press a, append src/new-file.js, and press Enter.",
         "sequence": "asrc/new-file.js<Enter>"
       }
     ],
@@ -37,8 +37,8 @@ const lessons = [
     "id": "tree-rename",
     "title": "Rename tree items",
     "eyebrow": "NvimTree File Operations",
-    "summary": "r renames the filename including its extension; e edits the basename while preserving the extension. Clear the prefilled input with Ctrl+u before typing a replacement.",
-    "detail": "r renames the filename including its extension; e edits the basename while preserving the extension. Clear the prefilled input with Ctrl+u before typing a replacement.",
+    "summary": "With NvimTree focused, r replaces the full filename and e replaces the basename while keeping the extension. Clear the default input with Ctrl+u, then type the new name and press Enter.",
+    "detail": "With NvimTree focused, r replaces the full filename and e replaces the basename while keeping the extension. Clear the default input with Ctrl+u, then type the new name and press Enter.",
     "keys": [
       "r",
       "e"
@@ -74,8 +74,8 @@ const lessons = [
     "id": "tree-copy-move",
     "title": "Copy or move tree items",
     "eyebrow": "NvimTree File Operations",
-    "summary": "c copies, x cuts, and p pastes at the selected destination.",
-    "detail": "After c or x, navigate to the destination directory before pressing p; copying or cutting alone does not move filesystem data.",
+    "summary": "Use c to mark a copy or x to mark a move, select the destination directory, then press p to apply it.",
+    "detail": "If the cursor is on a file, p pastes into that file's parent directory. In this drill, j moves to the destination row after x.",
     "keys": [
       "c",
       "x",
@@ -102,7 +102,7 @@ const lessons = [
       },
       {
         "key": "p",
-        "description": "With an item already copied or cut, paste into the selected destination directory.",
+        "description": "With an item already copied or cut, paste into the selected directory or the selected file's parent directory.",
         "sequence": "p",
         "cursor": [
           2,
@@ -122,7 +122,7 @@ const lessons = [
     "title": "Delete or trash tree items",
     "eyebrow": "NvimTree File Operations",
     "summary": "d deletes after confirmation while D uses the configured system trash integration.",
-    "detail": "With the default input prompt, d opens confirmation defaulting to No. Clear it with Ctrl+u, type y, and press Enter. D requires an installed and configured trash command; it is not portable by default.",
+    "detail": "With NvimTree's default text confirmation, Ctrl+u clears the prefilled n. Type y and press Enter. A selection-based prompt uses its own controls. D requires an available, configured trash command and also asks for confirmation by default.",
     "keys": [
       "d",
       "D"
@@ -159,7 +159,7 @@ const lessons = [
     "title": "Create, edit, and save a file",
     "eyebrow": "NvimTree File Operations",
     "summary": "Create or open through NvimTree, then reuse normal editing commands and Ctrl+s to save.",
-    "detail": "This is an integration workflow: NvimTree owns opening the file, while earlier Vim lessons own text editing.",
+    "detail": "Press Enter on a file in the focused tree, then edit in the resulting editor window. Press Esc to return to Normal mode before using NVChad's Ctrl+s save mapping.",
     "keys": [
       "Enter",
       "i",
@@ -177,7 +177,7 @@ const lessons = [
     "reviewItems": [
       {
         "key": "Enter",
-        "description": "Create or open through NvimTree, then reuse normal editing commands and Ctrl+s to save.",
+        "description": "Open the selected file from NvimTree in an editor window.",
         "sequence": "<Enter>"
       },
       {
@@ -196,7 +196,7 @@ const lessons = [
       },
       {
         "key": "Esc",
-        "description": "Create or open through NvimTree, then reuse normal editing commands and Ctrl+s to save.",
+        "description": "Return to Normal mode after typing so Normal-mode save mappings are active.",
         "sequence": "<Esc>",
         "code": [
           "const ready = true;",
@@ -210,7 +210,7 @@ const lessons = [
       },
       {
         "key": "Ctrl+s",
-        "description": "Create or open through NvimTree, then reuse normal editing commands and Ctrl+s to save.",
+        "description": "Save the edited buffer in Normal mode using NVChad's Ctrl+s mapping.",
         "sequence": "<C-s>",
         "code": [
           "const ready = true;",
@@ -411,7 +411,7 @@ const lessons = [
       },
       {
         "key": "Esc",
-        "description": "Create or open through NvimTree, then reuse normal editing commands and Ctrl+s to save.",
+        "description": "Return to Normal mode after typing so Normal-mode save mappings are active.",
         "sequence": "<Esc>",
         "code": [
           "const ready = true;",
@@ -425,7 +425,7 @@ const lessons = [
       },
       {
         "key": "Ctrl+s",
-        "description": "Create or open through NvimTree, then reuse normal editing commands and Ctrl+s to save.",
+        "description": "Save the edited buffer in Normal mode using NVChad's Ctrl+s mapping.",
         "sequence": "<C-s>",
         "code": [
           "const ready = true;",

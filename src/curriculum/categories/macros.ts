@@ -6,13 +6,13 @@ const lessons = [
     "id": "record-macro",
     "title": "Record a Macro",
     "eyebrow": "Macros",
-    "summary": "qa records subsequent commands into register a until q stops recording.",
-    "detail": "qa records subsequent commands into register a until q stops recording.",
+    "summary": "In Normal mode, press qa to start recording into register a. After the edit, return to Normal mode and press q to stop.",
+    "detail": "While recording, every keystroke executes normally and is saved into the chosen register (a–z). Use uppercase (such as qA) in Neovim to append more commands to an existing macro.",
     "keys": [
       "q",
       "a"
     ],
-    "task": "Record a word-change macro into register a.",
+    "task": "Start recording into register a with qa, change the current word to changed with ciwchanged and Esc, then press q to stop.",
     "sequence": "qaciwchanged<Esc>q",
     "code": [
       "user.oldName = 'Ada';",
@@ -22,7 +22,7 @@ const lessons = [
     "tip": "These are native Vim motions and work inside NVChad.",
     "drills": [
       {
-        "goal": "Record a word-change macro into register a. · repetition 1 of 3",
+        "goal": "Record qa, run ciwchanged and Esc, then stop recording with q. · repetition 1 of 3",
         "code": [
           "user.oldName = 'Ada';",
           "user.oldName = 'Linus';",
@@ -30,7 +30,7 @@ const lessons = [
         ]
       },
       {
-        "goal": "Record a word-change macro into register a. · repetition 2 of 3",
+        "goal": "Record qa, run ciwchanged and Esc, then stop recording with q. · repetition 2 of 3",
         "code": [
           "plugin.enabled = false;",
           "theme.enabled = false;",
@@ -38,7 +38,7 @@ const lessons = [
         ]
       },
       {
-        "goal": "Record a word-change macro into register a. · repetition 3 of 3",
+        "goal": "Record qa, run ciwchanged and Esc, then stop recording with q. · repetition 3 of 3",
         "code": [
           "const alpha = legacy(input.alpha);",
           "const beta = legacy(input.beta);",
@@ -48,27 +48,28 @@ const lessons = [
     ],
     "commonMistake": "Make sure you are in Normal mode. If unsure, press Escape once and try the sequence again.",
     "challenge": {
-      "instruction": "Record a word-change macro into register a.",
+      "instruction": "Press qa to record into register a, run ciwchanged and press Esc, then press q to stop recording.",
+      "replacement": "changed",
       "cursor": [
         1,
         0
       ],
       "hints": [
-        "Start in Normal mode at the displayed cursor.",
-        "Follow the task, including any motion, target character, or replacement text.",
-        "Compose the command from: q, a."
+        "Start in Normal mode and press qa to begin recording into register a.",
+        "Change the word under the cursor with ciw, type changed, and press Esc.",
+        "Press q once in Normal mode to stop recording."
       ],
       "success": "Record a Macro produced the requested buffer and cursor state."
     },
     "reviewItems": [
       {
         "key": "q",
-        "description": "qa records subsequent commands into register a until q stops recording.",
+        "description": "Press q followed by a register letter to start recording, and press q again in Normal mode to stop.",
         "sequence": "qaciwchanged<Esc>q"
       },
       {
         "key": "a",
-        "description": "qa records subsequent commands into register a until q stops recording.",
+        "description": "Store the recorded ciwchanged<Esc> keystrokes in register a.",
         "sequence": "qaciwchanged<Esc>q"
       }
     ]
@@ -135,12 +136,12 @@ const lessons = [
     "reviewItems": [
       {
         "key": "@",
-        "description": "@a executes the commands stored in register a.",
+        "description": "Execute the keystrokes stored in the register named immediately after @.",
         "sequence": "@a"
       },
       {
         "key": "a",
-        "description": "@a executes the commands stored in register a.",
+        "description": "Choose register a as the macro to replay with @a.",
         "sequence": "@a"
       }
     ]
@@ -217,8 +218,8 @@ const lessons = [
     "id": "macro-with-count",
     "title": "Run a Macro with a Count",
     "eyebrow": "Macros",
-    "summary": "A count applies a recorded workflow repeatedly across predictable data.",
-    "detail": "A count applies a recorded workflow repeatedly across predictable data.",
+    "summary": "Put the count before @ and the register name after it. 10@a runs the macro in register a ten times.",
+    "detail": "Put the count before @ and the register name after it. 10@a runs the macro in register a ten times.",
     "keys": [
       "10",
       "@",
@@ -275,17 +276,17 @@ const lessons = [
     "reviewItems": [
       {
         "key": "10",
-        "description": "A count applies a recorded workflow repeatedly across predictable data.",
+        "description": "Supply a repeat count of ten before @ so the macro runs ten times.",
         "sequence": "10@a"
       },
       {
         "key": "@",
-        "description": "A count applies a recorded workflow repeatedly across predictable data.",
+        "description": "Trigger macro execution for the following register.",
         "sequence": "10@a"
       },
       {
         "key": "a",
-        "description": "A count applies a recorded workflow repeatedly across predictable data.",
+        "description": "Replay register a ten times in succession with 10@a.",
         "sequence": "10@a"
       }
     ]
@@ -316,7 +317,7 @@ const lessons = [
     "reviewItems": [
       {
         "key": "q",
-        "description": "qa records subsequent commands into register a until q stops recording.",
+        "description": "In Normal mode, press qa to start recording into register a. After the edit, return to Normal mode and press q to stop.",
         "sequence": "qaciwchanged<Esc>q",
         "code": [
           "user.oldName = 'Ada';",
@@ -330,7 +331,7 @@ const lessons = [
       },
       {
         "key": "a",
-        "description": "qa records subsequent commands into register a until q stops recording.",
+        "description": "In Normal mode, press qa to start recording into register a. After the edit, return to Normal mode and press q to stop.",
         "sequence": "qaciwchanged<Esc>q",
         "code": [
           "user.oldName = 'Ada';",

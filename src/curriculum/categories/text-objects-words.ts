@@ -7,7 +7,7 @@ const lessons = [
     "title": "Delete Inside Word",
     "eyebrow": "Text Objects - Words",
     "summary": "diw deletes the word under the cursor without consuming adjacent whitespace.",
-    "detail": "diw deletes the word under the cursor without consuming adjacent whitespace.",
+    "detail": "Put the cursor on a character of the word before typing diw. In Neovim, starting on a space instead deletes the run of whitespace under the cursor.",
     "keys": [
       "d",
       "i",
@@ -64,17 +64,17 @@ const lessons = [
     "reviewItems": [
       {
         "key": "d",
-        "description": "diw deletes the word under the cursor without consuming adjacent whitespace.",
+        "description": "Start the delete operator and wait for a text object.",
         "sequence": "diw"
       },
       {
         "key": "i",
-        "description": "diw deletes the word under the cursor without consuming adjacent whitespace.",
+        "description": "Select the inner word scope, excluding surrounding whitespace.",
         "sequence": "diw"
       },
       {
         "key": "w",
-        "description": "diw deletes the word under the cursor without consuming adjacent whitespace.",
+        "description": "Target the word under the cursor to complete diw.",
         "sequence": "diw"
       }
     ]
@@ -85,7 +85,7 @@ const lessons = [
     "title": "Delete Around Word",
     "eyebrow": "Text Objects - Words",
     "summary": "daw deletes the current word and adjacent whitespace, preferring whitespace after the word.",
-    "detail": "daw deletes the current word and adjacent whitespace, preferring whitespace after the word.",
+    "detail": "Start on the word. daw takes the space after it when available, or the space before it if none follows. At the end of a line, that can remove the space before the word.",
     "keys": [
       "d",
       "a",
@@ -142,17 +142,17 @@ const lessons = [
     "reviewItems": [
       {
         "key": "d",
-        "description": "daw deletes the current word and adjacent whitespace, preferring whitespace after the word.",
+        "description": "Start the delete operator and wait for a text object.",
         "sequence": "daw"
       },
       {
         "key": "a",
-        "description": "daw deletes the current word and adjacent whitespace, preferring whitespace after the word.",
+        "description": "Select around the word so adjacent whitespace is included.",
         "sequence": "daw"
       },
       {
         "key": "w",
-        "description": "daw deletes the current word and adjacent whitespace, preferring whitespace after the word.",
+        "description": "Target the current word and its trailing (or leading) space with daw.",
         "sequence": "daw"
       }
     ]
@@ -163,7 +163,7 @@ const lessons = [
     "title": "Change Inside Word",
     "eyebrow": "Text Objects - Words",
     "summary": "ciw replaces the word under the cursor from any position within it.",
-    "detail": "ciw replaces the word under the cursor from any position within it.",
+    "detail": "Put the cursor on any character of the word and type ciw. Enter the replacement and press Esc. In Neovim, starting on whitespace changes the whitespace instead.",
     "keys": [
       "c",
       "i",
@@ -221,17 +221,17 @@ const lessons = [
     "reviewItems": [
       {
         "key": "c",
-        "description": "ciw replaces the word under the cursor from any position within it.",
+        "description": "Start the change operator to delete the target and enter Insert mode.",
         "sequence": "ciwenabled<Esc>"
       },
       {
         "key": "i",
-        "description": "ciw replaces the word under the cursor from any position within it.",
+        "description": "Select the inner word scope so surrounding spaces stay intact.",
         "sequence": "ciwenabled<Esc>"
       },
       {
         "key": "w",
-        "description": "ciw replaces the word under the cursor from any position within it.",
+        "description": "Replace the word under the cursor with enabled, then press Esc.",
         "sequence": "ciwenabled<Esc>"
       }
     ]

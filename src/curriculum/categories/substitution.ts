@@ -6,8 +6,8 @@ const lessons = [
     "id": "substitute-once",
     "title": "Replace Once",
     "eyebrow": "Substitution",
-    "summary": ":s replaces the first matching occurrence on the current line.",
-    "detail": ":s replaces the first matching occurrence on the current line.",
+    "summary": "Type :s/old/new and press Enter to replace the first match on the current line by default.",
+    "detail": "Without a range or the g flag, :s acts only on the cursor's line and replaces only its first match.",
     "keys": [
       ":s",
       "Enter"
@@ -63,12 +63,12 @@ const lessons = [
     "reviewItems": [
       {
         "key": ":s",
-        "description": ":s replaces the first matching occurrence on the current line.",
+        "description": "Substitute the first match of old with new on the current line.",
         "sequence": ":s/old/new<Enter>"
       },
       {
         "key": "Enter",
-        "description": ":s replaces the first matching occurrence on the current line.",
+        "description": "Submit the :s/old/new substitution command.",
         "sequence": ":s/old/new<Enter>"
       }
     ]
@@ -78,8 +78,8 @@ const lessons = [
     "id": "substitute-file",
     "title": "Replace Throughout a File",
     "eyebrow": "Substitution",
-    "summary": ":%s with the g flag replaces every matching occurrence in the buffer.",
-    "detail": ":%s with the g flag replaces every matching occurrence in the buffer.",
+    "summary": "Type :%s/old/new/g and press Enter. % covers all lines and g replaces every match on each line by default.",
+    "detail": "Type :%s/old/new/g and press Enter. % covers all lines and g replaces every match on each line by default.",
     "keys": [
       ":%s",
       "g"
@@ -126,21 +126,21 @@ const lessons = [
         0
       ],
       "hints": [
-        "Start in Normal mode at the displayed cursor.",
-        "Follow the task, including any motion, target character, or replacement text.",
-        "Compose the command from: :%s, g."
+        "Open Command-line mode and type %s/old/new/g.",
+        "% targets every line in the buffer and g replaces all matches per line.",
+        "Press Enter to execute :%s/old/new/g."
       ],
       "success": "Replace Throughout a File produced the requested buffer and cursor state."
     },
     "reviewItems": [
       {
         "key": ":%s",
-        "description": ":%s with the g flag replaces every matching occurrence in the buffer.",
+        "description": "Run substitution across every line in the buffer (% means 1,$).",
         "sequence": ":%s/old/new/g<Enter>"
       },
       {
         "key": "g",
-        "description": ":%s with the g flag replaces every matching occurrence in the buffer.",
+        "description": "Replace every match on each line instead of only the first match.",
         "sequence": ":%s/old/new/g<Enter>"
       }
     ]
@@ -150,7 +150,7 @@ const lessons = [
     "id": "confirm-substitution",
     "title": "Confirm Replacements",
     "eyebrow": "Substitution",
-    "summary": "The c flag pauses at each match; y accepts, n skips, a accepts all, l replaces the current match and stops, and q stops.",
+    "summary": "Type :%s/old/new/gc and press Enter to start confirmation. At each prompt, press y to replace, n to skip, a to replace all remaining matches, lowercase l to replace this match and stop, or q to stop.",
     "detail": "Submitting :%s with gc opens a confirmation stage instead of replacing immediately. This exercise accepts one match, skips one, then uses l to replace the current match and stop.",
     "keys": [
       ":%s",
@@ -213,12 +213,12 @@ const lessons = [
     "reviewItems": [
       {
         "key": ":%s",
-        "description": "The c flag pauses at each match; y accepts, n skips, a accepts all, l replaces the current match and stops, and q stops.",
+        "description": "Type :%s/old/new/gc and press Enter to start confirmation. At each prompt, press y to replace, n to skip, a to replace all remaining matches, lowercase l to replace this match and stop, or q to stop.",
         "sequence": ":%s/old/new/gc<Enter>ynl"
       },
       {
         "key": "gc",
-        "description": "The c flag pauses at each match; y accepts, n skips, a accepts all, l replaces the current match and stops, and q stops.",
+        "description": "Add c after g and press Enter to start confirmation. Press y to replace, n to skip, a to replace all remaining matches, l to replace this match and stop, or q to stop.",
         "sequence": ":%s/old/new/gc<Enter>ynl"
       },
       {
@@ -253,8 +253,8 @@ const lessons = [
     "id": "reuse-search",
     "title": "Reuse the Previous Search",
     "eyebrow": "Substitution",
-    "summary": "An empty substitute pattern reuses the latest search pattern.",
-    "detail": "An empty substitute pattern reuses the latest search pattern.",
+    "summary": "In :%s//new/g, the two slashes leave the pattern empty so Neovim reuses the last pattern. Start with /old then Enter to choose old.",
+    "detail": "In :%s//new/g, the two slashes leave the pattern empty so Neovim reuses the last pattern. Start with /old then Enter to choose old.",
     "keys": [
       ":%s//",
       "g"
@@ -266,7 +266,7 @@ const lessons = [
       "notify('old value');",
       "console.log(oldValue);"
     ],
-    "tip": "The practice buffer starts with old as the last search pattern. In your editor, search for /old before using an empty substitute pattern.",
+    "tip": "The practice buffer seeds old as the last search pattern. In your editor, run /old with Enter, then submit :%s//new/g with Enter.",
     "drills": [
       {
         "goal": "Replace every match from the previous search. · repetition 1 of 3",
@@ -301,21 +301,21 @@ const lessons = [
         0
       ],
       "hints": [
-        "Start in Normal mode at the displayed cursor.",
-        "Follow the task, including any motion, target character, or replacement text.",
-        "Compose the command from: :%s//, g."
+        "Leave the search pattern empty between the first two slashes: :%s//new/g.",
+        "Neovim reuses the last search pattern stored in register /.",
+        "Press Enter to execute :%s//new/g."
       ],
       "success": "Reuse the Previous Search produced the requested buffer and cursor state."
     },
     "reviewItems": [
       {
         "key": ":%s//",
-        "description": "An empty substitute pattern reuses the latest search pattern.",
+        "description": "Leave the pattern empty in :%s//new/g so Neovim reuses the last search pattern.",
         "sequence": ":%s//new/g<Enter>"
       },
       {
         "key": "g",
-        "description": "An empty substitute pattern reuses the latest search pattern.",
+        "description": "Replace every occurrence of the reused search pattern on each line.",
         "sequence": ":%s//new/g<Enter>"
       }
     ]
@@ -352,7 +352,7 @@ const lessons = [
     "reviewItems": [
       {
         "key": ":s",
-        "description": ":s replaces the first matching occurrence on the current line.",
+        "description": "Type :s/old/new and press Enter to replace the first match on the current line by default.",
         "sequence": ":s/old/new<Enter>",
         "code": [
           "const oldValue = config.oldValue;",
@@ -366,7 +366,7 @@ const lessons = [
       },
       {
         "key": "Enter",
-        "description": ":s replaces the first matching occurrence on the current line.",
+        "description": "Type :s/old/new and press Enter to replace the first match on the current line by default.",
         "sequence": ":s/old/new<Enter>",
         "code": [
           "const oldValue = config.oldValue;",
@@ -380,7 +380,7 @@ const lessons = [
       },
       {
         "key": ":%s",
-        "description": ":%s with the g flag replaces every matching occurrence in the buffer.",
+        "description": "Type :%s/old/new/g and press Enter. % covers all lines and g replaces every match on each line by default.",
         "sequence": ":%s/old/new/g<Enter>",
         "code": [
           "const oldValue = config.oldValue;",
@@ -394,7 +394,7 @@ const lessons = [
       },
       {
         "key": "g",
-        "description": ":%s with the g flag replaces every matching occurrence in the buffer.",
+        "description": "Type :%s/old/new/g and press Enter. % covers all lines and g replaces every match on each line by default.",
         "sequence": ":%s/old/new/g<Enter>",
         "code": [
           "const oldValue = config.oldValue;",
@@ -408,7 +408,7 @@ const lessons = [
       },
       {
         "key": "gc",
-        "description": "The c flag pauses at each match; y accepts, n skips, a accepts all, l replaces the current match and stops, and q stops.",
+        "description": "Add c after g and press Enter to start confirmation. Press y to replace, n to skip, a to replace all remaining matches, l to replace this match and stop, or q to stop.",
         "sequence": ":%s/old/new/gc<Enter>ynl",
         "code": [
           "const oldValue = config.oldValue;",
@@ -492,7 +492,7 @@ const lessons = [
       },
       {
         "key": ":%s//",
-        "description": "An empty substitute pattern reuses the latest search pattern.",
+        "description": "In :%s//new/g, the two slashes leave the pattern empty so Neovim reuses the last pattern. Start with /old then Enter to choose old.",
         "sequence": ":%s//new/g<Enter>",
         "code": [
           "const oldValue = config.oldValue;",

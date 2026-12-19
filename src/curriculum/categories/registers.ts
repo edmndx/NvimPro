@@ -6,8 +6,8 @@ const lessons = [
     "id": "yank-register",
     "title": "Use the Yank Register",
     "eyebrow": "Registers",
-    "summary": "Register 0 keeps the latest yank even after another delete changes the unnamed register.",
-    "detail": "Register 0 keeps the latest yank even after another delete changes the unnamed register.",
+    "summary": "An unqualified yank updates register 0. Deletes and yanks that explicitly name another register leave it intact. Use \"0p to put its text.",
+    "detail": "An unqualified yank updates register 0. Deletes and yanks that explicitly name another register leave it intact. Use \"0p to put its text.",
     "keys": [
       "\"0",
       "p"
@@ -63,12 +63,12 @@ const lessons = [
     "reviewItems": [
       {
         "key": "\"0",
-        "description": "Register 0 keeps the latest yank even after another delete changes the unnamed register.",
+        "description": "Select the yank register 0, which holds the most recent unqualified yank even after deletions.",
         "sequence": "\"0p"
       },
       {
         "key": "p",
-        "description": "Register 0 keeps the latest yank even after another delete changes the unnamed register.",
+        "description": "Put the contents of register 0 below or after the cursor with \"0p.",
         "sequence": "\"0p"
       }
     ]
@@ -78,8 +78,8 @@ const lessons = [
     "id": "named-registers",
     "title": "Named Registers",
     "eyebrow": "Registers",
-    "summary": "Named registers preserve text for deliberate reuse across edits.",
-    "detail": "Named registers preserve text for deliberate reuse across edits.",
+    "summary": "Type \"ayy to yank the current line into register a, then \"ap to put it below the current line. Give the \"a prefix to each command.",
+    "detail": "Type \"ayy to yank the current line into register a, then \"ap to put it below the current line. Give the \"a prefix to each command.",
     "keys": [
       "\"a",
       "yy",
@@ -137,17 +137,17 @@ const lessons = [
     "reviewItems": [
       {
         "key": "\"a",
-        "description": "Named registers preserve text for deliberate reuse across edits.",
+        "description": "Target named register a (use uppercase \"A in Neovim to append instead of overwriting).",
         "sequence": "\"ayy\"ap"
       },
       {
         "key": "yy",
-        "description": "Named registers preserve text for deliberate reuse across edits.",
+        "description": "Yank the current full line into register a with \"ayy.",
         "sequence": "\"ayy\"ap"
       },
       {
         "key": "p",
-        "description": "Named registers preserve text for deliberate reuse across edits.",
+        "description": "Put the yanked line from register a below the current line with \"ap.",
         "sequence": "\"ayy\"ap"
       }
     ]
@@ -157,8 +157,8 @@ const lessons = [
     "id": "black-hole-register",
     "title": "Delete Without Overwriting",
     "eyebrow": "Registers",
-    "summary": "The black-hole register discards deleted text without replacing what you plan to paste.",
-    "detail": "The black-hole register discards deleted text without replacing what you plan to paste.",
+    "summary": "Prefix dw with \"_ to discard the deleted text and leave the unnamed register intact. The complete command is \"_dw.",
+    "detail": "Prefix dw with \"_ to discard the deleted text and leave the unnamed register intact. The complete command is \"_dw.",
     "keys": [
       "\"_",
       "d",
@@ -215,17 +215,17 @@ const lessons = [
     "reviewItems": [
       {
         "key": "\"_",
-        "description": "The black-hole register discards deleted text without replacing what you plan to paste.",
+        "description": "Select the black-hole register so deleted text is discarded without touching other registers.",
         "sequence": "\"_dw"
       },
       {
         "key": "d",
-        "description": "The black-hole register discards deleted text without replacing what you plan to paste.",
+        "description": "Start the delete operator with the black-hole register active.",
         "sequence": "\"_dw"
       },
       {
         "key": "w",
-        "description": "The black-hole register discards deleted text without replacing what you plan to paste.",
+        "description": "Delete through the next word boundary while keeping the unnamed register intact.",
         "sequence": "\"_dw"
       }
     ]
@@ -292,12 +292,12 @@ const lessons = [
     "reviewItems": [
       {
         "key": ":registers",
-        "description": ":registers shows the current contents of named, numbered, and special registers.",
+        "description": "Display the contents and linewise/characterwise type of active registers (:reg is a shorthand).",
         "sequence": ":registers<Enter>"
       },
       {
         "key": "Enter",
-        "description": ":registers shows the current contents of named, numbered, and special registers.",
+        "description": "Execute :registers on the command line.",
         "sequence": ":registers<Enter>"
       }
     ]
@@ -332,7 +332,7 @@ const lessons = [
     "reviewItems": [
       {
         "key": "\"0",
-        "description": "Register 0 keeps the latest yank even after another delete changes the unnamed register.",
+        "description": "An unqualified yank updates register 0. Deletes and yanks that explicitly name another register leave it intact. Use \"0p to put its text.",
         "sequence": "\"0p",
         "code": [
           "const copied = 'keep this text';",
@@ -346,7 +346,7 @@ const lessons = [
       },
       {
         "key": "p",
-        "description": "Register 0 keeps the latest yank even after another delete changes the unnamed register.",
+        "description": "An unqualified yank updates register 0. Deletes and yanks that explicitly name another register leave it intact. Use \"0p to put its text.",
         "sequence": "\"0p",
         "code": [
           "const copied = 'keep this text';",
@@ -360,7 +360,7 @@ const lessons = [
       },
       {
         "key": "\"a",
-        "description": "Named registers preserve text for deliberate reuse across edits.",
+        "description": "Type \"ayy to yank the current line into register a, then \"ap to put it below the current line. Give the \"a prefix to each command.",
         "sequence": "\"ayy\"ap",
         "code": [
           "const copied = 'keep this text';",
@@ -374,7 +374,7 @@ const lessons = [
       },
       {
         "key": "yy",
-        "description": "Named registers preserve text for deliberate reuse across edits.",
+        "description": "Type \"ayy to yank the current line into register a, then \"ap to put it below the current line. Give the \"a prefix to each command.",
         "sequence": "\"ayy\"ap",
         "code": [
           "const copied = 'keep this text';",
@@ -388,7 +388,7 @@ const lessons = [
       },
       {
         "key": "\"_",
-        "description": "The black-hole register discards deleted text without replacing what you plan to paste.",
+        "description": "Prefix dw with \"_ to discard the deleted text and leave the unnamed register intact. The complete command is \"_dw.",
         "sequence": "\"_dw",
         "code": [
           "const copied = 'keep this text';",
@@ -402,7 +402,7 @@ const lessons = [
       },
       {
         "key": "d",
-        "description": "The black-hole register discards deleted text without replacing what you plan to paste.",
+        "description": "Prefix dw with \"_ to discard the deleted text and leave the unnamed register intact. The complete command is \"_dw.",
         "sequence": "\"_dw",
         "code": [
           "const copied = 'keep this text';",
@@ -416,7 +416,7 @@ const lessons = [
       },
       {
         "key": "w",
-        "description": "The black-hole register discards deleted text without replacing what you plan to paste.",
+        "description": "Prefix dw with \"_ to discard the deleted text and leave the unnamed register intact. The complete command is \"_dw.",
         "sequence": "\"_dw",
         "code": [
           "const copied = 'keep this text';",

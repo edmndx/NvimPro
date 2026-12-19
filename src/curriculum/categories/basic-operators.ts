@@ -7,7 +7,7 @@ const lessons = [
     "title": "Intro to Operators",
     "eyebrow": "Basic Operators",
     "summary": "Operators combine with motions: d deletes, c changes, and y copies.",
-    "detail": "Operators combine with motions: d deletes, c changes, and y copies.",
+    "detail": "In Normal mode, type the operator first, followed by its target. Try dw for a motion or diw for a text object. Repeat the operator as dd, cc, or yy to act on the current line. After c, type the replacement and press Esc.",
     "keys": [
       "d",
       "c",
@@ -69,7 +69,7 @@ const lessons = [
       },
       {
         "key": "c",
-        "description": "Change the current word to updated.",
+        "description": "Use cw from the start of the word, type updated, then press Esc.",
         "sequence": "cwupdated<Esc>"
       },
       {
@@ -85,7 +85,7 @@ const lessons = [
     "title": "Delete Words",
     "eyebrow": "Basic Operators",
     "summary": "Combine delete with the w motion to remove through the next word boundary.",
-    "detail": "dw starts deleting at the cursor and moves forward; it leaves any earlier part of the word intact. Use diw to target the whole word from a position inside it.",
+    "detail": "dw starts deleting at the cursor and usually stops just before the next word, taking any intervening spaces. On the last word of a line, native dw stops at that line's end. Use diw to target the whole word from a position inside it.",
     "keys": [
       "d",
       "w"
@@ -144,12 +144,12 @@ const lessons = [
     "reviewItems": [
       {
         "key": "d",
-        "description": "Combine delete with the w motion to remove through the next word boundary.",
+        "description": "Start the delete operator; wait for a motion or text object.",
         "sequence": "dw"
       },
       {
         "key": "w",
-        "description": "Combine delete with the w motion to remove through the next word boundary.",
+        "description": "Supply w after d to delete from the cursor up to the next word start.",
         "sequence": "dw"
       }
     ]
@@ -160,7 +160,7 @@ const lessons = [
     "title": "Change Words",
     "eyebrow": "Basic Operators",
     "summary": "cw removes to the end of a word and enters Insert mode.",
-    "detail": "cw removes to the end of a word and enters Insert mode.",
+    "detail": "From inside a word, cw changes only the text from the cursor to that word's end and preserves the following space. Use ciw to change the whole word. Type the replacement, then press Esc.",
     "keys": [
       "c",
       "w"
@@ -217,12 +217,12 @@ const lessons = [
     "reviewItems": [
       {
         "key": "c",
-        "description": "cw removes to the end of a word and enters Insert mode.",
+        "description": "Use cw, type the replacement, then finish with Esc.",
         "sequence": "cwcatppuccin<Esc>"
       },
       {
         "key": "w",
-        "description": "cw removes to the end of a word and enters Insert mode.",
+        "description": "After c, w changes through the word end and preserves the following space when starting on the word.",
         "sequence": "cwcatppuccin<Esc>"
       }
     ]
@@ -233,7 +233,7 @@ const lessons = [
     "title": "Delete Lines",
     "eyebrow": "Basic Operators",
     "summary": "dd deletes a complete line; D deletes from the cursor to the line end.",
-    "detail": "dd deletes a complete line; D deletes from the cursor to the line end.",
+    "detail": "dd operates linewise, removing the whole line including its newline. D is a shorthand for d$: it deletes from the cursor through the final character while keeping the line itself.",
     "keys": [
       "d",
       "d",
@@ -306,7 +306,7 @@ const lessons = [
     "title": "Delete Multiple Lines",
     "eyebrow": "Basic Operators",
     "summary": "dj deletes this line and the one below; dk covers this line and the one above.",
-    "detail": "dj deletes this line and the one below; dk covers this line and the one above.",
+    "detail": "Because j and k are linewise motions, combining d with j or k deletes complete lines regardless of which column the cursor starts on.",
     "keys": [
       "d",
       "j",
@@ -355,8 +355,8 @@ const lessons = [
       ],
       "hints": [
         "Start in Normal mode at the displayed cursor.",
-        "Follow the task, including any motion, target character, or replacement text.",
-        "Compose the command from: d, j, k."
+        "Run dj first, press u to undo that two-line deletion, then run dk.",
+        "Compose the command from: d, j, u, k."
       ],
       "success": "Delete Multiple Lines produced the requested buffer and cursor state."
     },
@@ -384,7 +384,7 @@ const lessons = [
     "title": "Copy/Paste Lines",
     "eyebrow": "Basic Operators",
     "summary": "yy yanks a full line, p puts it below, and P puts it above.",
-    "detail": "yy yanks a full line, p puts it below, and P puts it above.",
+    "detail": "Put placement follows the register type. After yy, p and P put whole lines below and above. After a characterwise yank such as yiw, they put text after and before the cursor within a line.",
     "keys": [
       "y",
       "p",
@@ -501,7 +501,7 @@ const lessons = [
       },
       {
         "key": "c",
-        "description": "Change the current word to updated.",
+        "description": "Use cw from the start of the word, type updated, then press Esc.",
         "sequence": "cwupdated<Esc>",
         "code": [
           "const unused = 'remove me';",

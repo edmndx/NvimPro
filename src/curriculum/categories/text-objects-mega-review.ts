@@ -7,7 +7,7 @@ const lessons = [
     "title": "Text Objects Mega Review",
     "eyebrow": "Text Objects - Mega Review",
     "summary": "Mix brackets, quotes, words, and paragraphs until operator plus object feels like one phrase.",
-    "detail": "Mix brackets, quotes, words, and paragraphs until operator plus object feels like one phrase.",
+    "detail": "Start each command again on the seeded word. di{ keeps the braces, ca\" removes the inner double quotes too, ciw changes the whole word, and dap takes the paragraph with its adjacent separator.",
     "keys": [
       "di{",
       "ca\"",
@@ -79,22 +79,22 @@ const lessons = [
     "reviewItems": [
       {
         "key": "di{",
-        "description": "Delete the indicated object.",
+        "description": "Delete the contents between the curly braces while preserving the braces.",
         "sequence": "di{"
       },
       {
         "key": "ca\"",
-        "description": "Change the indicated object to updated.",
+        "description": "Change the inner double-quoted text including its double quotes. Type updated and press Esc.",
         "sequence": "ca\"updated<Esc>"
       },
       {
         "key": "ciw",
-        "description": "Change the indicated object to updated.",
+        "description": "Change the whole word under the cursor. Type updated and press Esc.",
         "sequence": "ciwupdated<Esc>"
       },
       {
         "key": "dap",
-        "description": "Delete the indicated object.",
+        "description": "Delete the paragraph containing the cursor and its adjacent separator.",
         "sequence": "dap"
       }
     ]

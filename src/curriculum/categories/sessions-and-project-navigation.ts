@@ -6,8 +6,8 @@ const lessons = [
     "id": "working-directory",
     "title": "Inspect and change the working directory",
     "eyebrow": "Sessions & Project Navigation",
-    "summary": ":pwd shows the current directory and :cd changes the global working directory.",
-    "detail": ":pwd shows the current directory and :cd changes the global working directory.",
+    "summary": ":pwd shows the effective directory, including a local override. Type :cd path and press Enter to set the global directory.",
+    "detail": ":pwd shows the effective directory, including a local override. Type :cd path and press Enter to set the global directory.",
     "keys": [
       ":pwd",
       ":cd path"
@@ -23,12 +23,12 @@ const lessons = [
     "reviewItems": [
       {
         "key": ":pwd",
-        "description": ":pwd shows the current directory and :cd changes the global working directory.",
+        "description": "Print the effective working directory for the current window.",
         "sequence": ":pwd<Enter>"
       },
       {
         "key": ":cd path",
-        "description": ":pwd shows the current directory and :cd changes the global working directory.",
+        "description": "Change Neovim's global working directory to path.",
         "sequence": ":cd src<Enter>"
       }
     ],
@@ -43,8 +43,8 @@ const lessons = [
     "id": "scoped-directories",
     "title": "Scope directories to a window or tab",
     "eyebrow": "Sessions & Project Navigation",
-    "summary": ":lcd sets a window-local directory; :tcd sets the tab-local directory. Existing window-local directories take precedence in their own windows.",
-    "detail": ":lcd sets a window-local directory; :tcd sets the tab-local directory. Existing window-local directories take precedence in their own windows.",
+    "summary": ":lcd path sets the directory for this window. :tcd path sets it for this tab and takes effect in the current window. Other windows with their own :lcd keep it.",
+    "detail": ":lcd path sets the directory for this window. :tcd path sets it for this tab and takes effect in the current window. Other windows with their own :lcd keep it.",
     "keys": [
       ":lcd path",
       ":tcd path"
@@ -60,12 +60,12 @@ const lessons = [
     "reviewItems": [
       {
         "key": ":lcd path",
-        "description": ":lcd sets a window-local directory; :tcd sets the tab-local directory. Existing window-local directories take precedence in their own windows.",
+        "description": "Set a working directory local to the current window only.",
         "sequence": ":lcd src<Enter>"
       },
       {
         "key": ":tcd path",
-        "description": ":lcd sets a window-local directory; :tcd sets the tab-local directory. Existing window-local directories take precedence in their own windows.",
+        "description": "Set a working directory for the current tab page (leaving windows with their own :lcd untouched).",
         "sequence": ":tcd src<Enter>"
       }
     ],
@@ -97,12 +97,12 @@ const lessons = [
     "reviewItems": [
       {
         "key": ":mksession! Session.vim",
-        "description": ":mksession! saves buffers and layout according to sessionoptions, overwriting the session file; :source restores it. Save edited files separately: a session is not a backup of unsaved text.",
+        "description": "Write or overwrite Session.vim with open buffers, splits, and tab layout per sessionoptions.",
         "sequence": ":mksession! Session.vim<Enter>"
       },
       {
         "key": ":source Session.vim",
-        "description": ":mksession! saves buffers and layout according to sessionoptions, overwriting the session file; :source restores it. Save edited files separately: a session is not a backup of unsaved text.",
+        "description": "Execute Session.vim to restore the saved buffers and workspace layout.",
         "sequence": ":source Session.vim<Enter>"
       }
     ],
@@ -117,8 +117,8 @@ const lessons = [
     "id": "argument-list",
     "title": "Navigate an argument list",
     "eyebrow": "Sessions & Project Navigation",
-    "summary": ":args displays the argument list, :argadd adds a path, and :next or :previous navigates it. The list does not automatically contain every project file.",
-    "detail": ":args displays the argument list, :argadd adds a path, and :next or :previous navigates it. The list does not automatically contain every project file.",
+    "summary": ":args shows the argument list. :argadd path inserts after the current entry without opening it. Use :next or :previous when an entry exists in that direction.",
+    "detail": ":args shows the argument list. :argadd path inserts after the current entry without opening it. Use :next or :previous when an entry exists in that direction.",
     "keys": [
       ":args",
       ":argadd path",
@@ -136,22 +136,22 @@ const lessons = [
     "reviewItems": [
       {
         "key": ":args",
-        "description": ":args displays the argument list, :argadd adds a path, and :next or :previous navigates it. The list does not automatically contain every project file.",
+        "description": "Show the argument list, with brackets around the active entry.",
         "sequence": ":args<Enter>"
       },
       {
         "key": ":argadd path",
-        "description": ":args displays the argument list, :argadd adds a path, and :next or :previous navigates it. The list does not automatically contain every project file.",
+        "description": "Insert path into the argument list right after the current entry without switching buffers.",
         "sequence": ":argadd src<Enter>"
       },
       {
         "key": ":next",
-        "description": ":args displays the argument list, :argadd adds a path, and :next or :previous navigates it. The list does not automatically contain every project file.",
+        "description": "Edit the next file in the argument list.",
         "sequence": ":next<Enter>"
       },
       {
         "key": ":previous",
-        "description": ":args displays the argument list, :argadd adds a path, and :next or :previous navigates it. The list does not automatically contain every project file.",
+        "description": "Edit the previous file in the argument list.",
         "sequence": ":previous<Enter>"
       }
     ],
@@ -166,8 +166,8 @@ const lessons = [
     "id": "alternate-file",
     "title": "Jump to the alternate file",
     "eyebrow": "Sessions & Project Navigation",
-    "summary": "Ctrl+^ switches between the current file and the most recently visited alternate file.",
-    "detail": "Ctrl+^ switches between the current file and the most recently visited alternate file.",
+    "summary": "Ctrl+^ switches to the current window's alternate buffer. A count selects a buffer number shown by :ls, so 3 followed by Ctrl+^ selects buffer 3.",
+    "detail": "Ctrl+^ switches to the current window's alternate buffer. A count selects a buffer number shown by :ls, so 3 followed by Ctrl+^ selects buffer 3.",
     "keys": [
       "Ctrl+^"
     ],
@@ -186,7 +186,7 @@ const lessons = [
     "reviewItems": [
       {
         "key": "Ctrl+^",
-        "description": "Ctrl+^ switches between the current file and the most recently visited alternate file.",
+        "description": "Ctrl+^ switches to the current window's alternate buffer. A count selects a buffer number shown by :ls, so 3 followed by Ctrl+^ selects buffer 3.",
         "sequence": "<C-^>"
       }
     ],
@@ -197,7 +197,7 @@ const lessons = [
     "id": "resume-project",
     "title": "Resume recent project work",
     "eyebrow": "Sessions & Project Navigation",
-    "summary": "Use Space f o for a recent file, then :cd to establish the project root before opening more files.",
+    "summary": "In Normal mode, press Space f o to open Telescope's recent-file picker, select a file, then press Enter. Use :cd path and Enter to set the project root.",
     "detail": "This composes Telescope history with working-directory ownership from this category.",
     "keys": [
       "Space fo",
@@ -214,12 +214,12 @@ const lessons = [
     "reviewItems": [
       {
         "key": "Space fo",
-        "description": "Use Space f o for a recent file, then :cd to establish the project root before opening more files.",
+        "description": "Open Telescope's recent-file (oldfiles) picker from Normal mode.",
         "sequence": "<Space>fo"
       },
       {
         "key": ":cd path",
-        "description": "Use Space f o for a recent file, then :cd to establish the project root before opening more files.",
+        "description": "Set Neovim's global working directory to the reopened project root.",
         "sequence": ":cd src<Enter>"
       }
     ],
@@ -262,7 +262,7 @@ const lessons = [
     "reviewItems": [
       {
         "key": ":pwd",
-        "description": ":pwd shows the current directory and :cd changes the global working directory.",
+        "description": ":pwd shows the effective directory, including a local override. Type :cd path and press Enter to set the global directory.",
         "sequence": ":pwd<Enter>",
         "code": [
           "/projects/nvchad-app",
@@ -277,7 +277,7 @@ const lessons = [
       },
       {
         "key": ":cd path",
-        "description": ":pwd shows the current directory and :cd changes the global working directory.",
+        "description": ":pwd shows the effective directory, including a local override. Type :cd path and press Enter to set the global directory.",
         "sequence": ":cd src<Enter>",
         "code": [
           "/projects/nvchad-app",
@@ -292,7 +292,7 @@ const lessons = [
       },
       {
         "key": ":lcd path",
-        "description": ":lcd sets a window-local directory; :tcd sets the tab-local directory. Existing window-local directories take precedence in their own windows.",
+        "description": ":lcd path sets the directory for this window. :tcd path sets it for this tab and takes effect in the current window. Other windows with their own :lcd keep it.",
         "sequence": ":lcd src<Enter>",
         "code": [
           "tab 1 cwd: /projects/app/src",
@@ -307,7 +307,7 @@ const lessons = [
       },
       {
         "key": ":tcd path",
-        "description": ":lcd sets a window-local directory; :tcd sets the tab-local directory. Existing window-local directories take precedence in their own windows.",
+        "description": ":lcd path sets the directory for this window. :tcd path sets it for this tab and takes effect in the current window. Other windows with their own :lcd keep it.",
         "sequence": ":tcd src<Enter>",
         "code": [
           "tab 1 cwd: /projects/app/src",
@@ -352,7 +352,7 @@ const lessons = [
       },
       {
         "key": ":args",
-        "description": ":args displays the argument list, :argadd adds a path, and :next or :previous navigates it. The list does not automatically contain every project file.",
+        "description": ":args shows the argument list. :argadd path inserts after the current entry without opening it. Use :next or :previous when an entry exists in that direction.",
         "sequence": ":args<Enter>",
         "code": [
           "[App.tsx] lessons.ts Trainer.tsx",
@@ -367,7 +367,7 @@ const lessons = [
       },
       {
         "key": ":argadd path",
-        "description": ":args displays the argument list, :argadd adds a path, and :next or :previous navigates it. The list does not automatically contain every project file.",
+        "description": ":args shows the argument list. :argadd path inserts after the current entry without opening it. Use :next or :previous when an entry exists in that direction.",
         "sequence": ":argadd src<Enter>",
         "code": [
           "[App.tsx] lessons.ts Trainer.tsx",
@@ -382,7 +382,7 @@ const lessons = [
       },
       {
         "key": ":next",
-        "description": ":args displays the argument list, :argadd adds a path, and :next or :previous navigates it. The list does not automatically contain every project file.",
+        "description": ":args shows the argument list. :argadd path inserts after the current entry without opening it. Use :next or :previous when an entry exists in that direction.",
         "sequence": ":next<Enter>",
         "code": [
           "[App.tsx] lessons.ts Trainer.tsx",
@@ -397,7 +397,7 @@ const lessons = [
       },
       {
         "key": ":previous",
-        "description": ":args displays the argument list, :argadd adds a path, and :next or :previous navigates it. The list does not automatically contain every project file.",
+        "description": ":args shows the argument list. :argadd path inserts after the current entry without opening it. Use :next or :previous when an entry exists in that direction.",
         "sequence": ":previous<Enter>",
         "code": [
           "[App.tsx] lessons.ts Trainer.tsx",
@@ -412,7 +412,7 @@ const lessons = [
       },
       {
         "key": "Ctrl+^",
-        "description": "Ctrl+^ switches between the current file and the most recently visited alternate file.",
+        "description": "Ctrl+^ switches to the current window's alternate buffer. A count selects a buffer number shown by :ls, so 3 followed by Ctrl+^ selects buffer 3.",
         "sequence": "<C-^>",
         "code": [
           "current: App.tsx",
@@ -427,7 +427,7 @@ const lessons = [
       },
       {
         "key": "Space fo",
-        "description": "Use Space f o for a recent file, then :cd to establish the project root before opening more files.",
+        "description": "In Normal mode, press Space f o to open Telescope's recent-file picker, select a file, then press Enter. Use :cd path and Enter to set the project root.",
         "sequence": "<Space>fo",
         "code": [
           "> Old Files",

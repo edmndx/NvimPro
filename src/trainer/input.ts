@@ -283,9 +283,12 @@ export function processTrainerKey(
     }
   } else {
     const expected =
-      (accepted.find((option) => option.startsWith(session.typed)) || required)
-        .slice(session.typed.length)
-        .match(/^<[^>]+>|./)?.[0] || "the next key";
+      tokenizeSequence(
+        (
+          accepted.find((option) => option.startsWith(session.typed)) ||
+          required
+        ).slice(session.typed.length),
+      )[0] || "the next key";
     dispatch({
       type: "patch",
       value: {

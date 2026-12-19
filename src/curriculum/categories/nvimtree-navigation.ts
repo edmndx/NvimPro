@@ -6,8 +6,8 @@ const lessons = [
     "id": "file-tree",
     "title": "Toggle or focus the project tree",
     "eyebrow": "NvimTree Navigation",
-    "summary": "Ctrl+n toggles NvimTree; Space e focuses it, opening the tree first if it is closed.",
-    "detail": "Ctrl+n toggles NvimTree; Space e focuses it, opening the tree first if it is closed.",
+    "summary": "In NVChad Normal mode, Ctrl+n toggles NvimTree. Space e focuses the tree, opening it first if needed.",
+    "detail": "In NVChad Normal mode, Ctrl+n toggles NvimTree. Space e focuses the tree, opening it first if needed.",
     "keys": [
       "Ctrl+n",
       "Space e"
@@ -24,12 +24,12 @@ const lessons = [
     "reviewItems": [
       {
         "key": "Ctrl+n",
-        "description": "Ctrl+n toggles NvimTree; Space e focuses it, opening the tree first if it is closed.",
+        "description": "Toggle the NvimTree sidebar open or closed from Normal mode.",
         "sequence": "<C-n>"
       },
       {
         "key": "Space e",
-        "description": "Ctrl+n toggles NvimTree; Space e focuses it, opening the tree first if it is closed.",
+        "description": "Focus the NvimTree window, opening the sidebar first if it is closed.",
         "sequence": "<Space>e"
       }
     ],
@@ -44,8 +44,8 @@ const lessons = [
     "id": "tree-open-nodes",
     "title": "Navigate and open tree nodes",
     "eyebrow": "NvimTree Navigation",
-    "summary": "Enter or o opens a node, P moves to its parent, and - changes the tree root upward.",
-    "detail": "Enter or o opens a node, P moves to its parent, and - changes the tree root upward.",
+    "summary": "In the focused NvimTree panel, Enter or o opens the file or expands or collapses a directory. P moves to the parent node, and - changes the root to its parent directory.",
+    "detail": "In the focused NvimTree panel, Enter or o opens the file or expands or collapses a directory. P moves to the parent node, and - changes the root to its parent directory.",
     "keys": [
       "Enter",
       "o",
@@ -63,22 +63,22 @@ const lessons = [
     "reviewItems": [
       {
         "key": "Enter",
-        "description": "With NvimTree focused: Enter or o opens a node, P moves to its parent, and - changes the tree root upward.",
+        "description": "With NvimTree focused, open the selected file or expand/collapse a directory.",
         "sequence": "<Enter>"
       },
       {
         "key": "o",
-        "description": "With NvimTree focused: Enter or o opens a node, P moves to its parent, and - changes the tree root upward.",
+        "description": "With NvimTree focused, open the selected file or toggle a directory node (same default action as Enter).",
         "sequence": "o"
       },
       {
         "key": "P",
-        "description": "With NvimTree focused: Enter or o opens a node, P moves to its parent, and - changes the tree root upward.",
+        "description": "With NvimTree focused, jump the cursor up to the current node's parent directory.",
         "sequence": "P"
       },
       {
         "key": "-",
-        "description": "With NvimTree focused: Enter or o opens a node, P moves to its parent, and - changes the tree root upward.",
+        "description": "With NvimTree focused, navigate the tree root upward to its parent directory.",
         "sequence": "-"
       }
     ],
@@ -93,8 +93,8 @@ const lessons = [
     "id": "tree-open-layout",
     "title": "Open files into layouts",
     "eyebrow": "NvimTree Navigation",
-    "summary": "Ctrl+v opens a vertical split, Ctrl+x a horizontal split, Ctrl+t a tab, and Tab a preview.",
-    "detail": "Ctrl+v opens a vertical split, Ctrl+x a horizontal split, Ctrl+t a tab, and Tab a preview.",
+    "summary": "With a file selected in the focused tree, Ctrl+v opens it in a vertical split, Ctrl+x in a horizontal split, Ctrl+t in a tab, and Tab previews it without leaving the tree.",
+    "detail": "With a file selected in the focused tree, Ctrl+v opens it in a vertical split, Ctrl+x in a horizontal split, Ctrl+t in a tab, and Tab previews it without leaving the tree.",
     "keys": [
       "Ctrl+v",
       "Ctrl+x",
@@ -112,22 +112,22 @@ const lessons = [
     "reviewItems": [
       {
         "key": "Ctrl+v",
-        "description": "With NvimTree focused: Ctrl+v opens a vertical split, Ctrl+x a horizontal split, Ctrl+t a tab, and Tab a preview.",
+        "description": "With NvimTree focused, open the selected file in a vertical split.",
         "sequence": "<C-v>"
       },
       {
         "key": "Ctrl+x",
-        "description": "With NvimTree focused: Ctrl+v opens a vertical split, Ctrl+x a horizontal split, Ctrl+t a tab, and Tab a preview.",
+        "description": "With NvimTree focused, open the selected file in a horizontal split.",
         "sequence": "<C-x>"
       },
       {
         "key": "Ctrl+t",
-        "description": "With NvimTree focused: Ctrl+v opens a vertical split, Ctrl+x a horizontal split, Ctrl+t a tab, and Tab a preview.",
+        "description": "With NvimTree focused, open the selected file in a new native tab page.",
         "sequence": "<C-t>"
       },
       {
         "key": "Tab",
-        "description": "With NvimTree focused: Ctrl+v opens a vertical split, Ctrl+x a horizontal split, Ctrl+t a tab, and Tab a preview.",
+        "description": "With NvimTree focused, preview the selected file while keeping cursor focus inside the tree.",
         "sequence": "<Tab>"
       }
     ],
@@ -142,8 +142,8 @@ const lessons = [
     "id": "tree-find-help",
     "title": "Filter and inspect the tree",
     "eyebrow": "NvimTree Navigation",
-    "summary": "f starts a live filter, F clears it, and g? shows the active NvimTree mappings.",
-    "detail": "f starts a live filter, F clears it, and g? shows the active NvimTree mappings.",
+    "summary": "In the focused tree, press f and type a name to filter. F clears the filter, and g? shows the active NvimTree mappings.",
+    "detail": "In the focused tree, press f and type a name to filter. F clears the filter, and g? shows the active NvimTree mappings.",
     "keys": [
       "f",
       "F",
@@ -160,17 +160,17 @@ const lessons = [
     "reviewItems": [
       {
         "key": "f",
-        "description": "With NvimTree focused: f starts a live filter, F clears it, and g? shows the active NvimTree mappings.",
+        "description": "With NvimTree focused, start an interactive live filter for tree nodes.",
         "sequence": "f"
       },
       {
         "key": "F",
-        "description": "With NvimTree focused: f starts a live filter, F clears it, and g? shows the active NvimTree mappings.",
+        "description": "With NvimTree focused, clear the active live filter.",
         "sequence": "F"
       },
       {
         "key": "g?",
-        "description": "With NvimTree focused: f starts a live filter, F clears it, and g? shows the active NvimTree mappings.",
+        "description": "With NvimTree focused, toggle the inline mapping help view.",
         "sequence": "g?"
       }
     ],
@@ -215,7 +215,7 @@ const lessons = [
     "reviewItems": [
       {
         "key": "Ctrl+n",
-        "description": "Ctrl+n toggles NvimTree; Space e focuses it, opening the tree first if it is closed.",
+        "description": "In NVChad Normal mode, Ctrl+n toggles NvimTree. Space e focuses the tree, opening it first if needed.",
         "sequence": "<C-n>",
         "code": [
           "lua/",
@@ -231,7 +231,7 @@ const lessons = [
       },
       {
         "key": "Space e",
-        "description": "Ctrl+n toggles NvimTree; Space e focuses it, opening the tree first if it is closed.",
+        "description": "In NVChad Normal mode, Ctrl+n toggles NvimTree. Space e focuses the tree, opening it first if needed.",
         "sequence": "<Space>e",
         "code": [
           "lua/",
@@ -247,7 +247,7 @@ const lessons = [
       },
       {
         "key": "Enter",
-        "description": "With NvimTree focused: Enter or o opens a node, P moves to its parent, and - changes the tree root upward.",
+        "description": "With NvimTree focused: In the focused NvimTree panel, Enter or o opens the file or expands or collapses a directory. P moves to the parent node, and - changes the root to its parent directory.",
         "sequence": "<Enter>",
         "code": [
           "src/",
@@ -262,7 +262,7 @@ const lessons = [
       },
       {
         "key": "o",
-        "description": "With NvimTree focused: Enter or o opens a node, P moves to its parent, and - changes the tree root upward.",
+        "description": "With NvimTree focused: In the focused NvimTree panel, Enter or o opens the file or expands or collapses a directory. P moves to the parent node, and - changes the root to its parent directory.",
         "sequence": "o",
         "code": [
           "src/",
@@ -277,7 +277,7 @@ const lessons = [
       },
       {
         "key": "P",
-        "description": "With NvimTree focused: Enter or o opens a node, P moves to its parent, and - changes the tree root upward.",
+        "description": "With NvimTree focused: In the focused NvimTree panel, Enter or o opens the file or expands or collapses a directory. P moves to the parent node, and - changes the root to its parent directory.",
         "sequence": "P",
         "code": [
           "src/",
@@ -292,7 +292,7 @@ const lessons = [
       },
       {
         "key": "-",
-        "description": "With NvimTree focused: Enter or o opens a node, P moves to its parent, and - changes the tree root upward.",
+        "description": "With NvimTree focused: In the focused NvimTree panel, Enter or o opens the file or expands or collapses a directory. P moves to the parent node, and - changes the root to its parent directory.",
         "sequence": "-",
         "code": [
           "src/",
@@ -307,7 +307,7 @@ const lessons = [
       },
       {
         "key": "Ctrl+v",
-        "description": "With NvimTree focused: Ctrl+v opens a vertical split, Ctrl+x a horizontal split, Ctrl+t a tab, and Tab a preview.",
+        "description": "With NvimTree focused: With a file selected in the focused tree, Ctrl+v opens it in a vertical split, Ctrl+x in a horizontal split, Ctrl+t in a tab, and Tab previews it without leaving the tree.",
         "sequence": "<C-v>",
         "code": [
           "src/",
@@ -322,7 +322,7 @@ const lessons = [
       },
       {
         "key": "Ctrl+x",
-        "description": "With NvimTree focused: Ctrl+v opens a vertical split, Ctrl+x a horizontal split, Ctrl+t a tab, and Tab a preview.",
+        "description": "With NvimTree focused: With a file selected in the focused tree, Ctrl+v opens it in a vertical split, Ctrl+x in a horizontal split, Ctrl+t in a tab, and Tab previews it without leaving the tree.",
         "sequence": "<C-x>",
         "code": [
           "src/",
@@ -337,7 +337,7 @@ const lessons = [
       },
       {
         "key": "Ctrl+t",
-        "description": "With NvimTree focused: Ctrl+v opens a vertical split, Ctrl+x a horizontal split, Ctrl+t a tab, and Tab a preview.",
+        "description": "With NvimTree focused: With a file selected in the focused tree, Ctrl+v opens it in a vertical split, Ctrl+x in a horizontal split, Ctrl+t in a tab, and Tab previews it without leaving the tree.",
         "sequence": "<C-t>",
         "code": [
           "src/",
@@ -352,7 +352,7 @@ const lessons = [
       },
       {
         "key": "Tab",
-        "description": "With NvimTree focused: Ctrl+v opens a vertical split, Ctrl+x a horizontal split, Ctrl+t a tab, and Tab a preview.",
+        "description": "With NvimTree focused: With a file selected in the focused tree, Ctrl+v opens it in a vertical split, Ctrl+x in a horizontal split, Ctrl+t in a tab, and Tab previews it without leaving the tree.",
         "sequence": "<Tab>",
         "code": [
           "src/",
@@ -367,7 +367,7 @@ const lessons = [
       },
       {
         "key": "f",
-        "description": "With NvimTree focused: f starts a live filter, F clears it, and g? shows the active NvimTree mappings.",
+        "description": "With NvimTree focused: In the focused tree, press f and type a name to filter. F clears the filter, and g? shows the active NvimTree mappings.",
         "sequence": "f",
         "code": [
           "> NvimTree Help",
@@ -382,7 +382,7 @@ const lessons = [
       },
       {
         "key": "F",
-        "description": "With NvimTree focused: f starts a live filter, F clears it, and g? shows the active NvimTree mappings.",
+        "description": "With NvimTree focused: In the focused tree, press f and type a name to filter. F clears the filter, and g? shows the active NvimTree mappings.",
         "sequence": "F",
         "code": [
           "> NvimTree Help",
@@ -397,7 +397,7 @@ const lessons = [
       },
       {
         "key": "g?",
-        "description": "With NvimTree focused: f starts a live filter, F clears it, and g? shows the active NvimTree mappings.",
+        "description": "With NvimTree focused: In the focused tree, press f and type a name to filter. F clears the filter, and g? shows the active NvimTree mappings.",
         "sequence": "g?",
         "code": [
           "> NvimTree Help",

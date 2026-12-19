@@ -7,7 +7,7 @@ const lessons = [
     "title": "Indent and Un-indent",
     "eyebrow": "Indent & Join",
     "summary": ">> shifts the current line right; << shifts it left again.",
-    "detail": ">> shifts the current line right; << shifts it left again.",
+    "detail": "In Neovim, shiftwidth sets the size of one shift. A count before the doubled command counts lines. For example, 3>> indents the current line and the next two by one shiftwidth each.",
     "keys": [
       ">>",
       "<<"
@@ -79,7 +79,7 @@ const lessons = [
     "title": "Reindent the Whole File",
     "eyebrow": "Indent & Join",
     "summary": "gg=G applies Neovim's indentation rules from the first line through the end of the file.",
-    "detail": "gg=G applies Neovim's indentation rules from the first line through the end of the file.",
+    "detail": "Type gg to reach the first line, then =G. The = starts the indentation operator and G supplies the motion through the last line. Neovim uses the buffer's configured indentation rules, which may depend on the filetype.",
     "keys": [
       "gg",
       "=",
@@ -113,9 +113,9 @@ const lessons = [
       {
         "goal": "Reindent the complete buffer. · repetition 3 of 3",
         "code": [
-          "const message =",
-          "'ready';",
-          "console.log(message);"
+          "function init() {",
+          "console.log('ready');",
+          "}"
         ]
       }
     ],
@@ -136,7 +136,7 @@ const lessons = [
     "reviewItems": [
       {
         "key": "gg",
-        "description": "gg=G applies Neovim's indentation rules from the first line through the end of the file.",
+        "description": "Jump to the first line before starting the reindent range.",
         "sequence": "gg=G",
         "code": [
           "if (enabled) {",
@@ -150,7 +150,7 @@ const lessons = [
       },
       {
         "key": "=",
-        "description": "gg=G applies Neovim's indentation rules from the first line through the end of the file.",
+        "description": "Start the native auto-indent operator and wait for a target motion.",
         "sequence": "gg=G",
         "code": [
           "if (enabled) {",
@@ -164,7 +164,7 @@ const lessons = [
       },
       {
         "key": "G",
-        "description": "gg=G applies Neovim's indentation rules from the first line through the end of the file.",
+        "description": "Extend the = operator through the final line of the buffer.",
         "sequence": "gg=G",
         "code": [
           "if (enabled) {",
@@ -183,8 +183,8 @@ const lessons = [
     "id": "join-lines",
     "title": "Join Lines",
     "eyebrow": "Indent & Join",
-    "summary": "J joins the next line with a separating space; gJ joins without inserting one.",
-    "detail": "J joins the next line with a separating space; gJ joins without inserting one.",
+    "summary": "J joins the next line and normally inserts a separator. gJ joins while preserving the whitespace on both sides of the removed newline.",
+    "detail": "In Neovim, J removes leading indentation from the next line and adds a separator when needed. gJ leaves both lines' existing whitespace intact. A count such as 3J joins three lines total, including the current line.",
     "keys": [
       "J",
       "gJ"

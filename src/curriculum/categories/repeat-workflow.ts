@@ -6,8 +6,8 @@ const lessons = [
     "id": "repeat-last-change",
     "title": "Repeat Last Change",
     "eyebrow": "Repeat Workflow",
-    "summary": "The dot command repeats the most recent change at the current cursor position.",
-    "detail": "The dot command repeats the most recent change at the current cursor position.",
+    "summary": "In Normal mode, . repeats the last editing change at the cursor, keeping its original count. Use @: to repeat an Ex command.",
+    "detail": "In Normal mode, . repeats the last editing change at the cursor, keeping its original count. Use @: to repeat an Ex command.",
     "keys": [
       "."
     ],
@@ -62,7 +62,7 @@ const lessons = [
     "reviewItems": [
       {
         "key": ".",
-        "description": "The dot command repeats the most recent change at the current cursor position.",
+        "description": "In Normal mode, . repeats the last editing change at the cursor, keeping its original count. Use @: to repeat an Ex command.",
         "sequence": "."
       }
     ]
@@ -129,12 +129,12 @@ const lessons = [
     "reviewItems": [
       {
         "key": "3",
-        "description": "A count before dot replaces the count of the previous change.",
+        "description": "Supply a new count of three, overriding the count used in the original change.",
         "sequence": "3."
       },
       {
         "key": ".",
-        "description": "A count before dot replaces the count of the previous change.",
+        "description": "Repeat the latest change using the new count of three as a single undo step.",
         "sequence": "3."
       }
     ]
@@ -144,8 +144,8 @@ const lessons = [
     "id": "repeat-ex-command",
     "title": "Repeat Last Ex Command",
     "eyebrow": "Repeat Workflow",
-    "summary": "@: executes the latest command-line command again.",
-    "detail": "@: executes the latest command-line command again.",
+    "summary": "After running an Ex command with Enter, press @: in Normal mode to run it again.",
+    "detail": "Because Neovim stores the last executed command line in the read-only : register, @: replays it (and @@ can repeat it again afterward).",
     "keys": [
       "@",
       ":"
@@ -192,21 +192,21 @@ const lessons = [
         0
       ],
       "hints": [
-        "Start in Normal mode at the displayed cursor.",
-        "Follow the task, including any motion, target character, or replacement text.",
-        "Compose the command from: @, :."
+        "First run :set number and press Enter.",
+        "Back in Normal mode, press @ followed by : to replay the Ex command.",
+        "Compose the command from: :set number, Enter, @, :."
       ],
       "success": "Repeat Last Ex Command produced the requested buffer and cursor state."
     },
     "reviewItems": [
       {
         "key": "@",
-        "description": "@: executes the latest command-line command again.",
+        "description": "Execute the contents of a register—here the command-line register :.",
         "sequence": ":set number<Enter>@:"
       },
       {
         "key": ":",
-        "description": "@: executes the latest command-line command again.",
+        "description": "Name the read-only : register so @: reruns the most recent Ex command.",
         "sequence": ":set number<Enter>@:"
       }
     ]
@@ -264,7 +264,7 @@ const lessons = [
       },
       {
         "key": "@",
-        "description": "@: executes the latest command-line command again.",
+        "description": "After running an Ex command with Enter, press @: in Normal mode to run it again.",
         "sequence": ":set number<Enter>@:",
         "code": [
           "const firstItem = 'alpha';",
@@ -278,7 +278,7 @@ const lessons = [
       },
       {
         "key": ":",
-        "description": "@: executes the latest command-line command again.",
+        "description": "After running an Ex command with Enter, press @: in Normal mode to run it again.",
         "sequence": ":set number<Enter>@:",
         "code": [
           "const firstItem = 'alpha';",

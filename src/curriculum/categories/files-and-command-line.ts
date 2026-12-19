@@ -6,8 +6,8 @@ const lessons = [
     "id": "save-file",
     "title": "Save and Keep Editing",
     "eyebrow": "Files & Command Line",
-    "summary": ":w writes the current buffer to disk and keeps it open.",
-    "detail": ":w writes the current buffer to disk and keeps it open.",
+    "summary": "Type :w and press Enter to write the named buffer and keep it open. Give an unnamed buffer a path, for example :w notes.txt, then press Enter.",
+    "detail": "Type :w and press Enter to write the named buffer and keep it open. Give an unnamed buffer a path, for example :w notes.txt, then press Enter.",
     "keys": [
       ":w",
       "Enter"
@@ -63,7 +63,7 @@ const lessons = [
     "reviewItems": [
       {
         "key": ":w",
-        "description": ":w writes the current buffer to disk and keeps it open.",
+        "description": "Type :w and press Enter to write the named buffer and keep it open. Give an unnamed buffer a path, for example :w notes.txt, then press Enter.",
         "sequence": ":w<Enter>"
       },
       {
@@ -179,7 +179,7 @@ const lessons = [
     "reviewItems": [
       {
         "key": ":w",
-        "description": ":w writes the current buffer to disk and keeps it open.",
+        "description": "Type :w and press Enter to write the named buffer and keep it open. Give an unnamed buffer a path, for example :w notes.txt, then press Enter.",
         "sequence": ":w<Enter>",
         "code": [
           "// Edited settings.js",

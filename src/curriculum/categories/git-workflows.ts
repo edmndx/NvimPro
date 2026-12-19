@@ -54,12 +54,12 @@ const lessons = [
     "reviewItems": [
       {
         "key": "]c",
-        "description": "]c and [c move to the next and previous Git hunk in the current buffer.",
+        "description": "Jump forward to the next Git hunk in the current buffer.",
         "sequence": "]c"
       },
       {
         "key": "[c",
-        "description": "]c and [c move to the next and previous Git hunk in the current buffer.",
+        "description": "Jump backward to the previous Git hunk in the current buffer.",
         "sequence": "[c"
       }
     ],
@@ -111,8 +111,8 @@ const lessons = [
     "id": "gitsigns-hunk-actions",
     "title": "Stage or reset one hunk",
     "eyebrow": "Git Workflows",
-    "summary": "Space h s stages the current hunk and Space h r restores its working-tree version.",
-    "detail": "Space h s stages the current hunk and Space h r restores its working-tree version.",
+    "summary": "Space h s stages the current hunk and Space h r discards the buffer's unstaged changes in that hunk by restoring the index version by default.",
+    "detail": "Space h s stages the current hunk and Space h r discards the buffer's unstaged changes in that hunk by restoring the index version by default.",
     "keys": [
       "Space hs",
       "Space hr"
@@ -128,12 +128,12 @@ const lessons = [
     "reviewItems": [
       {
         "key": "Space hs",
-        "description": "With the suggested Gitsigns mapping installed and a Git hunk available: Space h s stages the current hunk and Space h r restores its working-tree version.",
+        "description": "With the suggested Gitsigns mapping, stage the Git hunk under the cursor.",
         "sequence": "<Space>hs"
       },
       {
         "key": "Space hr",
-        "description": "With the suggested Gitsigns mapping installed and a Git hunk available: Space h s stages the current hunk and Space h r restores its working-tree version.",
+        "description": "With the suggested Gitsigns mapping, reset the current hunk's unstaged buffer changes back to the index.",
         "sequence": "<Space>hr"
       }
     ],
@@ -148,8 +148,8 @@ const lessons = [
     "id": "gitsigns-buffer-actions",
     "title": "Stage or reset a buffer",
     "eyebrow": "Git Workflows",
-    "summary": "Space h S stages all hunks in the buffer and Space h R resets all of them.",
-    "detail": "Space h S stages all hunks in the buffer and Space h R resets all of them.",
+    "summary": "Space h S stages all unstaged hunks in the current buffer. Space h R discards its unstaged changes by restoring the index version by default.",
+    "detail": "Space h S stages all unstaged hunks in the current buffer. Space h R discards its unstaged changes by restoring the index version by default.",
     "keys": [
       "Space hS",
       "Space hR"
@@ -165,12 +165,12 @@ const lessons = [
     "reviewItems": [
       {
         "key": "Space hS",
-        "description": "With the suggested Gitsigns mapping installed and a Git hunk available: Space h S stages all hunks in the buffer and Space h R resets all of them.",
+        "description": "With the suggested Gitsigns mapping, stage every unstaged hunk in the current buffer.",
         "sequence": "<Space>hS"
       },
       {
         "key": "Space hR",
-        "description": "With the suggested Gitsigns mapping installed and a Git hunk available: Space h S stages all hunks in the buffer and Space h R resets all of them.",
+        "description": "With the suggested Gitsigns mapping, discard all unstaged changes in the current buffer back to the index.",
         "sequence": "<Space>hR"
       }
     ],
@@ -202,12 +202,12 @@ const lessons = [
     "reviewItems": [
       {
         "key": "Space hb",
-        "description": "With the suggested Gitsigns mapping installed and a Git hunk available: Space h b shows blame for the current line and Space h d diffs the current buffer.",
+        "description": "With the suggested Gitsigns mapping, show Git blame details for the current line.",
         "sequence": "<Space>hb"
       },
       {
         "key": "Space hd",
-        "description": "With the suggested Gitsigns mapping installed and a Git hunk available: Space h b shows blame for the current line and Space h d diffs the current buffer.",
+        "description": "With the suggested Gitsigns mapping, open a diff view comparing the buffer against the Git index.",
         "sequence": "<Space>hd"
       }
     ],
@@ -222,8 +222,8 @@ const lessons = [
     "id": "lazygit-launch",
     "title": "Launch LazyGit",
     "eyebrow": "Git Workflows",
-    "summary": ":LazyGit opens the optional repository-wide Git interface.",
-    "detail": ":LazyGit opens the optional repository-wide Git interface.",
+    "summary": "From a Git working tree, type :LazyGit and press Enter to open the optional repository-wide Git interface.",
+    "detail": "From a Git working tree, type :LazyGit and press Enter to open the optional repository-wide Git interface.",
     "keys": [
       ":LazyGit"
     ],
@@ -238,7 +238,7 @@ const lessons = [
     "reviewItems": [
       {
         "key": ":LazyGit",
-        "description": ":LazyGit opens the optional repository-wide Git interface.",
+        "description": "From a Git working tree, type :LazyGit and press Enter to open the optional repository-wide Git interface.",
         "sequence": ":LazyGit<Enter>"
       }
     ],
@@ -253,8 +253,8 @@ const lessons = [
     "id": "lazygit-stage-commit",
     "title": "Stage and commit in LazyGit",
     "eyebrow": "Git Workflows",
-    "summary": "Space toggles the selected file, a stages all files, and c opens the commit-message prompt.",
-    "detail": "A commit is not created until you enter a non-empty message and confirm it; this exercise stages the selected file and commits it with a message.",
+    "summary": "In LazyGit's Files panel, Space toggles staging for the selected file, a toggles staging for all files, and c opens the staged-changes commit prompt.",
+    "detail": "Start with an unstaged file selected. Press Space to stage it, then press c, type the message, and press Enter. The commit includes everything already staged in the repository.",
     "keys": [
       "Space",
       "a",
@@ -271,12 +271,12 @@ const lessons = [
     "reviewItems": [
       {
         "key": "Space",
-        "description": "Space toggles the selected file, a stages all files, and c opens the commit-message prompt.",
+        "description": "In LazyGit's Files panel, toggle staging for the currently selected file.",
         "sequence": "<Space>"
       },
       {
         "key": "a",
-        "description": "Space toggles the selected file, a stages all files, and c opens the commit-message prompt.",
+        "description": "In LazyGit's Files panel, toggle staging for all modified files at once.",
         "sequence": "a"
       },
       {
@@ -297,7 +297,7 @@ const lessons = [
     "title": "Sync and stash in LazyGit",
     "eyebrow": "Git Workflows",
     "summary": "p pulls, P pushes, S opens stash options, and q returns to Neovim.",
-    "detail": "In the Files panel, S opens stash options. Escape closes the menu before q exits LazyGit; pull and push require a configured remote.",
+    "detail": "In the Files panel, S opens stash options. Press Escape to dismiss the menu, then q to exit LazyGit. Pull and push use the current branch's upstream and can prompt you to configure one.",
     "keys": [
       "p",
       "P",
@@ -315,22 +315,22 @@ const lessons = [
     "reviewItems": [
       {
         "key": "p",
-        "description": "p pulls, P pushes, S opens stash options, and q returns to Neovim.",
+        "description": "In LazyGit, pull changes from the current branch's upstream remote.",
         "sequence": "p"
       },
       {
         "key": "P",
-        "description": "p pulls, P pushes, S opens stash options, and q returns to Neovim.",
+        "description": "In LazyGit, push local commits to the current branch's upstream remote.",
         "sequence": "P"
       },
       {
         "key": "S",
-        "description": "p pulls, P pushes, S opens stash options, and q returns to Neovim.",
+        "description": "In LazyGit's Files panel, open the stash options menu.",
         "sequence": "S"
       },
       {
         "key": "q",
-        "description": "p pulls, P pushes, S opens stash options, and q returns to Neovim.",
+        "description": "Quit LazyGit and return focus to the Neovim window.",
         "sequence": "q"
       }
     ],
@@ -455,7 +455,7 @@ const lessons = [
       },
       {
         "key": "Space hs",
-        "description": "With the suggested Gitsigns mapping installed and a Git hunk available: Space h s stages the current hunk and Space h r restores its working-tree version.",
+        "description": "With the suggested Gitsigns mapping installed and a Git hunk available: Space h s stages the current hunk and Space h r discards the buffer's unstaged changes in that hunk by restoring the index version by default.",
         "sequence": "<Space>hs",
         "code": [
           "+ staged candidate",
@@ -470,7 +470,7 @@ const lessons = [
       },
       {
         "key": "Space hr",
-        "description": "With the suggested Gitsigns mapping installed and a Git hunk available: Space h s stages the current hunk and Space h r restores its working-tree version.",
+        "description": "With the suggested Gitsigns mapping installed and a Git hunk available: Space h s stages the current hunk and Space h r discards the buffer's unstaged changes in that hunk by restoring the index version by default.",
         "sequence": "<Space>hr",
         "code": [
           "+ staged candidate",
@@ -485,7 +485,7 @@ const lessons = [
       },
       {
         "key": "Space hS",
-        "description": "With the suggested Gitsigns mapping installed and a Git hunk available: Space h S stages all hunks in the buffer and Space h R resets all of them.",
+        "description": "With the suggested Gitsigns mapping installed and a Git hunk available: Space h S stages all unstaged hunks in the current buffer. Space h R discards its unstaged changes by restoring the index version by default.",
         "sequence": "<Space>hS",
         "code": [
           "M src/App.tsx",
@@ -500,7 +500,7 @@ const lessons = [
       },
       {
         "key": "Space hR",
-        "description": "With the suggested Gitsigns mapping installed and a Git hunk available: Space h S stages all hunks in the buffer and Space h R resets all of them.",
+        "description": "With the suggested Gitsigns mapping installed and a Git hunk available: Space h S stages all unstaged hunks in the current buffer. Space h R discards its unstaged changes by restoring the index version by default.",
         "sequence": "<Space>hR",
         "code": [
           "M src/App.tsx",
@@ -545,7 +545,7 @@ const lessons = [
       },
       {
         "key": ":LazyGit",
-        "description": ":LazyGit opens the optional repository-wide Git interface.",
+        "description": "From a Git working tree, type :LazyGit and press Enter to open the optional repository-wide Git interface.",
         "sequence": ":LazyGit<Enter>",
         "code": [
           "Files | Local branches | Commits",
@@ -560,7 +560,7 @@ const lessons = [
       },
       {
         "key": "Space",
-        "description": "Space toggles the selected file, a stages all files, and c opens the commit-message prompt.",
+        "description": "In LazyGit's Files panel, Space toggles staging for the selected file, a toggles staging for all files, and c opens the staged-changes commit prompt.",
         "sequence": "<Space>",
         "code": [
           "[ ] src/lessons.ts  <- selected",
@@ -575,7 +575,7 @@ const lessons = [
       },
       {
         "key": "a",
-        "description": "Space toggles the selected file, a stages all files, and c opens the commit-message prompt.",
+        "description": "In LazyGit's Files panel, Space toggles staging for the selected file, a toggles staging for all files, and c opens the staged-changes commit prompt.",
         "sequence": "a",
         "code": [
           "[ ] src/lessons.ts  <- selected",

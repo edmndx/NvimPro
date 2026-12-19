@@ -7,7 +7,7 @@ const lessons = [
     "title": "Moving by WORDs",
     "eyebrow": "Essential Motions",
     "summary": "Uppercase word motions treat each whitespace-separated chunk as one WORD.",
-    "detail": "Uppercase word motions treat each whitespace-separated chunk as one WORD.",
+    "detail": "For path/to/file, W treats the whole path as one WORD, while w can stop on punctuation. Inside a WORD, B first goes to its start and a second B moves to the previous WORD.",
     "keys": [
       "W",
       "E",
@@ -85,7 +85,7 @@ const lessons = [
     "title": "Moving to Line Ends",
     "eyebrow": "Essential Motions",
     "summary": "0 reaches column zero, _ reaches first non-blank text, and $ reaches the line end.",
-    "detail": "0 reaches column zero, _ reaches first non-blank text, and $ reaches the line end.",
+    "detail": "In Neovim, a count before _ or $ includes the current line. From line 1, 3_ goes to the first non-blank on line 3 and 3$ goes to its last character.",
     "keys": [
       "0",
       "_",
@@ -151,12 +151,12 @@ const lessons = [
       },
       {
         "key": "_",
-        "description": "Move to the first non-blank character; a count selects a later line.",
+        "description": "Move to the first non-blank character. In Neovim, an initial count includes the current line.",
         "sequence": "_"
       },
       {
         "key": "$",
-        "description": "Move to the final character of the line.",
+        "description": "Move to the final character of the line. A count in Neovim includes the current line.",
         "sequence": "$"
       }
     ]
@@ -167,7 +167,7 @@ const lessons = [
     "title": "Find Character",
     "eyebrow": "Essential Motions",
     "summary": "f and F find a character forward or backward; ; repeats that direction and , repeats it in reverse.",
-    "detail": "The target character is part of the command. Repeating with ; keeps the last direction, while , deliberately reverses it.",
+    "detail": "Type the target immediately after f or F. Use “f,” to find a comma on the same line, or “2f,” to find the second comma. Press ; to repeat the last direction or the comma key to reverse it.",
     "keys": [
       "f",
       "F",
@@ -251,7 +251,7 @@ const lessons = [
     "title": "Till Character",
     "eyebrow": "Essential Motions",
     "summary": "t stops immediately before a target to the right; T stops immediately after a target to the left. ; repeats the motion and , reverses its direction.",
-    "detail": "Unlike f and F, till motions leave the cursor adjacent to the target. Their repeat direction is still controlled by ; and ,.",
+    "detail": "Type the target immediately after t or T. Use “t,” to stop just before a comma on the same line. Press ; to repeat the last till motion or the comma key to repeat in the opposite direction.",
     "keys": [
       "t",
       "T",
@@ -420,7 +420,7 @@ const lessons = [
       },
       {
         "key": "_",
-        "description": "Move to the first non-blank character; a count selects a later line.",
+        "description": "Move to the first non-blank character. In Neovim, an initial count includes the current line.",
         "sequence": "_",
         "code": [
           "if (ready) {",
@@ -434,7 +434,7 @@ const lessons = [
       },
       {
         "key": "$",
-        "description": "Move to the final character of the line.",
+        "description": "Move to the final character of the line. A count in Neovim includes the current line.",
         "sequence": "$",
         "code": [
           "if (ready) {",

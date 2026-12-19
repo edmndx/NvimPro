@@ -158,21 +158,12 @@ function applyVimKeyCore(source: VimState, key: string): VimState {
         saveUndo(state);
         if (op === "c" && range.paragraph) {
           writeRegister(state, extractRange(state, range), false, "line");
-          const before = state.lines
-            .slice(0, range.start.line)
-            .join("\n")
-            .replace(
-              /'(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*"|`(?:\\[\s\S]|[^`\\])*`|\/\/[^\n]*/g,
-              "",
-            );
-          const indentation =
-            before.lastIndexOf("/*") > before.lastIndexOf("*/") ? "  " : "";
           state.lines.splice(
             range.start.line,
             range.end.line - range.start.line + 1,
-            indentation,
+            "",
           );
-          state.cursor = { line: range.start.line, col: indentation.length };
+          state.cursor = { line: range.start.line, col: 0 };
         } else deleteRange(state, range);
         if (op === "c") {
           state.cursor = {

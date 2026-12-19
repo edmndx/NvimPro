@@ -6,8 +6,8 @@ const lessons = [
     "id": "discover-help",
     "title": "Read built-in help",
     "eyebrow": "Command Discovery",
-    "summary": ":help topic opens authoritative Neovim documentation; Ctrl+] follows a help tag and Ctrl+o returns.",
-    "detail": ":help topic opens authoritative Neovim documentation; Ctrl+] follows a help tag and Ctrl+o returns.",
+    "summary": "Type :help followed by a topic such as windows, then press Enter. With the cursor on a help tag, Ctrl+] follows it and Ctrl+o jumps back.",
+    "detail": "Type :help followed by a topic such as windows, then press Enter. With the cursor on a help tag, Ctrl+] follows it and Ctrl+o jumps back.",
     "keys": [
       ":help topic",
       "Ctrl+]",
@@ -24,12 +24,12 @@ const lessons = [
     "reviewItems": [
       {
         "key": ":help topic",
-        "description": ":help topic opens authoritative Neovim documentation; Ctrl+] follows a help tag and Ctrl+o returns.",
+        "description": "Open Neovim's built-in documentation window at the requested topic.",
         "sequence": ":help windows<Enter>"
       },
       {
         "key": "Ctrl+]",
-        "description": ":help topic opens authoritative Neovim documentation; Ctrl+] follows a help tag and Ctrl+o returns.",
+        "description": "Jump to the help tag under the cursor.",
         "sequence": "<C-]>",
         "cursor": [
           2,
@@ -38,7 +38,7 @@ const lessons = [
       },
       {
         "key": "Ctrl+o",
-        "description": ":help topic opens authoritative Neovim documentation; Ctrl+] follows a help tag and Ctrl+o returns.",
+        "description": "Return to the previous position in the jump list after following a tag.",
         "sequence": "<C-o>"
       }
     ],
@@ -71,17 +71,17 @@ const lessons = [
     "reviewItems": [
       {
         "key": ":map",
-        "description": ":map lists Normal, Visual, Select, and operator-pending mappings; :nmap restricts the list to Normal mode and :imap lists Insert mappings.",
+        "description": "List mappings active in Normal, Visual, Select, and operator-pending modes.",
         "sequence": ":map<Enter>"
       },
       {
         "key": ":nmap",
-        "description": ":map lists Normal, Visual, Select, and operator-pending mappings; :nmap restricts the list to Normal mode and :imap lists Insert mappings.",
+        "description": "List mappings active specifically in Normal mode.",
         "sequence": ":nmap<Enter>"
       },
       {
         "key": ":imap",
-        "description": ":map lists Normal, Visual, Select, and operator-pending mappings; :nmap restricts the list to Normal mode and :imap lists Insert mappings.",
+        "description": "List mappings active specifically in Insert mode.",
         "sequence": ":imap<Enter>"
       }
     ],
@@ -96,13 +96,13 @@ const lessons = [
     "id": "discover-map-source",
     "title": "Find who defined a mapping",
     "eyebrow": "Command Discovery",
-    "summary": ":verbose map followed by a key reports the mapping and the script that last set it.",
-    "detail": ":verbose map followed by a key reports the mapping and the script that last set it.",
+    "summary": "Choose the mapping's mode and pass the key notation as an argument. Type :verbose nmap <leader>ff and press Enter to inspect the Normal-mode mapping and its source.",
+    "detail": "In Ex mapping commands, write key notation such as <leader>ff (or literal <Space>ff) rather than pressing the Spacebar, because extra command-line spaces are ignored and would query ff instead.",
     "keys": [
       ":verbose map {key}"
     ],
-    "task": "Inspect the Normal-mode Space f f mapping and its source.",
-    "sequence": ":verbose nmap <Space>ff<Enter>",
+    "task": "Inspect the Normal-mode <leader>ff mapping and its source with :verbose nmap <leader>ff.",
+    "sequence": ":verbose nmap <leader>ff<Enter>",
     "code": [
       "<Space>ff -> Telescope find_files",
       "Last set from .../nvchad/mappings.lua",
@@ -112,8 +112,8 @@ const lessons = [
     "reviewItems": [
       {
         "key": ":verbose map {key}",
-        "description": "Inspect the Normal-mode leader-ff mapping and the file that last set it.",
-        "sequence": ":verbose nmap <Space>ff<Enter>"
+        "description": "Type :verbose nmap <leader>ff and press Enter to see what <leader>ff maps to and which file defined it.",
+        "sequence": ":verbose nmap <leader>ff<Enter>"
       }
     ],
     "cursor": [
@@ -127,8 +127,8 @@ const lessons = [
     "id": "discover-whichkey",
     "title": "Browse mappings with WhichKey",
     "eyebrow": "Command Discovery",
-    "summary": "Space w K lists mappings and Space w k prompts for a prefix to inspect.",
-    "detail": "Space w K lists mappings and Space w k prompts for a prefix to inspect.",
+    "summary": "In Normal mode, Space w K with uppercase K lists all mappings. Space w k with lowercase k prompts for a prefix in key notation, such as <leader>f.",
+    "detail": "NVChad passes your Space w k prompt input directly to :WhichKey, so type key notation such as <leader>f (not a raw leading Spacebar, which :WhichKey ignores) and press Enter.",
     "keys": [
       "Space wK",
       "Space wk"
@@ -144,13 +144,13 @@ const lessons = [
     "reviewItems": [
       {
         "key": "Space wK",
-        "description": "Space w K lists mappings and Space w k prompts for a prefix to inspect.",
+        "description": "In Normal mode, open the full WhichKey popup of active keymaps.",
         "sequence": "<Space>wK"
       },
       {
         "key": "Space wk",
-        "description": "Open the WhichKey prefix prompt, type Space f, and confirm.",
-        "sequence": "<Space>wk<Space>f<Enter>"
+        "description": "Open NVChad's WhichKey query prompt, type <leader>f as key notation, and press Enter.",
+        "sequence": "<Space>wk<leader>f<Enter>"
       }
     ],
     "cursor": [
@@ -195,8 +195,8 @@ const lessons = [
     "id": "discover-plugin-help",
     "title": "Ask the active plugin",
     "eyebrow": "Command Discovery",
-    "summary": "Use context help such as g? in NvimTree, ? in Telescope Normal mode, and ? in Trouble to inspect local keys.",
-    "detail": "Use context help such as g? in NvimTree, ? in Telescope Normal mode, and ? in Trouble to inspect local keys.",
+    "summary": "Focus the plugin window first. Use g? in NvimTree or ? in Trouble. In Telescope, press Esc to leave picker Insert mode, then ? in picker Normal mode.",
+    "detail": "Focus the plugin window first. Use g? in NvimTree or ? in Trouble. In Telescope, press Esc to leave picker Insert mode, then ? in picker Normal mode.",
     "keys": [
       "g?",
       "?"
@@ -212,12 +212,12 @@ const lessons = [
     "reviewItems": [
       {
         "key": "g?",
-        "description": "Use context help such as g? in NvimTree, ? in Telescope Normal mode, and ? in Trouble to inspect local keys.",
+        "description": "With NvimTree focused, toggle NvimTree's local mapping help.",
         "sequence": "g?"
       },
       {
         "key": "?",
-        "description": "Use context help such as g? in NvimTree, ? in Telescope Normal mode, and ? in Trouble to inspect local keys.",
+        "description": "Open local keymap help in Trouble, or in Telescope after pressing Esc to enter picker Normal mode.",
         "sequence": "?"
       }
     ],
@@ -250,17 +250,17 @@ const lessons = [
     "reviewItems": [
       {
         "key": ":verbose map {key}",
-        "description": "Inspect the Normal-mode leader-ff mapping and the file that last set it.",
-        "sequence": ":verbose nmap <Space>ff<Enter>"
+        "description": "Type :verbose nmap <leader>ff and press Enter to inspect where <leader>ff was defined.",
+        "sequence": ":verbose nmap <leader>ff<Enter>"
       },
       {
         "key": "Space ch",
-        "description": "Check whether a key is native Neovim, an NVChad default, a plugin-local mapping, or a custom mapping before relying on it.",
+        "description": "Open NvCheatsheet to check NVChad and custom mappings that carry a desc label.",
         "sequence": "<Space>ch"
       },
       {
         "key": "?",
-        "description": "Check whether a key is native Neovim, an NVChad default, a plugin-local mapping, or a custom mapping before relying on it.",
+        "description": "Inspect buffer-local shortcuts inside panels such as Trouble or Telescope Normal mode.",
         "sequence": "?"
       }
     ],
@@ -303,7 +303,7 @@ const lessons = [
     "reviewItems": [
       {
         "key": ":help topic",
-        "description": ":help topic opens authoritative Neovim documentation; Ctrl+] follows a help tag and Ctrl+o returns.",
+        "description": "Type :help followed by a topic such as windows, then press Enter. With the cursor on a help tag, Ctrl+] follows it and Ctrl+o jumps back.",
         "sequence": ":help windows<Enter>",
         "code": [
           "*windows.txt*",
@@ -318,7 +318,7 @@ const lessons = [
       },
       {
         "key": "Ctrl+]",
-        "description": ":help topic opens authoritative Neovim documentation; Ctrl+] follows a help tag and Ctrl+o returns.",
+        "description": "Type :help followed by a topic such as windows, then press Enter. With the cursor on a help tag, Ctrl+] follows it and Ctrl+o jumps back.",
         "sequence": "<C-]>",
         "code": [
           "*windows.txt*",
@@ -333,7 +333,7 @@ const lessons = [
       },
       {
         "key": "Ctrl+o",
-        "description": ":help topic opens authoritative Neovim documentation; Ctrl+] follows a help tag and Ctrl+o returns.",
+        "description": "Type :help followed by a topic such as windows, then press Enter. With the cursor on a help tag, Ctrl+] follows it and Ctrl+o jumps back.",
         "sequence": "<C-o>",
         "code": [
           "*windows.txt*",
@@ -393,8 +393,8 @@ const lessons = [
       },
       {
         "key": ":verbose map {key}",
-        "description": "Inspect the Normal-mode leader-ff mapping and the file that last set it.",
-        "sequence": ":verbose nmap <Space>ff<Enter>",
+        "description": "Type :verbose nmap <leader>ff and press Enter to see what <leader>ff maps to and which file defined it.",
+        "sequence": ":verbose nmap <leader>ff<Enter>",
         "code": [
           "<Space>ff -> Telescope find_files",
           "Last set from .../nvchad/mappings.lua",
@@ -408,7 +408,7 @@ const lessons = [
       },
       {
         "key": "Space wK",
-        "description": "Space w K lists mappings and Space w k prompts for a prefix to inspect.",
+        "description": "In Normal mode, open the full WhichKey popup of active keymaps.",
         "sequence": "<Space>wK",
         "code": [
           "WhichKey",
@@ -423,8 +423,8 @@ const lessons = [
       },
       {
         "key": "Space wk",
-        "description": "Open the WhichKey prefix prompt, type Space f, and confirm.",
-        "sequence": "<Space>wk<Space>f<Enter>",
+        "description": "Open NVChad's WhichKey query prompt, type <leader>f as key notation, and press Enter.",
+        "sequence": "<Space>wk<leader>f<Enter>",
         "code": [
           "WhichKey",
           "  f  find",
@@ -453,7 +453,7 @@ const lessons = [
       },
       {
         "key": "g?",
-        "description": "Use context help such as g? in NvimTree, ? in Telescope Normal mode, and ? in Trouble to inspect local keys.",
+        "description": "Focus the plugin window first. Use g? in NvimTree or ? in Trouble. In Telescope, press Esc to leave picker Insert mode, then ? in picker Normal mode.",
         "sequence": "g?",
         "code": [
           "Plugin-local mappings",
@@ -468,7 +468,7 @@ const lessons = [
       },
       {
         "key": "?",
-        "description": "Use context help such as g? in NvimTree, ? in Telescope Normal mode, and ? in Trouble to inspect local keys.",
+        "description": "Focus the plugin window first. Use g? in NvimTree or ? in Trouble. In Telescope, press Esc to leave picker Insert mode, then ? in picker Normal mode.",
         "sequence": "?",
         "code": [
           "Plugin-local mappings",

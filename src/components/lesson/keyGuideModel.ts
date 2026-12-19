@@ -77,7 +77,7 @@ const contextualMeanings: Record<string, Record<string, string>> = {
     a: "select around the text object, including delimiters",
   },
   "Windows, Buffers & Tabs": {
-    ":ls": "list loaded buffers",
+    ":ls": "list buffers and their numbers",
     ":tabs": "list native tab pages",
     "Ctrl+w s": "split horizontally",
     "Ctrl+w v": "split vertically",
@@ -85,14 +85,14 @@ const contextualMeanings: Record<string, Record<string, string>> = {
     "Ctrl+w c": "close the current window",
     "Ctrl+w o": "keep only the current window",
     ":tabnew": "create a native tab page",
-    gt: "go to the next tab page",
-    gT: "go to the previous tab page",
+    gt: "go to the next tab page or jump to the number typed before gt",
+    gT: "go to the previous tab page or move back by the count typed before gT",
     ":tabclose": "close the current tab page",
   },
   "Terminal Workflow": {
     i: "send input to the terminal process",
     "Ctrl+x": "leave Terminal mode",
-    "Space x": "close the terminal buffer",
+    "Space x": "hide the terminal through tabufline",
     exit: "end the shell process",
   },
   "NvimTree Navigation": {
@@ -201,7 +201,7 @@ const contextualMeanings: Record<string, Record<string, string>> = {
     "Ctrl+]": "follow the help tag under the cursor",
     "Ctrl+o": "jump back from followed help",
     "Space wK": "show all WhichKey mappings",
-    "Space wk": "query a mapping prefix",
+    "Space wk": "query a WhichKey prefix such as <leader>f",
     "Space ch": "open NvCheatsheet",
     "g?": "show NvimTree's local mappings",
     "?": "show plugin-local help",
@@ -238,7 +238,7 @@ export function describeKey(lesson: Lesson, key: string) {
   )
     return lesson.summary.replace(/[.]$/, "").toLowerCase();
   if (meanings[key]) return meanings[key];
-  if (/^[dcya][iwap{"(]/.test(key))
+  if (/^[dcyv][ia][wWsSpPt()[\]{}<>'"`bB]/.test(key))
     return `${key[0] === "d" ? "delete" : key[0] === "c" ? "change" : key[0] === "y" ? "yank" : "select"} ${key[1] === "i" ? "inside" : "around"} the target text object`;
   return lesson.summary.replace(/\.$/, "").toLowerCase();
 }

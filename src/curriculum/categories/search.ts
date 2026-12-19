@@ -6,8 +6,8 @@ const lessons = [
     "id": "search-forward-back",
     "title": "Search",
     "eyebrow": "Search",
-    "summary": "/ searches forward and ? searches backward from the cursor.",
-    "detail": "/ searches forward and ? searches backward from the cursor.",
+    "summary": "In Normal mode, type /pattern to search forward or ?pattern to search backward, then press Enter.",
+    "detail": "In Normal mode, type /pattern to search forward or ?pattern to search backward, then press Enter.",
     "keys": [
       "/",
       "?"
@@ -71,12 +71,12 @@ const lessons = [
     "reviewItems": [
       {
         "key": "/",
-        "description": "Search forward for config.",
+        "description": "Type /config and press Enter to search forward from the cursor.",
         "sequence": "/config<Enter>"
       },
       {
         "key": "?",
-        "description": "Search backward for const.",
+        "description": "Type ?const and press Enter to search backward from the cursor.",
         "sequence": "?const<Enter>"
       }
     ]
@@ -86,8 +86,8 @@ const lessons = [
     "id": "repeat-search",
     "title": "Repeat Search",
     "eyebrow": "Search",
-    "summary": "n repeats in the active search direction; N repeats in the opposite direction.",
-    "detail": "n repeats in the active search direction; N repeats in the opposite direction.",
+    "summary": "After a search, n repeats in that direction and N reverses it. After ?pattern, n goes backward and N goes forward.",
+    "detail": "After a search, n repeats in that direction and N reverses it. After ?pattern, n goes backward and N goes forward.",
     "keys": [
       "n",
       "N"
@@ -166,8 +166,8 @@ const lessons = [
     "id": "quick-word-search",
     "title": "Quick Word Search",
     "eyebrow": "Search",
-    "summary": "* searches forward for the word under the cursor; # searches backward.",
-    "detail": "* searches forward for the word under the cursor; # searches backward.",
+    "summary": "Place the cursor on a word in Normal mode. * finds the next whole-word match and # finds the previous one.",
+    "detail": "Place the cursor on a word in Normal mode. * finds the next whole-word match and # finds the previous one.",
     "keys": [
       "*",
       "#"
@@ -316,22 +316,22 @@ const lessons = [
     "reviewItems": [
       {
         "key": "/",
-        "description": "Search forward for config.",
+        "description": "Type /config and press Enter to search forward from the cursor.",
         "sequence": "/config<Enter>"
       },
       {
         "key": "?",
-        "description": "Search backward for const.",
+        "description": "Type ?const and press Enter to search backward from the cursor.",
         "sequence": "?const<Enter>"
       },
       {
         "key": "n",
-        "description": "Establish a search, then repeat it forward.",
+        "description": "Type /config and press Enter, then press n to repeat in the forward direction.",
         "sequence": "/config<Enter>n"
       },
       {
         "key": "N",
-        "description": "Establish a search, then repeat it backward.",
+        "description": "Type /config and press Enter, then press N to repeat in the opposite direction.",
         "sequence": "/config<Enter>N"
       },
       {

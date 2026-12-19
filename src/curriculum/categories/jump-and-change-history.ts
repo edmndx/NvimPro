@@ -6,8 +6,8 @@ const lessons = [
     "id": "jump-list",
     "title": "Jump Back and Forward",
     "eyebrow": "Jump & Change History",
-    "summary": "Ctrl+o travels backward through jumps; Ctrl+i travels forward again.",
-    "detail": "Ctrl+o travels backward through jumps; Ctrl+i travels forward again.",
+    "summary": "Ctrl+o travels backward through a window's jump list and Ctrl+i travels forward again.",
+    "detail": "Ctrl+o travels backward through a window's jump list and Ctrl+i travels forward again.",
     "keys": [
       "Ctrl+o",
       "Ctrl+i"
@@ -21,7 +21,7 @@ const lessons = [
       "}",
       "console.log(start);"
     ],
-    "tip": "The practice buffer seeds jump positions. In your editor, use jumps such as gg and G before navigating with Ctrl+o and Ctrl+i.",
+    "tip": "The practice buffer seeds jump positions. In your editor, use jumps such as gg and G before navigating. In terminals that send Ctrl+i and Tab identically, an NVChad Tab mapping can take over Ctrl+i.",
     "drills": [
       {
         "goal": "Move backward and forward through the jump list. · repetition 1 of 3",
@@ -69,12 +69,12 @@ const lessons = [
     "reviewItems": [
       {
         "key": "Ctrl+o",
-        "description": "Ctrl+o travels backward through jumps; Ctrl+i travels forward again.",
-        "sequence": "<C-o><C-i>"
+        "description": "Jump to the older cursor position in the current window's jump list.",
+        "sequence": "<C-o>"
       },
       {
         "key": "Ctrl+i",
-        "description": "Ctrl+o travels backward through jumps; Ctrl+i travels forward again.",
+        "description": "Jump back to the newer position after moving backward with Ctrl+o.",
         "sequence": "<C-o><C-i>"
       }
     ]
@@ -162,8 +162,8 @@ const lessons = [
     "id": "matching-pair",
     "title": "Jump to a Matching Pair",
     "eyebrow": "Jump & Change History",
-    "summary": "% jumps between matching brackets, parentheses, and braces.",
-    "detail": "% jumps between matching brackets, parentheses, and braces.",
+    "summary": "Plain % jumps to the matching delimiter. A count changes the action: 50% jumps halfway through the file.",
+    "detail": "Plain % jumps to the matching delimiter. A count changes the action: 50% jumps halfway through the file.",
     "keys": [
       "%"
     ],
@@ -221,7 +221,7 @@ const lessons = [
     "reviewItems": [
       {
         "key": "%",
-        "description": "% jumps between matching brackets, parentheses, and braces.",
+        "description": "Plain % jumps to the matching delimiter. A count changes the action: 50% jumps halfway through the file.",
         "sequence": "%"
       }
     ]
@@ -232,7 +232,7 @@ const lessons = [
     "title": "Return to the Last Edit",
     "eyebrow": "Jump & Change History",
     "summary": "The dot mark stores the position of the most recent change.",
-    "detail": "The dot mark stores the position of the most recent change.",
+    "detail": "`. jumps to the exact line and column of the latest edit, whereas '. jumps to the first non-blank character on that line.",
     "keys": [
       "`."
     ],
@@ -366,12 +366,12 @@ const lessons = [
     "reviewItems": [
       {
         "key": "m",
-        "description": "ma stores the current position in mark a; lowercase marks belong to the current buffer.",
+        "description": "Begin setting a mark at the current cursor line and column.",
         "sequence": "ma"
       },
       {
         "key": "a",
-        "description": "ma stores the current position in mark a; lowercase marks belong to the current buffer.",
+        "description": "Store the mark in buffer-local slot a (uppercase A–Z sets global file marks).",
         "sequence": "ma"
       }
     ]
@@ -435,9 +435,9 @@ const lessons = [
         0
       ],
       "hints": [
-        "Start in Normal mode at the displayed cursor.",
-        "Follow the task, including any motion, target character, or replacement text.",
-        "Compose the command from: `a, 'a."
+        "Set mark a at the starting position with ma, then jump to the end of the file with G.",
+        "Use `a (backtick followed by a) to return to the exact line and column of mark a.",
+        "Compose the command from: ma, G, `a."
       ],
       "success": "Return to a Mark produced the requested buffer and cursor state."
     },
@@ -551,7 +551,7 @@ const lessons = [
       },
       {
         "key": "%",
-        "description": "% jumps between matching brackets, parentheses, and braces.",
+        "description": "Plain % jumps to the matching delimiter. A count changes the action: 50% jumps halfway through the file.",
         "sequence": "%",
         "code": [
           "function start() {",

@@ -6,8 +6,8 @@ const lessons = [
     "id": "themes",
     "title": "Switch themes live",
     "eyebrow": "NVChad Workflow",
-    "summary": "Space t h opens the Base46 theme picker.",
-    "detail": "Space t h opens the Base46 theme picker.",
+    "summary": "In Normal mode, Space t h opens NVChad's Base46 theme picker. Highlight a theme to preview it and press Enter to save the selection.",
+    "detail": "In Normal mode, Space t h opens NVChad's Base46 theme picker. Highlight a theme to preview it and press Enter to save the selection.",
     "keys": [
       "Space th"
     ],
@@ -23,7 +23,7 @@ const lessons = [
     "reviewItems": [
       {
         "key": "Space th",
-        "description": "Space t h opens the Base46 theme picker.",
+        "description": "In Normal mode, Space t h opens NVChad's Base46 theme picker. Highlight a theme to preview it and press Enter to save the selection.",
         "sequence": "<Space>th"
       }
     ],
@@ -38,8 +38,8 @@ const lessons = [
     "id": "cheatsheet",
     "title": "Ask NVChad",
     "eyebrow": "NVChad Workflow",
-    "summary": "Space c h opens NvCheatsheet, generated from mappings that have descriptions.",
-    "detail": "Space c h opens NvCheatsheet, generated from mappings that have descriptions.",
+    "summary": "Press Space c h in Normal mode to open NvCheatsheet. Mappings with descriptions can appear in the cheatsheet.",
+    "detail": "Press Space c h in Normal mode to open NvCheatsheet. Mappings with descriptions can appear in the cheatsheet.",
     "keys": [
       "Space ch"
     ],
@@ -54,7 +54,7 @@ const lessons = [
     "reviewItems": [
       {
         "key": "Space ch",
-        "description": "Space c h opens NvCheatsheet, generated from mappings that have descriptions.",
+        "description": "Press Space c h in Normal mode to open NvCheatsheet. Mappings with descriptions can appear in the cheatsheet.",
         "sequence": "<Space>ch"
       }
     ],
@@ -88,7 +88,7 @@ const lessons = [
     "reviewItems": [
       {
         "key": "Space th",
-        "description": "Space t h opens the Base46 theme picker.",
+        "description": "In Normal mode, Space t h opens NVChad's Base46 theme picker. Highlight a theme to preview it and press Enter to save the selection.",
         "sequence": "<Space>th",
         "code": [
           "> Themes",
@@ -104,7 +104,7 @@ const lessons = [
       },
       {
         "key": "Space ch",
-        "description": "Space c h opens NvCheatsheet, generated from mappings that have descriptions.",
+        "description": "Press Space c h in Normal mode to open NvCheatsheet. Mappings with descriptions can appear in the cheatsheet.",
         "sequence": "<Space>ch",
         "code": [
           "╭─ General ───╮ ╭─ Telescope ─╮",

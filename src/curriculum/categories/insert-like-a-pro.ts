@@ -7,76 +7,76 @@ const lessons = [
     "title": "Insert at Line Ends",
     "eyebrow": "Insert Like a Pro",
     "summary": "I inserts at the first non-blank character; A appends at the end of the line.",
-    "detail": "I inserts at the first non-blank character; A appends at the end of the line.",
+    "detail": "Unlike 0i, I skips leading indentation so typing begins right before the code on an indented line. A jumps past the final character on the line and enters Insert mode there.",
     "keys": [
       "I",
       "A",
       "Esc"
     ],
-    "task": "Use I to insert text at the first non-blank character; after Esc, use A to append text at line end.",
-    "sequence": "I// configured<Space><Esc>A<Space>// configured<Esc>",
+    "task": "First use I to prefix the indented line with // and a space; on the next step, use A to append a space and // configured at line end.",
+    "sequence": "I//<Space><Esc>A<Space>//<Space>configured<Esc>",
     "code": [
-      "const greeting = 'hello';",
-      "console.log(greeting);",
-      "showGreeting(greeting);"
+      "if (greeting) {",
+      "  console.log(greeting);",
+      "}"
     ],
     "tip": "These are native Vim motions and work inside NVChad.",
     "drills": [
       {
-        "goal": "Use I to insert text at the first non-blank character; after Esc, use A to append text at line end. · repetition 1 of 3",
+        "goal": "Use I at first non-blank, then A at line end on the next step. · repetition 1 of 3",
         "code": [
-          "const greeting = 'hello';",
-          "console.log(greeting);",
-          "showGreeting(greeting);"
+          "if (greeting) {",
+          "  console.log(greeting);",
+          "}"
         ]
       },
       {
-        "goal": "Use I to insert text at the first non-blank character; after Esc, use A to append text at line end. · repetition 2 of 3",
+        "goal": "Use I at first non-blank, then A at line end on the next step. · repetition 2 of 3",
         "code": [
-          "const servers = ['typescript'];",
-          "enableServers(servers);",
-          "console.log(servers);"
+          "if (servers.length) {",
+          "  enableServers(servers);",
+          "}"
         ]
       },
       {
-        "goal": "Use I to insert text at the first non-blank character; after Esc, use A to append text at line end. · repetition 3 of 3",
+        "goal": "Use I at first non-blank, then A at line end on the next step. · repetition 3 of 3",
         "code": [
-          "bindKey('save', saveFile);",
-          "bindKey('close', closeFile);",
-          "console.log(bindings);"
+          "if (ready) {",
+          "  bindKey('save', saveFile);",
+          "}"
         ]
       }
     ],
     "commonMistake": "Make sure you are in Normal mode. If unsure, press Escape once and try the sequence again.",
     "challenge": {
-      "instruction": "Use I to insert text at the first non-blank character; after Esc, use A to append text at line end.",
+      "instruction": "First insert // and a space at the first non-blank character with I; on step 2, append “ // configured” at line end with A.",
       "replacement": " // configured",
       "cursor": [
         1,
-        0
+        6
       ],
       "hints": [
-        "Start in Normal mode at the displayed cursor.",
-        "Follow the task, including any motion, target character, or replacement text.",
-        "Enter “ // configured” before returning to Normal mode."
+        "Start in Normal mode inside the indented statement; I jumps to column 3 (first non-blank) automatically.",
+        "On step 1, press I, type // and a space, then press Esc. On step 2, press A, type “ // configured”, then press Esc.",
+        "Press Esc after typing the text to complete each step in Normal mode."
       ],
-      "success": "The buffer now contains “ // configured” in the intended location."
+      "success": "The indented statement was edited cleanly at its non-blank start and line end."
     },
     "reviewItems": [
       {
         "key": "I",
-        "description": "Insert // and a space at the first non-blank character.",
+        "description": "Jump to the first non-blank character (preserving indentation) and insert // followed by a space.",
         "sequence": "I//<Space><Esc>"
       },
       {
         "key": "A",
-        "description": "Append a space and // at line end.",
-        "sequence": "A<Space>//<Esc>"
+        "description": "Jump to the end of the line and append a space followed by // configured.",
+        "sequence": "A<Space>//<Space>configured<Esc>"
       },
       {
         "key": "Esc",
         "description": "Finish the append and return to Normal mode.",
-        "sequence": "A<Space>//<Esc>"
+        "sequence": "A<Space>//<Space>configured<Esc>"
       }
     ]
   },
@@ -86,12 +86,12 @@ const lessons = [
     "title": "Opening New Lines",
     "eyebrow": "Insert Like a Pro",
     "summary": "o opens a line below and O opens one above; both enter Insert mode.",
-    "detail": "Both commands open a fresh line and enter Insert mode. Add a complete logging statement, then press Esc to return to Normal mode.",
+    "detail": "Both commands open a fresh line and enter Insert mode (preserving indentation in Neovim when filetype indent is enabled). First open below with o, then above with O on the next step.",
     "keys": [
       "o",
       "O"
     ],
-    "task": "Open a new line below with o or above with O, type console.log('ready');, then press Esc.",
+    "task": "First open a new line below with o, type console.log('ready');, and press Esc; on step 2, open a line above with O.",
     "sequence": "oconsole.log('ready');<Esc>Oconsole.log('ready');<Esc>",
     "code": [
       "const greeting = 'hello';",
@@ -159,7 +159,7 @@ const lessons = [
     "title": "Making Small Edits",
     "eyebrow": "Insert Like a Pro",
     "summary": "s substitutes a character, x deletes one, and r replaces one in place.",
-    "detail": "s substitutes a character, x deletes one, and r replaces one in place.",
+    "detail": "s deletes the character under the cursor and enters Insert mode. Type the replacement and press Esc. With r, type the replacement character directly after the command, as in rn. r completes immediately in Normal mode.",
     "keys": [
       "s",
       "x",
@@ -261,44 +261,44 @@ const lessons = [
     "reviewItems": [
       {
         "key": "I",
-        "description": "Insert // and a space at the first non-blank character.",
+        "description": "Jump to the first non-blank character (preserving indentation) and insert // followed by a space.",
         "sequence": "I//<Space><Esc>",
         "code": [
-          "const greeting = 'hello';",
-          "console.log(greeting);",
-          "showGreeting(greeting);"
+          "if (greeting) {",
+          "  console.log(greeting);",
+          "}"
         ],
         "cursor": [
           1,
-          0
+          6
         ]
       },
       {
         "key": "A",
-        "description": "Append a space and // at line end.",
-        "sequence": "A<Space>//<Esc>",
+        "description": "Jump to the end of the line and append a space followed by // configured.",
+        "sequence": "A<Space>//<Space>configured<Esc>",
         "code": [
-          "const greeting = 'hello';",
-          "console.log(greeting);",
-          "showGreeting(greeting);"
+          "if (greeting) {",
+          "  console.log(greeting);",
+          "}"
         ],
         "cursor": [
           1,
-          0
+          6
         ]
       },
       {
         "key": "Esc",
         "description": "Finish the append and return to Normal mode.",
-        "sequence": "A<Space>//<Esc>",
+        "sequence": "A<Space>//<Space>configured<Esc>",
         "code": [
-          "const greeting = 'hello';",
-          "console.log(greeting);",
-          "showGreeting(greeting);"
+          "if (greeting) {",
+          "  console.log(greeting);",
+          "}"
         ],
         "cursor": [
           1,
-          0
+          6
         ]
       },
       {

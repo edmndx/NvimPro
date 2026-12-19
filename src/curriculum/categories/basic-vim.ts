@@ -90,8 +90,8 @@ const lessons = [
     "id": "moving-words",
     "title": "Moving by Words",
     "eyebrow": "Basic Vim",
-    "summary": "w reaches the next word, e its end, and b the previous beginning.",
-    "detail": "w reaches the next word, e its end, and b the previous beginning.",
+    "summary": "w moves to the next word start, e moves forward to a word end, and b moves backward to a word start.",
+    "detail": "From inside a word, b returns to the start of that same word. Press b again to reach the previous word.",
     "keys": [
       "w",
       "e",
@@ -158,7 +158,7 @@ const lessons = [
       },
       {
         "key": "b",
-        "description": "Move to the previous word beginning.",
+        "description": "Move backward to a word start. From inside a word, the first b returns to that word's start.",
         "sequence": "b"
       }
     ]
@@ -175,7 +175,7 @@ const lessons = [
       "a",
       "Esc"
     ],
-    "task": "Add * before the | character with i, or after it with a, inside the label string. Press Esc to finish each edit.",
+    "task": "First insert * before | with i and press Esc; on the next step, append * after | with a and press Esc.",
     "sequence": "i*<Esc>la*<Esc>",
     "code": [
       "const stage = 'build';",
@@ -211,7 +211,7 @@ const lessons = [
     ],
     "commonMistake": "Make sure you are in Normal mode. If unsure, press Escape once and try the sequence again.",
     "challenge": {
-      "instruction": "Add * before the | character with i, or after it with a, inside the label string. Press Esc to finish each edit.",
+      "instruction": "First insert * before | with i, then append * after | with a on the next step. Press Esc after each edit.",
       "replacement": "*",
       "cursor": [
         1,
@@ -357,7 +357,7 @@ const lessons = [
       },
       {
         "key": "b",
-        "description": "Move to the previous word beginning.",
+        "description": "Move backward to a word start. From inside a word, the first b returns to that word's start.",
         "sequence": "b",
         "code": [
           "const theme = 'onedark';",
@@ -366,7 +366,7 @@ const lessons = [
         ],
         "cursor": [
           1,
-          0
+          9
         ]
       },
       {

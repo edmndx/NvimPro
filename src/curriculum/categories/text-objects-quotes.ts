@@ -7,7 +7,7 @@ const lessons = [
     "title": "Delete Inside Quotes",
     "eyebrow": "Text Objects - Quotes",
     "summary": "di\" removes quoted content while retaining both quote marks.",
-    "detail": "di\" removes quoted content while retaining both quote marks.",
+    "detail": "In Neovim, di\" works on a single line from inside a double-quoted string—or from earlier on that line by targeting the next quoted pair forward. Both quotes stay in place. Single quotes and backticks work the same way with di' and di`.",
     "keys": [
       "d",
       "i",
@@ -17,8 +17,8 @@ const lessons = [
     "sequence": "di\"",
     "code": [
       "const theme = \"replace-this-theme\";",
-      "const mode = \"production\";",
-      "console.log(theme, mode);"
+      "notify(\"production\");",
+      "console.log(theme);"
     ],
     "tip": "These are native Vim motions and work inside NVChad.",
     "drills": [
@@ -26,24 +26,24 @@ const lessons = [
         "goal": "Practice delete inside quotes. · repetition 1 of 3",
         "code": [
           "const theme = \"replace-this-theme\";",
-          "const mode = \"production\";",
-          "console.log(theme, mode);"
+          "notify(\"production\");",
+          "console.log(theme);"
         ]
       },
       {
         "goal": "Practice delete inside quotes. · repetition 2 of 3",
         "code": [
           "notify(\"server started successfully\");",
-          "const icon = \"ready\";",
-          "console.log(icon);"
+          "apply(\"ready\");",
+          "console.log(apply);"
         ]
       },
       {
         "goal": "Practice delete inside quotes. · repetition 3 of 3",
         "code": [
           "bindKey(\"findFiles\", picker);",
-          "const label = \"Find files\";",
-          "console.log(label);"
+          "render(\"Find files\");",
+          "console.log(render);"
         ]
       }
     ],
@@ -55,8 +55,8 @@ const lessons = [
         0
       ],
       "hints": [
-        "Start in Normal mode at the displayed cursor.",
-        "Follow the task, including any motion, target character, or replacement text.",
+        "Start in Normal mode on line 2; Neovim finds the quoted string on the same line.",
+        "Type d, then i, then \" to clear inside the double quotes.",
         "Compose the command from: d, i, \"."
       ],
       "success": "Delete Inside Quotes produced the requested buffer and cursor state."
@@ -64,17 +64,17 @@ const lessons = [
     "reviewItems": [
       {
         "key": "d",
-        "description": "di\" removes quoted content while retaining both quote marks.",
+        "description": "Start the delete operator and wait for a quote text object.",
         "sequence": "di\""
       },
       {
         "key": "i",
-        "description": "di\" removes quoted content while retaining both quote marks.",
+        "description": "Select inside the quotes so both quote characters remain.",
         "sequence": "di\""
       },
       {
         "key": "\"",
-        "description": "di\" removes quoted content while retaining both quote marks.",
+        "description": "Target the double-quoted string on the current line with di\".",
         "sequence": "di\""
       }
     ]
@@ -85,7 +85,7 @@ const lessons = [
     "title": "Delete Around Quotes",
     "eyebrow": "Text Objects - Quotes",
     "summary": "da\" removes quoted content, both quote marks, and adjacent whitespace when available.",
-    "detail": "da\" removes quoted content, both quote marks, and adjacent whitespace when available.",
+    "detail": "In Neovim, da\" works within one line and includes trailing whitespace when present. If none follows the closing quote, it includes leading whitespace when available.",
     "keys": [
       "d",
       "a",
@@ -95,8 +95,8 @@ const lessons = [
     "sequence": "da\"",
     "code": [
       "const theme = \"replace-this-theme\";",
-      "const mode = \"production\";",
-      "console.log(theme, mode);"
+      "notify(\"production\");",
+      "console.log(theme);"
     ],
     "tip": "These are native Vim motions and work inside NVChad.",
     "drills": [
@@ -104,24 +104,24 @@ const lessons = [
         "goal": "Practice delete around quotes. · repetition 1 of 3",
         "code": [
           "const theme = \"replace-this-theme\";",
-          "const mode = \"production\";",
-          "console.log(theme, mode);"
+          "notify(\"production\");",
+          "console.log(theme);"
         ]
       },
       {
         "goal": "Practice delete around quotes. · repetition 2 of 3",
         "code": [
           "notify(\"server started successfully\");",
-          "const icon = \"ready\";",
-          "console.log(icon);"
+          "apply(\"ready\");",
+          "console.log(apply);"
         ]
       },
       {
         "goal": "Practice delete around quotes. · repetition 3 of 3",
         "code": [
           "bindKey(\"findFiles\", picker);",
-          "const label = \"Find files\";",
-          "console.log(label);"
+          "render(\"Find files\");",
+          "console.log(render);"
         ]
       }
     ],
@@ -142,17 +142,17 @@ const lessons = [
     "reviewItems": [
       {
         "key": "d",
-        "description": "da\" removes quoted content, both quote marks, and adjacent whitespace when available.",
+        "description": "Start the delete operator and wait for a quote text object.",
         "sequence": "da\""
       },
       {
         "key": "a",
-        "description": "da\" removes quoted content, both quote marks, and adjacent whitespace when available.",
+        "description": "Select around the quoted string, including both quotes and any adjacent space.",
         "sequence": "da\""
       },
       {
         "key": "\"",
-        "description": "da\" removes quoted content, both quote marks, and adjacent whitespace when available.",
+        "description": "Remove the double-quoted string and its quotes with da\".",
         "sequence": "da\""
       }
     ]
@@ -163,7 +163,7 @@ const lessons = [
     "title": "Change Inside Quotes",
     "eyebrow": "Text Objects - Quotes",
     "summary": "ci\" replaces quoted content while preserving the quotes.",
-    "detail": "ci\" replaces quoted content while preserving the quotes.",
+    "detail": "From inside double quotes—or from earlier on the same line—type ci\", enter the replacement, and press Esc. The existing opening and closing quotes stay in place.",
     "keys": [
       "c",
       "i",
@@ -173,8 +173,8 @@ const lessons = [
     "sequence": "ci\"catppuccin<Esc>",
     "code": [
       "const theme = \"replace-this-theme\";",
-      "const mode = \"production\";",
-      "console.log(theme, mode);"
+      "notify(\"production\");",
+      "console.log(theme);"
     ],
     "tip": "These are native Vim motions and work inside NVChad.",
     "drills": [
@@ -182,24 +182,24 @@ const lessons = [
         "goal": "Change inside quotes, then escape. · repetition 1 of 3",
         "code": [
           "const theme = \"replace-this-theme\";",
-          "const mode = \"production\";",
-          "console.log(theme, mode);"
+          "notify(\"production\");",
+          "console.log(theme);"
         ]
       },
       {
         "goal": "Change inside quotes, then escape. · repetition 2 of 3",
         "code": [
           "notify(\"server started successfully\");",
-          "const icon = \"ready\";",
-          "console.log(icon);"
+          "apply(\"ready\");",
+          "console.log(apply);"
         ]
       },
       {
         "goal": "Change inside quotes, then escape. · repetition 3 of 3",
         "code": [
           "bindKey(\"findFiles\", picker);",
-          "const label = \"Find files\";",
-          "console.log(label);"
+          "render(\"Find files\");",
+          "console.log(render);"
         ]
       }
     ],
@@ -221,17 +221,17 @@ const lessons = [
     "reviewItems": [
       {
         "key": "c",
-        "description": "ci\" replaces quoted content while preserving the quotes.",
+        "description": "Start the change operator to clear the target and enter Insert mode.",
         "sequence": "ci\"catppuccin<Esc>"
       },
       {
         "key": "i",
-        "description": "ci\" replaces quoted content while preserving the quotes.",
+        "description": "Keep both quote characters while replacing the text inside them.",
         "sequence": "ci\"catppuccin<Esc>"
       },
       {
         "key": "\"",
-        "description": "ci\" replaces quoted content while preserving the quotes.",
+        "description": "Replace the double-quoted text with catppuccin and press Esc.",
         "sequence": "ci\"catppuccin<Esc>"
       }
     ]
@@ -242,7 +242,7 @@ const lessons = [
     "title": "Change Around Quotes",
     "eyebrow": "Text Objects - Quotes",
     "summary": "ca\" replaces quoted content, both quote marks, and adjacent whitespace when available.",
-    "detail": "ca\" replaces quoted content, both quote marks, and adjacent whitespace when available.",
+    "detail": "Use ca\" when you want to replace the delimiters too. Type any quotes or separating spaces the new text needs, then press Esc. Use ci\" to keep the existing quotes.",
     "keys": [
       "c",
       "a",
@@ -252,8 +252,8 @@ const lessons = [
     "sequence": "ca\"\"catppuccin\"<Esc>",
     "code": [
       "const theme = \"replace-this-theme\";",
-      "const mode = \"production\";",
-      "console.log(theme, mode);"
+      "notify(\"production\");",
+      "console.log(theme);"
     ],
     "tip": "These are native Vim motions and work inside NVChad.",
     "drills": [
@@ -261,24 +261,24 @@ const lessons = [
         "goal": "Change around quotes, then escape. · repetition 1 of 3",
         "code": [
           "const theme = \"replace-this-theme\";",
-          "const mode = \"production\";",
-          "console.log(theme, mode);"
+          "notify(\"production\");",
+          "console.log(theme);"
         ]
       },
       {
         "goal": "Change around quotes, then escape. · repetition 2 of 3",
         "code": [
           "notify(\"server started successfully\");",
-          "const icon = \"ready\";",
-          "console.log(icon);"
+          "apply(\"ready\");",
+          "console.log(apply);"
         ]
       },
       {
         "goal": "Change around quotes, then escape. · repetition 3 of 3",
         "code": [
           "bindKey(\"findFiles\", picker);",
-          "const label = \"Find files\";",
-          "console.log(label);"
+          "render(\"Find files\");",
+          "console.log(render);"
         ]
       }
     ],
@@ -300,17 +300,17 @@ const lessons = [
     "reviewItems": [
       {
         "key": "c",
-        "description": "ca\" replaces quoted content, both quote marks, and adjacent whitespace when available.",
+        "description": "Start the change operator to replace the target and enter Insert mode.",
         "sequence": "ca\"\"catppuccin\"<Esc>"
       },
       {
         "key": "a",
-        "description": "ca\" replaces quoted content, both quote marks, and adjacent whitespace when available.",
+        "description": "Include both surrounding quote marks (and any adjacent whitespace) in the change.",
         "sequence": "ca\"\"catppuccin\"<Esc>"
       },
       {
         "key": "\"",
-        "description": "ca\" replaces quoted content, both quote marks, and adjacent whitespace when available.",
+        "description": "Replace the entire double-quoted literal with \"catppuccin\" and press Esc.",
         "sequence": "ca\"\"catppuccin\"<Esc>"
       }
     ]
@@ -332,8 +332,8 @@ const lessons = [
     "sequence": "di\"",
     "code": [
       "const theme = \"replace-this-theme\";",
-      "const mode = \"production\";",
-      "console.log(theme, mode);"
+      "notify(\"production\");",
+      "console.log(theme);"
     ],
     "tip": "These are native Vim motions and work inside NVChad.",
     "drills": [
@@ -341,24 +341,24 @@ const lessons = [
         "goal": "Practice each listed operation separately from a fresh copy of the fixture. · repetition 1 of 3",
         "code": [
           "const theme = \"replace-this-theme\";",
-          "const mode = \"production\";",
-          "console.log(theme, mode);"
+          "notify(\"production\");",
+          "console.log(theme);"
         ]
       },
       {
         "goal": "Practice each listed operation separately from a fresh copy of the fixture. · repetition 2 of 3",
         "code": [
           "notify(\"server started successfully\");",
-          "const icon = \"ready\";",
-          "console.log(icon);"
+          "apply(\"ready\");",
+          "console.log(apply);"
         ]
       },
       {
         "goal": "Practice each listed operation separately from a fresh copy of the fixture. · repetition 3 of 3",
         "code": [
           "bindKey(\"findFiles\", picker);",
-          "const label = \"Find files\";",
-          "console.log(label);"
+          "render(\"Find files\");",
+          "console.log(render);"
         ]
       }
     ],
@@ -380,22 +380,22 @@ const lessons = [
     "reviewItems": [
       {
         "key": "di\"",
-        "description": "Delete the indicated object.",
+        "description": "Delete inside the double quotes while keeping both quote marks.",
         "sequence": "di\""
       },
       {
         "key": "da\"",
-        "description": "Delete the indicated object.",
+        "description": "Delete the quoted text along with its double quotes.",
         "sequence": "da\""
       },
       {
         "key": "ci\"",
-        "description": "Change the indicated object to updated.",
+        "description": "Change inside the double quotes to updated while keeping the quotes.",
         "sequence": "ci\"updated<Esc>"
       },
       {
         "key": "ca\"",
-        "description": "Change the indicated object to updated.",
+        "description": "Replace the entire quoted literal (including its quotes) with the identifier updated.",
         "sequence": "ca\"updated<Esc>"
       }
     ]

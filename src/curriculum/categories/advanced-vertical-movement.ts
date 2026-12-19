@@ -97,7 +97,7 @@ const lessons = [
     "title": "Absolute Line Jumps",
     "eyebrow": "Advanced Vertical Movement",
     "summary": "gg jumps to the first line and G jumps to the final line.",
-    "detail": "gg jumps to the first line and G jumps to the final line.",
+    "detail": "In Neovim, put a line number first to jump directly to it. Both 3gg and 3G go to line 3, counting from one. The drill practices the uncounted first- and last-line jumps.",
     "keys": [
       "gg",
       "G"
@@ -165,12 +165,12 @@ const lessons = [
     "reviewItems": [
       {
         "key": "gg",
-        "description": "Jump to the first line.",
+        "description": "Without a count, jump to the first line. In Neovim, 3gg goes directly to line 3.",
         "sequence": "gg"
       },
       {
         "key": "G",
-        "description": "Jump to the last line.",
+        "description": "Without a count, jump to the last line. In Neovim, 3G goes directly to line 3.",
         "sequence": "G"
       }
     ]
@@ -181,7 +181,7 @@ const lessons = [
     "title": "Paragraph Jumps",
     "eyebrow": "Advanced Vertical Movement",
     "summary": "Closing brace moves to the next paragraph; opening brace moves to the previous one.",
-    "detail": "Closing brace moves to the next paragraph; opening brace moves to the previous one.",
+    "detail": "In ordinary text, completely empty lines separate paragraphs for these jumps. A line containing only spaces or tabs does not stop { or } in Neovim.",
     "keys": [
       "}",
       "{"
@@ -268,7 +268,7 @@ const lessons = [
     "title": "Window Scrolls",
     "eyebrow": "Advanced Vertical Movement",
     "summary": "Ctrl+u scrolls half a window up and Ctrl+d scrolls half a window down.",
-    "detail": "Ctrl+u scrolls half a window up and Ctrl+d scrolls half a window down.",
+    "detail": "In Neovim, both keys use the window's scroll setting. A prefix such as 3 before Ctrl+d scrolls three lines and sets that amount for subsequent Ctrl+u and Ctrl+d commands.",
     "keys": [
       "Ctrl+u",
       "Ctrl+d"
@@ -430,7 +430,7 @@ const lessons = [
       },
       {
         "key": "gg",
-        "description": "Jump to the first line.",
+        "description": "Without a count, jump to the first line. In Neovim, 3gg goes directly to line 3.",
         "sequence": "gg",
         "code": [
           "// UI configuration.",
@@ -447,7 +447,7 @@ const lessons = [
       },
       {
         "key": "G",
-        "description": "Jump to the last line.",
+        "description": "Without a count, jump to the last line. In Neovim, 3G goes directly to line 3.",
         "sequence": "G",
         "code": [
           "// UI configuration.",

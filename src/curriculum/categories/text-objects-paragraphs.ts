@@ -7,7 +7,7 @@ const lessons = [
     "title": "Delete Inside Paragraph",
     "eyebrow": "Text Objects - Paragraphs",
     "summary": "dip deletes paragraph text while leaving surrounding blank-line structure.",
-    "detail": "dip deletes paragraph text while leaving surrounding blank-line structure.",
+    "detail": "Put the cursor on a text line within the paragraph and type dip. In Neovim, starting on the blank separator instead targets the blank lines.",
     "keys": [
       "d",
       "i",
@@ -88,17 +88,17 @@ const lessons = [
     "reviewItems": [
       {
         "key": "d",
-        "description": "dip deletes paragraph text while leaving surrounding blank-line structure.",
+        "description": "Start the delete operator and wait for a paragraph text object.",
         "sequence": "dip"
       },
       {
         "key": "i",
-        "description": "dip deletes paragraph text while leaving surrounding blank-line structure.",
+        "description": "Select only the inner paragraph lines, leaving surrounding blank lines intact.",
         "sequence": "dip"
       },
       {
         "key": "p",
-        "description": "dip deletes paragraph text while leaving surrounding blank-line structure.",
+        "description": "Delete the contiguous non-blank lines of the current paragraph with dip.",
         "sequence": "dip"
       }
     ]
@@ -109,7 +109,7 @@ const lessons = [
     "title": "Delete Around Paragraph",
     "eyebrow": "Text Objects - Paragraphs",
     "summary": "dap deletes the current paragraph and adjacent blank lines, preferring the blank lines after it.",
-    "detail": "dap deletes the current paragraph and adjacent blank lines, preferring the blank lines after it.",
+    "detail": "Start on a text line within the paragraph to include its surrounding separator. A blank-line start can include the next paragraph in Neovim.",
     "keys": [
       "d",
       "a",
@@ -190,17 +190,17 @@ const lessons = [
     "reviewItems": [
       {
         "key": "d",
-        "description": "dap deletes the current paragraph and adjacent blank lines, preferring the blank lines after it.",
+        "description": "Start the delete operator and wait for a paragraph text object.",
         "sequence": "dap"
       },
       {
         "key": "a",
-        "description": "dap deletes the current paragraph and adjacent blank lines, preferring the blank lines after it.",
+        "description": "Include the adjacent blank-line separator along with the paragraph.",
         "sequence": "dap"
       },
       {
         "key": "p",
-        "description": "dap deletes the current paragraph and adjacent blank lines, preferring the blank lines after it.",
+        "description": "Delete the current paragraph and its trailing (or leading) blank lines with dap.",
         "sequence": "dap"
       }
     ]
@@ -211,7 +211,7 @@ const lessons = [
     "title": "Change Inside Paragraph",
     "eyebrow": "Text Objects - Paragraphs",
     "summary": "cip replaces paragraph contents and enters Insert mode.",
-    "detail": "cip replaces paragraph contents and enters Insert mode.",
+    "detail": "Start on a text line in the paragraph and type cip. Inner-paragraph edits work linewise. Type the replacement into the resulting line, then press Esc.",
     "keys": [
       "c",
       "i",
@@ -293,17 +293,17 @@ const lessons = [
     "reviewItems": [
       {
         "key": "c",
-        "description": "cip replaces paragraph contents and enters Insert mode.",
+        "description": "Start the change operator to replace the paragraph lines and enter Insert mode.",
         "sequence": "cipConfiguration updated.<Esc>"
       },
       {
         "key": "i",
-        "description": "cip replaces paragraph contents and enters Insert mode.",
+        "description": "Preserve surrounding blank lines while replacing the inner paragraph.",
         "sequence": "cipConfiguration updated.<Esc>"
       },
       {
         "key": "p",
-        "description": "cip replaces paragraph contents and enters Insert mode.",
+        "description": "Replace the current paragraph with Configuration updated. and press Esc.",
         "sequence": "cipConfiguration updated.<Esc>"
       }
     ]

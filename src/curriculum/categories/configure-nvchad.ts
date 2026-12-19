@@ -7,16 +7,16 @@ const lessons = [
     "title": "Create a mapping",
     "eyebrow": "Configure NVChad",
     "summary": "NVChad uses vim.keymap.set in lua/mappings.lua. Add desc so NvCheatsheet can display it.",
-    "detail": "From your Neovim config directory, open lua/mappings.lua and add vim.keymap.set after loading nvchad.mappings. This exercise opens the file; it does not install the example.",
+    "detail": "Run :echo stdpath('config') to locate your config directory. This exercise opens lua/mappings.lua. To install the mapping in your own editor, add it after loading nvchad.mappings, save the file, and restart Neovim.",
     "keys": [
       ":e lua/mappings.lua"
     ],
     "task": "Enter command-line mode and open your mappings file.",
     "sequence": ":e lua/mappings.lua<Enter>",
     "code": [
+      "require('nvchad.mappings')",
       "local map = vim.keymap.set",
-      "map('n', '<leader>q', '<cmd>close<cr>',",
-      "  { desc = 'Close window' })"
+      "map('n', '<leader>q', '<cmd>close<cr>', { desc = 'Close window' })"
     ],
     "tip": "Keep your hands on the home row.",
     "reviewItems": [
@@ -150,22 +150,22 @@ const lessons = [
     "reviewItems": [
       {
         "key": ":checkhealth",
-        "description": "Start with :checkhealth, then inspect :Lazy, :Mason, and :messages before changing configuration.",
+        "description": "Run Neovim's built-in health diagnostics for runtime, providers, treesitter, and plugins.",
         "sequence": ":checkhealth<Enter>"
       },
       {
         "key": ":Lazy",
-        "description": "Start with :checkhealth, then inspect :Lazy, :Mason, and :messages before changing configuration.",
+        "description": "Open lazy.nvim to check plugin load status, errors, and updates.",
         "sequence": ":Lazy<Enter>"
       },
       {
         "key": ":Mason",
-        "description": "Start with :checkhealth, then inspect :Lazy, :Mason, and :messages before changing configuration.",
+        "description": "Open Mason to verify installed language servers, formatters, and linters.",
         "sequence": ":Mason<Enter>"
       },
       {
         "key": ":messages",
-        "description": "Start with :checkhealth, then inspect :Lazy, :Mason, and :messages before changing configuration.",
+        "description": "Inspect Neovim's recent error and notification log.",
         "sequence": ":messages<Enter>"
       }
     ],
@@ -274,21 +274,21 @@ const lessons = [
     "task": "",
     "sequence": ":e lua/mappings.lua<Enter>",
     "code": [
+      "require('nvchad.mappings')",
       "local map = vim.keymap.set",
-      "map('n', '<leader>q', '<cmd>close<cr>',",
-      "  { desc = 'Close window' })"
+      "map('n', '<leader>q', '<cmd>close<cr>', { desc = 'Close window' })"
     ],
     "tip": "Return to any command in Configure NVChad that still requires conscious recall.",
     "reviewOnly": true,
     "reviewItems": [
       {
         "key": ":e lua/mappings.lua",
-        "description": "NVChad uses vim.keymap.set in lua/mappings.lua. Add desc so NvCheatsheet can display it.",
+        "description": "NVChad uses vim.keymap.set in lua/mappings.lua after require('nvchad.mappings'). Add desc so NvCheatsheet can display it.",
         "sequence": ":e lua/mappings.lua<Enter>",
         "code": [
+          "require('nvchad.mappings')",
           "local map = vim.keymap.set",
-          "map('n', '<leader>q', '<cmd>close<cr>',",
-          "  { desc = 'Close window' })"
+          "map('n', '<leader>q', '<cmd>close<cr>', { desc = 'Close window' })"
         ],
         "cursor": [
           0,

@@ -6,8 +6,8 @@ const lessons = [
     "id": "git-partial-hunk",
     "title": "Stage part of a hunk",
     "eyebrow": "Advanced Git Workflows",
-    "summary": "Select only the intended lines in Visual mode, then use Space h s to stage or Space h r to reset that range.",
-    "detail": "Select only the intended lines in Visual mode, then use Space h s to stage or Space h r to reset that range.",
+    "summary": "Select the intended lines with V and move to the other end, then use Space h s to stage or Space h r to reset that range.",
+    "detail": "Start on the first changed line. V selects that line and j extends the selection by one line. The suggested Visual mappings must pass the selected line range to Gitsigns.",
     "keys": [
       "V",
       "Space hs",
@@ -28,17 +28,17 @@ const lessons = [
     "reviewItems": [
       {
         "key": "V",
-        "description": "Select only the intended lines in Visual mode, then use Space h s to stage or Space h r to reset that range.",
+        "description": "Enter Visual Line mode to highlight only the changed lines you want to stage or reset.",
         "sequence": "V"
       },
       {
         "key": "Space hs",
-        "description": "With the suggested Gitsigns mapping installed and a Git hunk available: Select only the intended lines in Visual mode, then use Space h s to stage or Space h r to reset that range.",
+        "description": "With a Visual Gitsigns mapping, stage only the selected line range.",
         "sequence": "<Space>hs"
       },
       {
         "key": "Space hr",
-        "description": "With the suggested Gitsigns mapping installed and a Git hunk available: Select only the intended lines in Visual mode, then use Space h s to stage or Space h r to reset that range.",
+        "description": "With a Visual Gitsigns mapping, reset only the selected line range.",
         "sequence": "<Space>hr"
       }
     ],
@@ -49,8 +49,8 @@ const lessons = [
     "id": "git-staged-diffs",
     "title": "Compare staged and unstaged work",
     "eyebrow": "Advanced Git Workflows",
-    "summary": "Space h d compares the working tree with the index; suggested Space h D compares the buffer against HEAD.",
-    "detail": "Space h d compares the working tree with the index; suggested Space h D compares the buffer against HEAD.",
+    "summary": "Space h d compares the working tree with the index; suggested Space h D compares against a committed revision.",
+    "detail": "The suggested Space h d mapping calls Gitsigns diffthis(), which diffs against the index by default. Pass 'HEAD' to diffthis('HEAD') to compare with the last commit (including staged work), or '~' as in Gitsigns' README example to compare against HEAD~1.",
     "keys": [
       "Space hd",
       "Space hD"
@@ -66,12 +66,12 @@ const lessons = [
     "reviewItems": [
       {
         "key": "Space hd",
-        "description": "With the suggested Gitsigns mapping installed and a Git hunk available: Space h d compares the working tree with the index; suggested Space h D compares the buffer against HEAD.",
+        "description": "With the suggested Gitsigns mapping, diff the working-tree buffer against the Git index.",
         "sequence": "<Space>hd"
       },
       {
         "key": "Space hD",
-        "description": "With the suggested Gitsigns mapping installed and a Git hunk available: Space h d compares the working tree with the index; suggested Space h D compares the buffer against HEAD.",
+        "description": "With the suggested Gitsigns mapping, diff the buffer against a commit revision such as HEAD (or ~ for HEAD~1).",
         "sequence": "<Space>hD"
       }
     ],
@@ -87,7 +87,7 @@ const lessons = [
     "title": "Unstage the current hunk",
     "eyebrow": "Advanced Git Workflows",
     "summary": "Map Space h u to Gitsigns stage_hunk and invoke it on a staged sign to unstage that current hunk without discarding working-tree edits.",
-    "detail": "Gitsigns deprecates undo_stage_hunk. The current stage_hunk action toggles a staged hunk back to unstaged; it acts on the hunk under the cursor, not a global history of stage operations.",
+    "detail": "Use a staged hunk with no overlapping unstaged hunk for this drill. When unstaged changes overlap, stage_hunk stages those changes first. The action works at the cursor and replaces the deprecated undo_stage_hunk workflow.",
     "keys": [
       "Space hu",
       ":Gitsigns stage_hunk"
@@ -103,12 +103,12 @@ const lessons = [
     "reviewItems": [
       {
         "key": "Space hu",
-        "description": "With the suggested Gitsigns mapping installed and a Git hunk available: Map Space h u to Gitsigns stage_hunk and invoke it on a staged sign to unstage that current hunk without discarding working-tree edits.",
+        "description": "Invoke the suggested mapping to unstage the staged hunk under the cursor via stage_hunk.",
         "sequence": "<Space>hu"
       },
       {
         "key": ":Gitsigns stage_hunk",
-        "description": "Map Space h u to Gitsigns stage_hunk and invoke it on a staged sign to unstage that current hunk without discarding working-tree edits.",
+        "description": "Run Gitsigns' built-in command directly on a staged sign to toggle it back to unstaged.",
         "sequence": ":Gitsigns stage_hunk<Enter>"
       }
     ],
@@ -124,7 +124,7 @@ const lessons = [
     "title": "Resolve merge conflicts in LazyGit",
     "eyebrow": "Advanced Git Workflows",
     "summary": "M opens conflict options; h/l changes conflict, j/k changes hunk, Space picks one side, b picks both, and z undoes a resolution.",
-    "detail": "First open a conflicted file from the Files panel. M opens conflict options, not the conflict editor itself. The b example starts inside that editor.",
+    "detail": "In LazyGit's Files panel, select a file with inline merge conflicts and press Enter to open the conflict editor. The drill starts with a conflict selected. In the editor, h and l move between conflicts and b keeps both sides of the selected conflict.",
     "keys": [
       "M",
       "h",
@@ -196,8 +196,8 @@ const lessons = [
     "id": "lazygit-amend",
     "title": "Amend a commit safely",
     "eyebrow": "Advanced Git Workflows",
-    "summary": "Stage the intended changes, focus the target commit, and press A; amending a non-HEAD commit rewrites later history.",
-    "detail": "Stage the intended changes, focus the target commit, and press A; amending a non-HEAD commit rewrites later history.",
+    "summary": "Stage the intended changes, then select the target in LazyGit's Commits panel, press A, and review the confirmation. Amending an older commit rewrites later history.",
+    "detail": "Stage the intended changes, then select the target in LazyGit's Commits panel, press A, and review the confirmation. Amending an older commit rewrites later history.",
     "keys": [
       "A"
     ],
@@ -212,7 +212,7 @@ const lessons = [
     "reviewItems": [
       {
         "key": "A",
-        "description": "Stage the intended changes, focus the target commit, and press A; amending a non-HEAD commit rewrites later history.",
+        "description": "Stage the intended changes, then select the target in LazyGit's Commits panel, press A, and review the confirmation. Amending an older commit rewrites later history.",
         "sequence": "A"
       }
     ],
@@ -244,12 +244,12 @@ const lessons = [
     "reviewItems": [
       {
         "key": "z",
-        "description": "z uses the reflog to undo commit or branch actions and Z redoes them; it cannot recover discarded working-tree edits.",
+        "description": "In LazyGit, undo the latest commit or branch action using the Git reflog.",
         "sequence": "z"
       },
       {
         "key": "Z",
-        "description": "z uses the reflog to undo commit or branch actions and Z redoes them; it cannot recover discarded working-tree edits.",
+        "description": "In LazyGit, redo a reflog-undone repository action.",
         "sequence": "Z"
       }
     ],
@@ -297,7 +297,7 @@ const lessons = [
     "reviewItems": [
       {
         "key": "V",
-        "description": "Select only the intended lines in Visual mode, then use Space h s to stage or Space h r to reset that range.",
+        "description": "Select the intended lines with V and move to the other end, then use Space h s to stage or Space h r to reset that range.",
         "sequence": "V",
         "code": [
           "+ first change",
@@ -312,7 +312,7 @@ const lessons = [
       },
       {
         "key": "Space hs",
-        "description": "With the suggested Gitsigns mapping installed and a Git hunk available: Select only the intended lines in Visual mode, then use Space h s to stage or Space h r to reset that range.",
+        "description": "With the suggested Gitsigns mapping installed and a Git hunk available: Select the intended lines with V and move to the other end, then use Space h s to stage or Space h r to reset that range.",
         "sequence": "<Space>hs",
         "code": [
           "+ first change",
@@ -327,7 +327,7 @@ const lessons = [
       },
       {
         "key": "Space hr",
-        "description": "With the suggested Gitsigns mapping installed and a Git hunk available: Select only the intended lines in Visual mode, then use Space h s to stage or Space h r to reset that range.",
+        "description": "With the suggested Gitsigns mapping installed and a Git hunk available: Select the intended lines with V and move to the other end, then use Space h s to stage or Space h r to reset that range.",
         "sequence": "<Space>hr",
         "code": [
           "+ first change",
@@ -522,7 +522,7 @@ const lessons = [
       },
       {
         "key": "A",
-        "description": "Stage the intended changes, focus the target commit, and press A; amending a non-HEAD commit rewrites later history.",
+        "description": "Stage the intended changes, then select the target in LazyGit's Commits panel, press A, and review the confirmation. Amending an older commit rewrites later history.",
         "sequence": "A",
         "code": [
           "Commits",

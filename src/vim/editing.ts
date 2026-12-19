@@ -71,12 +71,17 @@ export function objectRange(
   const pairMap: Record<string, [string, string]> = {
     "(": ["(", ")"],
     ")": ["(", ")"],
+    b: ["(", ")"],
     "[": ["[", "]"],
     "]": ["[", "]"],
     "{": ["{", "}"],
     "}": ["{", "}"],
+    B: ["{", "}"],
+    "<": ["<", ">"],
+    ">": ["<", ">"],
     '"': ['"', '"'],
     "'": ["'", "'"],
+    "`": ["`", "`"],
   };
   if (object === "t") {
     const open = text.lastIndexOf("<", state.cursor.col),
@@ -183,14 +188,11 @@ export function indentRange(
   saveUndo(state);
   if (operator === "=") {
     let depth = 0;
-    let continuation = false;
     for (let index = 0; index <= end; index++) {
       const trimmed = state.lines[index].trim();
       if (/^(?:end|[}\]])/.test(trimmed)) depth = Math.max(0, depth - 1);
       if (index >= start && trimmed)
-        state.lines[index] =
-          `${"  ".repeat(depth + Number(continuation))}${trimmed}`;
-      continuation = /=\s*$/.test(trimmed);
+        state.lines[index] = `${"  ".repeat(depth)}${trimmed}`;
       if (
         /(?:\bthen|\bdo|function\b|[{[])\s*$/.test(trimmed) &&
         !/^(?:end|[}\]])/.test(trimmed)

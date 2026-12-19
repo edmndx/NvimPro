@@ -6,8 +6,8 @@ const lessons = [
     "id": "intro-text-objects",
     "title": "Intro to Text Objects",
     "eyebrow": "Text Objects - Bracket Pairs",
-    "summary": "Text objects describe structured regions: i means inside and a means around, including delimiters.",
-    "detail": "Text objects describe structured regions: i means inside and a means around, including delimiters.",
+    "summary": "For a bracket pair, i selects the contents and a includes the brackets.",
+    "detail": "A text object takes an operator first in Normal mode, or follows an active Visual selection. From inside the braces, type di{ to delete the contents or da{ to delete the whole pair.",
     "keys": [
       "i",
       "a"
@@ -54,9 +54,14 @@ const lessons = [
         18
       ],
       "hints": [
-        "Start in Normal mode at the displayed cursor.",
-        "Follow the task, including any motion, target character, or replacement text.",
-        "Compose the command from: i, a."
+        "Start in Normal mode inside the curly braces.",
+        "Use d followed by i and { to delete only the brace contents.",
+        "Compose the command from: d, i, {."
+      ],
+      "alternatives": [
+        "di{",
+        "di}",
+        "diB"
       ],
       "success": "Intro to Text Objects produced the requested buffer and cursor state."
     },
@@ -79,7 +84,7 @@ const lessons = [
     "title": "Delete Inside Brackets",
     "eyebrow": "Text Objects - Bracket Pairs",
     "summary": "di{ deletes the contents of the surrounding curly brackets.",
-    "detail": "di{ deletes the contents of the surrounding curly brackets.",
+    "detail": "In Neovim, {, }, and uppercase B all name the curly-brace text object, so di{, di}, and diB target the same inner block.",
     "keys": [
       "d",
       "i",
@@ -133,24 +138,25 @@ const lessons = [
       ],
       "alternatives": [
         "di{",
-        "di}"
+        "di}",
+        "diB"
       ],
       "success": "Delete Inside Brackets produced the requested buffer and cursor state."
     },
     "reviewItems": [
       {
         "key": "d",
-        "description": "di{ deletes the contents of the surrounding curly brackets.",
+        "description": "Start the delete operator and wait for a brace text object.",
         "sequence": "di{"
       },
       {
         "key": "i",
-        "description": "di{ deletes the contents of the surrounding curly brackets.",
+        "description": "Select inside the curly braces while keeping { and } intact.",
         "sequence": "di{"
       },
       {
         "key": "{",
-        "description": "di{ deletes the contents of the surrounding curly brackets.",
+        "description": "Target the surrounding curly-brace pair with di{.",
         "sequence": "di{"
       }
     ]
@@ -161,7 +167,7 @@ const lessons = [
     "title": "Delete Around Brackets",
     "eyebrow": "Text Objects - Bracket Pairs",
     "summary": "da{ deletes the bracket contents and the curly brackets themselves.",
-    "detail": "da{ deletes the bracket contents and the curly brackets themselves.",
+    "detail": "Use da{ (or da} / daB) from anywhere inside the braces—or on either brace—to remove the entire braced block including its delimiters.",
     "keys": [
       "d",
       "a",
@@ -215,24 +221,25 @@ const lessons = [
       ],
       "alternatives": [
         "da{",
-        "da}"
+        "da}",
+        "daB"
       ],
       "success": "Delete Around Brackets produced the requested buffer and cursor state."
     },
     "reviewItems": [
       {
         "key": "d",
-        "description": "da{ deletes the bracket contents and the curly brackets themselves.",
+        "description": "Start the delete operator and wait for a brace text object.",
         "sequence": "da{"
       },
       {
         "key": "a",
-        "description": "da{ deletes the bracket contents and the curly brackets themselves.",
+        "description": "Select around the braces so { and } are removed too.",
         "sequence": "da{"
       },
       {
         "key": "{",
-        "description": "da{ deletes the bracket contents and the curly brackets themselves.",
+        "description": "Delete the complete curly-brace block with da{.",
         "sequence": "da{"
       }
     ]
@@ -296,22 +303,27 @@ const lessons = [
         "Follow the task, including any motion, target character, or replacement text.",
         "Enter “theme: 'onedark'” before returning to Normal mode."
       ],
+      "alternatives": [
+        "ci{theme: 'onedark'<Esc>",
+        "ci}theme: 'onedark'<Esc>",
+        "ciBtheme: 'onedark'<Esc>"
+      ],
       "success": "The buffer now contains “theme: 'onedark'” in the intended location."
     },
     "reviewItems": [
       {
         "key": "c",
-        "description": "ci{ clears bracket contents and enters Insert mode while preserving the pair.",
+        "description": "Start the change operator to clear the target and enter Insert mode.",
         "sequence": "ci{theme: 'onedark'<Esc>"
       },
       {
         "key": "i",
-        "description": "ci{ clears bracket contents and enters Insert mode while preserving the pair.",
+        "description": "Preserve { and } while replacing everything between them.",
         "sequence": "ci{theme: 'onedark'<Esc>"
       },
       {
         "key": "{",
-        "description": "ci{ clears bracket contents and enters Insert mode while preserving the pair.",
+        "description": "Replace the curly-brace contents with theme: 'onedark' and press Esc.",
         "sequence": "ci{theme: 'onedark'<Esc>"
       }
     ]
@@ -375,22 +387,27 @@ const lessons = [
         "Follow the task, including any motion, target character, or replacement text.",
         "Enter “{ enabled: true }” before returning to Normal mode."
       ],
+      "alternatives": [
+        "ca{{ enabled: true }<Esc>",
+        "ca}{ enabled: true }<Esc>",
+        "caB{ enabled: true }<Esc>"
+      ],
       "success": "The buffer now contains “{ enabled: true }” in the intended location."
     },
     "reviewItems": [
       {
         "key": "c",
-        "description": "ca{ replaces the contents and surrounding curly brackets.",
+        "description": "Start the change operator to replace the braced block and enter Insert mode.",
         "sequence": "ca{{ enabled: true }<Esc>"
       },
       {
         "key": "a",
-        "description": "ca{ replaces the contents and surrounding curly brackets.",
+        "description": "Include both { and } in the replaced region.",
         "sequence": "ca{{ enabled: true }<Esc>"
       },
       {
         "key": "{",
-        "description": "ca{ replaces the contents and surrounding curly brackets.",
+        "description": "Replace the entire curly-brace expression with { enabled: true } and press Esc.",
         "sequence": "ca{{ enabled: true }<Esc>"
       }
     ]

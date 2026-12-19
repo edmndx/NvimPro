@@ -28,7 +28,10 @@ export const referenceSections: readonly ReferenceSection[] = [
       ["Replace continuously", "R then Esc"],
       ["Visual character / line / block", "v / V / Ctrl+v"],
       ["Command-line mode", ":"],
-      ["Terminal input / Normal mode", "i / Ctrl+x"],
+      [
+        "Terminal input / return to Normal mode",
+        "i / Ctrl+Backslash then Ctrl+n",
+      ],
     ],
   },
   {
@@ -40,6 +43,7 @@ export const referenceSections: readonly ReferenceSection[] = [
       ["Move by whitespace WORDs", "W E B"],
       ["Start / first text / line end", "0 _ $"],
       ["First / last line", "gg / G"],
+      ["Jump to line 42", "42G"],
       ["Paragraph back / forward", "{ / }"],
     ],
   },
@@ -76,7 +80,7 @@ export const referenceSections: readonly ReferenceSection[] = [
       ["Yank all lines", ":%y"],
       ["Inside quotes", 'yi"'],
       ["Current line", "yy"],
-      ["Paste below / above", "p / P"],
+      ["Put after / before (below / above for lines)", "p / P"],
     ],
   },
   {
@@ -95,12 +99,15 @@ export const referenceSections: readonly ReferenceSection[] = [
     title: "search",
     tone: "blue",
     rows: [
-      ["Search forward / backward", "/ / ?"],
+      [
+        "Search forward / backward",
+        "/{pattern} then Enter / ?{pattern} then Enter",
+      ],
       ["Repeat / reverse", "n / N"],
       ["Current word forward / backward", "* / #"],
-      ["Find character", "f / F"],
-      ["Move till character", "t / T"],
-      ["Repeat character search", ";"],
+      ["Find character forward / backward", "f{char} / F{char}"],
+      ["Move till character forward / backward", "t{char} / T{char}"],
+      ["Repeat character search / reverse it", "; / ,"],
     ],
   },
   {
@@ -130,7 +137,7 @@ export const referenceSections: readonly ReferenceSection[] = [
     tone: "yellow",
     rows: [
       ["Repeat latest change", "."],
-      ["Repeat three times", "3."],
+      ["Repeat latest change with count 3", "3."],
       ["Repeat latest Ex command", "@:"],
       ["Repeat latest macro", "@@"],
     ],
@@ -142,7 +149,7 @@ export const referenceSections: readonly ReferenceSection[] = [
       ["Put latest yank", '"0p'],
       ["Yank into register a", '"ayy'],
       ["Put from register a", '"ap'],
-      ["Delete without overwriting", '"_d'],
+      ["Delete a line without changing registers", '"_dd'],
       ["Inspect registers", ":registers"],
     ],
   },
@@ -161,8 +168,8 @@ export const referenceSections: readonly ReferenceSection[] = [
     tone: "cyan",
     rows: [
       ["Enter block selection", "Ctrl+v"],
-      ["Insert across lines", "I then Esc"],
-      ["Append across lines", "A then Esc"],
+      ["Insert across selected block lines", "I then text then Esc"],
+      ["Append across selected block lines", "A then text then Esc"],
       ["Replace selected block", "r{char}"],
     ],
   },
@@ -180,8 +187,8 @@ export const referenceSections: readonly ReferenceSection[] = [
     title: "substitute",
     tone: "red",
     rows: [
-      ["Replace once on line", ":s/old/new"],
-      ["Replace throughout file", ":%s/old/new/g"],
+      ["Replace first match on current line", ":s/old/new"],
+      ["Replace every match on every line", ":%s/old/new/g"],
       ["Confirm replacements", ":%s/old/new/gc"],
       ["Reuse latest search", ":%s//new/g"],
     ],
@@ -200,7 +207,8 @@ export const referenceSections: readonly ReferenceSection[] = [
     title: "files",
     tone: "yellow",
     rows: [
-      ["Open or create by path", ":e path"],
+      ["Edit path (write to create the file)", ":e path"],
+      ["Write an unnamed buffer to a path", ":w path"],
       ["Write under a new name", ":saveas path"],
       ["Write and keep editing", ":w / Ctrl+s"],
       ["Write and close window", ":wq"],
@@ -213,12 +221,16 @@ export const referenceSections: readonly ReferenceSection[] = [
     tone: "green",
     rows: [
       ["Horizontal / vertical split", "Ctrl+w s / Ctrl+w v"],
-      ["Move between splits", "Ctrl+h j k l"],
-      ["Equalize / resize", "Ctrl+w = / Ctrl+w + - < >"],
+      ["Move between splits", "Ctrl+h / Ctrl+j / Ctrl+k / Ctrl+l"],
+      [
+        "Equalize / grow or shrink height / grow or shrink width",
+        "Ctrl+w = / Ctrl+w + / Ctrl+w - / Ctrl+w > / Ctrl+w <",
+      ],
       ["Close current / keep only current", "Ctrl+w c / Ctrl+w o"],
       ["Create / close tab page", ":tabnew / :tabclose"],
       ["Next / previous tab page", "gt / gT"],
       ["Inspect buffers / tabs", ":ls / :tabs"],
+      ["Jump to tab page 3 / go back two tab pages", "3gt / 2gT"],
     ],
   },
   {
@@ -248,10 +260,14 @@ export const referenceSections: readonly ReferenceSection[] = [
       ["Search current buffer", "Space fz"],
       ["Git commits / status", "Space cm / Space gt"],
       ["Theme picker", "Space th"],
-      ["Next / previous result", "Ctrl+n / Ctrl+p"],
-      ["Open / close picker", "Enter / Ctrl+c"],
+      ["Next / previous result in Insert mode", "Ctrl+n / Ctrl+p"],
+      ["Open result / close picker in Insert mode", "Enter / Ctrl+c"],
       ["Horizontal / vertical / tab", "Ctrl+x / Ctrl+v / Ctrl+t"],
-      ["Select result / send to quickfix", "Tab / Ctrl+q"],
+      ["Toggle mark and move down / up", "Tab / Shift+Tab"],
+      [
+        "Send all filtered results / marked results to quickfix",
+        "Ctrl+q / Alt+q",
+      ],
     ],
   },
   {
@@ -264,7 +280,7 @@ export const referenceSections: readonly ReferenceSection[] = [
       ["Leave Terminal mode", "Ctrl+x"],
       ["Pick a hidden terminal", "Space pt"],
       ["End shell process", "exit"],
-      ["Close terminal buffer", "Ctrl+x then Space x"],
+      ["Hide terminal buffer", "Ctrl+x then Space x"],
     ],
   },
   {
@@ -347,8 +363,12 @@ export const referenceSections: readonly ReferenceSection[] = [
     layout: "wide",
     rows: [
       ["Launch through plugin", ":LazyGit", { group: "worktree & commits" }],
-      ["Stage selected", "Space", { group: "worktree & commits" }],
-      ["Stage all files", "a", { group: "worktree & commits" }],
+      [
+        "Toggle staging for selected file",
+        "Space",
+        { group: "worktree & commits" },
+      ],
+      ["Toggle staging for all files", "a", { group: "worktree & commits" }],
       ["Commit staged changes", "c", { group: "worktree & commits" }],
       ["Stash options", "S", { group: "worktree & commits" }],
       ["Amend selected commit", "A", { group: "worktree & commits" }],
@@ -369,8 +389,13 @@ export const referenceSections: readonly ReferenceSection[] = [
       ["Next / previous diagnostic", "]d / [d"],
       [
         "Inspect current diagnostic",
-        ":lua vim.diagnostic.open_float()",
-        { keyGroups: [[":lua", "vim.diagnostic.open_float()"]] },
+        "Ctrl+w d / :lua vim.diagnostic.open_float()",
+        {
+          keyGroups: [
+            ["Ctrl+w", "d"],
+            [":lua", "vim.diagnostic.open_float()"],
+          ],
+        },
       ],
       ["Diagnostics location list", "Space ds"],
       ["Open / close quickfix", ":copen / :cclose"],

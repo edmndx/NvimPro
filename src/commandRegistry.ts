@@ -306,13 +306,18 @@ const rowMetadata: Record<string, Partial<CommandMetadata>> = {
     modes: ["normal", "visual"],
     requirements: ["Conform with an available formatter or LSP fallback"],
   },
-  "telescope::Next / previous result": {
+  "telescope::Next / previous result in Insert mode": {
     ...telescopePicker,
     modes: ["insert"],
   },
-  "telescope::Open / close picker": { ...telescopePicker, modes: ["insert"] },
+  "telescope::Open result / close picker in Insert mode": {
+    ...telescopePicker,
+    modes: ["insert"],
+  },
   "telescope::Horizontal / vertical / tab": telescopePicker,
-  "telescope::Select result / send to quickfix": telescopePicker,
+  "telescope::Toggle mark and move down / up": telescopePicker,
+  "telescope::Send all filtered results / marked results to quickfix":
+    telescopePicker,
   "nvimtree navigation::Toggle / focus tree": {
     ...nvchad,
     requirements: ["NvimTree enabled"],
@@ -449,14 +454,18 @@ const rowMetadata: Record<string, Partial<CommandMetadata>> = {
   "nvchad terminals::Toggle floating terminal": {
     requirements: ["NVChad v2.5", "A terminal that forwards Alt+i"],
   },
-  "modes::Terminal input / Normal mode": {
-    ...nvchad,
+  "modes::Terminal input / return to Normal mode": {
+    ...native,
+    provenance: "neovim",
     modes: ["normal", "terminal"],
     surface: "terminal buffer",
-    mappingKind: "mixed",
     sources: [
-      source("i", "neovim", "Neovim 0.11.4", neovimSource),
-      source("Ctrl+x", "nvchad", "NVChad v2.5 add44b95", nvchadMappingsSource),
+      source(
+        "i / Ctrl+Backslash then Ctrl+n",
+        "neovim",
+        "Neovim 0.11.4",
+        neovimSource,
+      ),
     ],
   },
   "windows & tab pages::Move between splits": nvchad,
@@ -470,7 +479,7 @@ const rowMetadata: Record<string, Partial<CommandMetadata>> = {
       "An existing terminal buffer",
     ],
   },
-  "nvchad terminals::Close terminal buffer": {
+  "nvchad terminals::Hide terminal buffer": {
     requirements: ["NVChad tabufline enabled", "Terminal buffer focused"],
   },
   "nvimtree file actions::Delete / trash": {

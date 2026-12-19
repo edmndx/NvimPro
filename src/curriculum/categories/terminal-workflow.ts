@@ -6,8 +6,8 @@ const lessons = [
     "id": "new-terminal-splits",
     "title": "Create split terminals",
     "eyebrow": "Terminal Workflow",
-    "summary": "Space h creates a horizontal terminal and Space v creates a vertical terminal.",
-    "detail": "Space h creates a horizontal terminal and Space v creates a vertical terminal.",
+    "summary": "In Normal mode, Space h creates a horizontal terminal and Space v creates a vertical terminal.",
+    "detail": "In Normal mode, Space h creates a horizontal terminal and Space v creates a vertical terminal.",
     "keys": [
       "Space h",
       "Space v"
@@ -23,12 +23,12 @@ const lessons = [
     "reviewItems": [
       {
         "key": "Space h",
-        "description": "Space h creates a horizontal terminal and Space v creates a vertical terminal.",
+        "description": "Open a new horizontal terminal split in Normal mode.",
         "sequence": "<Space>h"
       },
       {
         "key": "Space v",
-        "description": "Space h creates a horizontal terminal and Space v creates a vertical terminal.",
+        "description": "Open a new vertical terminal split in Normal mode.",
         "sequence": "<Space>v"
       }
     ],
@@ -60,12 +60,12 @@ const lessons = [
     "reviewItems": [
       {
         "key": "Alt+h",
-        "description": "Alt+h and Alt+v show or hide persistent horizontal and vertical terminals when the host terminal forwards those Alt chords.",
+        "description": "Show or hide NVChad's persistent horizontal terminal when the host terminal forwards Alt+h.",
         "sequence": "<A-h>"
       },
       {
         "key": "Alt+v",
-        "description": "Alt+h and Alt+v show or hide persistent horizontal and vertical terminals when the host terminal forwards those Alt chords.",
+        "description": "Show or hide NVChad's persistent vertical terminal when the host terminal forwards Alt+v.",
         "sequence": "<A-v>"
       }
     ],
@@ -111,8 +111,8 @@ const lessons = [
     "id": "terminal-mode",
     "title": "Control Terminal mode",
     "eyebrow": "Terminal Workflow",
-    "summary": "Press i to send input to the shell and Ctrl+x to return to Normal mode in NVChad.",
-    "detail": "Press i to send input to the shell and Ctrl+x to return to Normal mode in NVChad.",
+    "summary": "With a terminal buffer focused, press i in Normal mode to send input to the shell. NVChad maps Ctrl+x to return to Normal mode.",
+    "detail": "With a terminal buffer focused, press i in Normal mode to send input to the shell. NVChad maps Ctrl+x to return to Normal mode.",
     "keys": [
       "i",
       "Ctrl+x"
@@ -133,7 +133,7 @@ const lessons = [
       },
       {
         "key": "Ctrl+x",
-        "description": "In Terminal input mode, use NVChad's mapping to return to Normal mode.",
+        "description": "In Terminal input mode, Ctrl+x returns to Normal mode in NVChad. In plain Neovim, press Ctrl+Backslash then Ctrl+n.",
         "sequence": "<C-x>"
       }
     ],
@@ -148,8 +148,8 @@ const lessons = [
     "id": "recover-terminals",
     "title": "Recover a hidden terminal",
     "eyebrow": "Terminal Workflow",
-    "summary": "Space p t opens Telescope's terminal picker for terminal buffers hidden from the layout.",
-    "detail": "Space p t opens Telescope's terminal picker for terminal buffers hidden from the layout.",
+    "summary": "In Normal mode, Space p t opens NVChad's terminal picker. Select a hidden terminal and press Enter to show it again.",
+    "detail": "In Normal mode, Space p t opens NVChad's terminal picker. Select a hidden terminal and press Enter to show it again.",
     "keys": [
       "Space pt"
     ],
@@ -164,7 +164,7 @@ const lessons = [
     "reviewItems": [
       {
         "key": "Space pt",
-        "description": "Space p t opens Telescope's terminal picker for terminal buffers hidden from the layout.",
+        "description": "In Normal mode, Space p t opens NVChad's terminal picker. Select a hidden terminal and press Enter to show it again.",
         "sequence": "<Space>pt"
       }
     ],
@@ -179,19 +179,19 @@ const lessons = [
     "id": "end-terminal",
     "title": "End or close a terminal",
     "eyebrow": "Terminal Workflow",
-    "summary": "exit ends the shell process; after Ctrl+x, Space x closes the terminal buffer through NVChad's tabufline.",
-    "detail": "exit ends the shell process; after Ctrl+x, Space x closes the terminal buffer through NVChad's tabufline.",
+    "summary": "Type exit and press Enter at the shell prompt to end the process. To hide the terminal with its process still running, use Ctrl+x then Space x with NVChad tabufline enabled.",
+    "detail": "To return to a hidden terminal, press Space p t in Normal mode, pick the terminal, and press Enter.",
     "keys": [
       "exit",
       "Ctrl+x",
       "Space x"
     ],
-    "task": "Leave Terminal mode and close its buffer.",
+    "task": "Leave Terminal input mode and hide the terminal with NVChad tabufline.",
     "sequence": "<C-x><Space>x",
     "code": [
-      "$ exit",
-      "[Process exited 0]",
-      "-- terminal buffer"
+      "$ echo task-ready",
+      "task-ready",
+      "$ "
     ],
     "tip": "Keep your hands on the home row.",
     "reviewItems": [
@@ -202,18 +202,18 @@ const lessons = [
       },
       {
         "key": "Ctrl+x",
-        "description": "In Terminal input mode, use NVChad's mapping to return to Normal mode.",
+        "description": "In Terminal input mode, Ctrl+x returns to Normal mode in NVChad. In plain Neovim, press Ctrl+Backslash then Ctrl+n.",
         "sequence": "<C-x>"
       },
       {
         "key": "Space x",
-        "description": "Leave Terminal input mode, then close its buffer with NVChad tabufline enabled.",
+        "description": "Use Ctrl+x in Terminal input mode and Space x in Normal mode with NVChad tabufline enabled. The shell keeps running.",
         "sequence": "<C-x><Space>x"
       }
     ],
     "cursor": [
-      0,
-      2
+      2,
+      1
     ],
     "language": "text"
   },
@@ -248,7 +248,7 @@ const lessons = [
     "reviewItems": [
       {
         "key": "Space h",
-        "description": "Space h creates a horizontal terminal and Space v creates a vertical terminal.",
+        "description": "In Normal mode, Space h creates a horizontal terminal and Space v creates a vertical terminal.",
         "sequence": "<Space>h",
         "code": [
           "editor",
@@ -263,7 +263,7 @@ const lessons = [
       },
       {
         "key": "Space v",
-        "description": "Space h creates a horizontal terminal and Space v creates a vertical terminal.",
+        "description": "In Normal mode, Space h creates a horizontal terminal and Space v creates a vertical terminal.",
         "sequence": "<Space>v",
         "code": [
           "editor",
@@ -338,7 +338,7 @@ const lessons = [
       },
       {
         "key": "Ctrl+x",
-        "description": "In Terminal input mode, use NVChad's mapping to return to Normal mode.",
+        "description": "In Terminal input mode, Ctrl+x returns to Normal mode in NVChad. In plain Neovim, press Ctrl+Backslash then Ctrl+n.",
         "sequence": "<C-x>",
         "code": [
           "$ echo ready",
@@ -353,7 +353,7 @@ const lessons = [
       },
       {
         "key": "Space pt",
-        "description": "Space p t opens Telescope's terminal picker for terminal buffers hidden from the layout.",
+        "description": "In Normal mode, Space p t opens NVChad's terminal picker. Select a hidden terminal and press Enter to show it again.",
         "sequence": "<Space>pt",
         "code": [
           "> Terminal buffers",
@@ -371,28 +371,28 @@ const lessons = [
         "description": "In Terminal input mode, send exit and Enter to end the shell process.",
         "sequence": "exit<Enter>",
         "code": [
-          "$ exit",
-          "[Process exited 0]",
-          "-- terminal buffer"
+          "$ echo task-ready",
+          "task-ready",
+          "$ "
         ],
         "cursor": [
-          0,
-          2
+          2,
+          1
         ],
         "language": "text"
       },
       {
         "key": "Space x",
-        "description": "Leave Terminal input mode, then close its buffer with NVChad tabufline enabled.",
+        "description": "Use Ctrl+x in Terminal input mode and Space x in Normal mode with NVChad tabufline enabled. The shell keeps running.",
         "sequence": "<C-x><Space>x",
         "code": [
-          "$ exit",
-          "[Process exited 0]",
-          "-- terminal buffer"
+          "$ echo task-ready",
+          "task-ready",
+          "$ "
         ],
         "cursor": [
-          0,
-          2
+          2,
+          1
         ],
         "language": "text"
       }
